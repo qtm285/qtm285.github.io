@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='432.00pt' height='207.36pt' viewBox='0 0 432.00 207.36'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0MzIuMDB8MC4wMHwyMDcuMzY='>
+    <rect x='0.00' y='0.00' width='432.00' height='207.36' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyMDcuMzY=)'>
+<rect x='0.000000000000032' y='0.00' width='432.00' height='207.36' style='stroke-width: 1.07; stroke: none;' />
+</g>
+<defs>
+  <clipPath id='cpODkuNzF8NDI2LjUyfDUuNDh8MTY3LjA0'>
+    <rect x='89.71' y='5.48' width='336.81' height='161.56' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpODkuNzF8NDI2LjUyfDUuNDh8MTY3LjA0)'>
+<rect x='89.71' y='5.48' width='336.81' height='161.56' style='stroke-width: 1.07; stroke: none;' />
+<polyline points='89.71,122.98 426.52,122.98 ' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.071; stroke-linecap: butt;' />
+<polyline points='89.71,49.54 426.52,49.54 ' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.071; stroke-linecap: butt;' />
+<polyline points='89.71,167.04 89.71,5.48 ' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.071; stroke-linecap: butt;' />
+<polyline points='205.22,167.04 205.22,5.48 ' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.071; stroke-linecap: butt;' />
+<polyline points='320.72,167.04 320.72,5.48 ' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.071; stroke-linecap: butt;' />
+<line x1='89.71' y1='167.04' x2='89.71' y2='5.48' style='stroke-width: 1.28; stroke: #BFBFBF; stroke-linecap: butt;' />
+<circle cx='152.09' cy='49.54' r='5.16' style='stroke-width: 0.71; stroke: #F8766D; stroke-opacity: 0.90; fill: #F8766D; fill-opacity: 0.90;' />
+<circle cx='340.36' cy='122.98' r='5.16' style='stroke-width: 0.71; stroke: #00BFC4; stroke-opacity: 0.90; fill: #00BFC4; fill-opacity: 0.90;' />
+<text x='152.09' y='37.23' text-anchor='middle' style='font-size: 15.65px;fill: #F8766D; font-family: "Arial";' textLength='22.61px' lengthAdjust='spacingAndGlyphs'>5%</text>
+<text x='340.36' y='110.66' text-anchor='middle' style='font-size: 15.65px;fill: #00BFC4; font-family: "Arial";' textLength='31.31px' lengthAdjust='spacingAndGlyphs'>22%</text>
+</g>
+<g clip-path='url(#cpMC4wMHw0MzIuMDB8MC4wMHwyMDcuMzY=)'>
+<text x='47.60' y='128.35' text-anchor='middle' style='font-size: 15.00px;fill: #606C70; font-family: "Arial";' textLength='84.23px' lengthAdjust='spacingAndGlyphs'>quit program</text>
+<text x='47.60' y='54.91' text-anchor='middle' style='font-size: 15.00px;fill: #606C70; font-family: "Arial";' textLength='69.22px' lengthAdjust='spacingAndGlyphs'>usual care</text>
+<text x='89.71' y='177.72' text-anchor='middle' style='font-size: 13.00px;fill: #AAAAAA; font-family: "Arial";' textLength='18.80px' lengthAdjust='spacingAndGlyphs'>0%</text>
+<text x='205.22' y='177.72' text-anchor='middle' style='font-size: 13.00px;fill: #AAAAAA; font-family: "Arial";' textLength='26.03px' lengthAdjust='spacingAndGlyphs'>10%</text>
+<text x='320.72' y='177.72' text-anchor='middle' style='font-size: 13.00px;fill: #AAAAAA; font-family: "Arial";' textLength='26.03px' lengthAdjust='spacingAndGlyphs'>20%</text>
+<text x='258.12' y='200.20' text-anchor='middle' style='font-size: 16.00px;fill: #606C70; font-family: "Arial";' textLength='210.09px' lengthAdjust='spacingAndGlyphs'>share who had quit at 5 years</text>
+</g>
+</g>
+</svg>

@@ -359,28 +359,23 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
 }
 </script><!--/tlda-publication-head-->
 
-<!-- Basic Page Needs
-–––––––––––––––––––––––––––––––––––––––––––––––––– -->
+
 <meta charset="utf-8">
 <title>Prediction, Inference, and Causality I (Fall 2026)</title>
 <meta name="class page" content="">
 <meta name="David A. Hirshberg" content="">
 
-<!-- Mobile Specific Metas
-–––––––––––––––––––––––––––––––––––––––––––––––––– -->
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- FONT
-–––––––––––––––––––––––––––––––––––––––––––––––––– -->
+
 <link href="//fonts.googleapis.com/css?family=Raleway:400,300,600" rel="stylesheet" type="text/css">
 
-<!-- CSS
-–––––––––––––––––––––––––––––––––––––––––––––––––– -->
+
 <link rel="stylesheet" href="css/normalize.css">
 <link rel="stylesheet" href="css/skeleton.css">
 
-<!-- Favicon
-–––––––––––––––––––––––––––––––––––––––––––––––––– -->
+
 <link rel="icon" href="images/favicon.ico">
 
 </head>
@@ -549,7 +544,7 @@ Homework is assigned Thursday and due the following Thursday. Fridays are for re
 <tr><td>T&nbsp;Nov&nbsp;24,&nbsp;4:00</td><td> <em>No class (Thanksgiving break week)</em> </td></tr>
 <tr><td>Th&nbsp;Nov&nbsp;26,&nbsp;4:00</td><td> <em>No class (Thanksgiving)</em> </td></tr>
 <tr><td>F&nbsp;Nov&nbsp;27,&nbsp;2:30</td><td> <em>No class (Thanksgiving recess)</em> </td></tr>
-<tr><td>T&nbsp;Dec&nbsp;1,&nbsp;4:00</td><td> Generalizing from Experiments </td></tr>
+<tr><td>T&nbsp;Dec&nbsp;1,&nbsp;4:00</td><td> Why Was It So Hard to Prove Smoking Causes Cancer? &middot; <a href="book/decks/validity-dec01.html">slides</a> </td></tr>
 <tr><td>Th&nbsp;Dec&nbsp;3,&nbsp;4:00</td><td> Observational Studies and Confounding </td></tr>
 <tr><td>Th&nbsp;Dec&nbsp;3,&nbsp;11:59</td><td> HW 8 due </td></tr>
 <tr><td>F&nbsp;Dec&nbsp;4,&nbsp;2:30</td><td> Review HW 8 </td></tr>
@@ -652,8 +647,7 @@ Homework is assigned Thursday and due the following Thursday. Fridays are for re
 
 </div>
 
-<!-- End Document
-–––––––––––––––––––––––––––––––––––––––––––––––––– -->
+
 <!--tlda-publication-body-->
 <script>
 if (new URLSearchParams(window.location.search).has("_tldaShape")) {
@@ -2021,6 +2015,71 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
   });
 
 
+  function tldaPreviewEyes(selector, accept, open, close) {
+    var eyeClass = 'tlda-preview-eye';
+    function insert(root) {
+      if (!root || !root.querySelectorAll) return;
+      var links = Array.prototype.slice.call(root.querySelectorAll(selector));
+      if (root.matches && root.matches(selector)) links.unshift(root);
+      for (var i = 0; i < links.length; i++) {
+        var link = links[i];
+        if (link.parentElement && link.parentElement.closest(selector)) continue;
+        if (!accept(link)) continue;
+        var prev = link.previousElementSibling;
+        if (prev && prev.classList.contains(eyeClass)) continue;
+        var eye = document.createElement('span');
+        eye.className = eyeClass;
+        eye.setAttribute('role', 'button');
+        eye.setAttribute('aria-label', 'Preview');
+        eye.setAttribute('title', 'Preview');
+        link.parentNode.insertBefore(eye, link);
+      }
+    }
+    function hit(target) {
+      var eye = target && target.closest ? target.closest('.' + eyeClass) : null;
+      var link = eye && eye.nextElementSibling;
+      return link && link.matches(selector) ? { eye: eye, link: link } : null;
+    }
+    function start() {
+      var style = document.createElement('style');
+      style.textContent = ".tlda-preview-eye{appearance:none;border:0;background:transparent;padding:0 2px;font-size:10px;line-height:1;cursor:pointer;opacity:0;transition:opacity 120ms ease;user-select:none;}\n.tlda-preview-eye::before{content:'\\1F441';}\n:hover>.tlda-preview-eye{opacity:0.55;}\n.tlda-preview-eye:hover{opacity:1;}\n@media (hover:none){.tlda-preview-eye{opacity:0.55;}}";
+      (document.head || document.documentElement).appendChild(style);
+      insert(document.body);
+      new MutationObserver(function(records) {
+        for (var r = 0; r < records.length; r++) {
+          var added = records[r].addedNodes;
+          for (var n = 0; n < added.length; n++) {
+            if (added[n].nodeType === 1 && !added[n].classList.contains(eyeClass)) insert(added[n]);
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    if (document.body) start();
+    else document.addEventListener('DOMContentLoaded', start);
+    document.addEventListener('mouseover', function(e) {
+      var h = hit(e.target);
+      if (!h || (e.relatedTarget && h.eye.contains(e.relatedTarget))) return;
+      open(h.link, 'hover');
+    }, true);
+    document.addEventListener('mouseout', function(e) {
+      var h = hit(e.target);
+      if (!h || (e.relatedTarget && h.eye.contains(e.relatedTarget))) return;
+      close(h.link, e);
+    }, true);
+    // No text selection or drag from the eye; the page's own pointerdown
+    // report to the parent still runs.
+    document.addEventListener('pointerdown', function(e) {
+      if (hit(e.target)) e.preventDefault();
+    }, true);
+    document.addEventListener('click', function(e) {
+      var h = hit(e.target);
+      if (!h) return;
+      e.preventDefault();
+      open(h.link, 'click');
+    }, true);
+  }
+
+
   // Keep the static content layout, including its named grid tracks. The app
   // supplies navigation around the embedded chapter, so Quarto's duplicate
   // book/sidebar TOCs and their mobile toggle stay hidden inside the frame.
@@ -2078,15 +2137,64 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
     function tldaAllowsInternalScroll(target) {
       return !!(target && target.closest && target.closest('.tlda-scroll'));
     }
+    function markdownFenceWheelX(event) {
+  if (event.ctrlKey || event.metaKey || event.altKey) return 0
+  if (event.shiftKey) return event.deltaX || event.deltaY
+  return Math.abs(event.deltaX) >= Math.abs(event.deltaY) ? event.deltaX : 0
+}
+    function overflowingCodeFence(target) {
+  const fence = target?.closest?.('pre')
+  return fence?.firstElementChild?.tagName === 'CODE' && fence.scrollWidth > fence.clientWidth ? fence : null
+}
+    function fitMarkdownFenceScrollRange(fence) {
+  const frame = fence.ownerDocument.defaultView.frameElement
+  if (!frame?.clientWidth) return
+  const frameBox = frame.getBoundingClientRect()
+  const scale = frameBox.width / frame.clientWidth
+  if (!scale) return
+  const box = fence.getBoundingClientRect()
+  const viewport = frame.ownerDocument.documentElement.clientWidth
+  const overwide = box.width * scale > viewport
+  const left = overwide ? Math.max(0, -(frameBox.left / scale + box.left)) : 0
+  const right = overwide ? Math.max(0, frameBox.left / scale + box.right - viewport / scale) : 0
+  const priorLeft = parseFloat(fence.style.getPropertyValue('--tlda-fence-hidden-left')) || 0
+  const priorRight = parseFloat(fence.style.getPropertyValue('--tlda-fence-hidden-right')) || 0
+  if (left === priorLeft && right === priorRight) return
+  const position = fence.scrollLeft
+  fence.style.setProperty('--tlda-fence-hidden-left', left + 'px')
+  fence.style.setProperty('--tlda-fence-hidden-right', right + 'px')
+  // Adding leading space must not move the text currently on screen.
+  fence.scrollLeft = position + left - priorLeft
+}
+    function scrollMarkdownFence(fence, deltaX, deltaMode) {
+  let unit = 1
+  if (deltaMode === 1) unit = parseFloat(fence.ownerDocument.defaultView.getComputedStyle(fence).lineHeight) || 16
+  if (deltaMode === 2) unit = fence.clientWidth
+  fence.scrollLeft += deltaX * unit
+  // Wheel momentum at either end still belongs to the code being read.
+  return true
+}
+    function documentCodeFence(target) {
+      return document.body.hasAttribute('data-tlda-markdown') && overflowingCodeFence(target);
+    }
     document.addEventListener('wheel', function(e) {
       if (tldaAllowsInternalScroll(e.target)) return;
       e.preventDefault();
       if (window.parent !== window) {
+        var dx = e.deltaX;
+        var sideways = markdownFenceWheelX(e);
+        var fence = sideways && documentCodeFence(e.target);
+        if (fence) {
+          if (tldaWheelOwner !== 'clip') fitMarkdownFenceScrollRange(fence);
+          scrollMarkdownFence(fence, sideways, e.deltaMode);
+          if (e.shiftKey || !e.deltaY) return;
+          dx = 0;
+        }
         window.parent.postMessage({
           type: tldaWheelOwner === 'clip' ? 'tlda-clip-wheel' : 'tlda-wheel',
           shapeId: shapeId,
           viewportId: tldaWheelViewportId,
-          deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode,
+          deltaX: dx, deltaY: e.deltaY, deltaMode: e.deltaMode,
           clientX: e.clientX, clientY: e.clientY,
           ctrlKey: e.ctrlKey, metaKey: e.metaKey,
         }, '*');
@@ -2130,6 +2238,10 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       if (tldaAllowsInternalScroll(e.target)) {
         tldaLastTouch = null;
         return;
+      }
+      if (e.touches?.length === 1 && tldaWheelOwner !== 'clip') {
+        var fence = documentCodeFence(e.target);
+        if (fence) fitMarkdownFenceScrollRange(fence);
       }
       if (!e.touches || e.touches.length < 2) {
         tldaLastTouch = null;
@@ -2311,24 +2423,23 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       return /^\/docs\/[^/]+\/.+\.html(?:\?|$)/i.test(info.targetPath || '');
     }
 
-    document.addEventListener('mouseover', function(e) {
-      var link = e.target.closest && e.target.closest('.doc-link');
-      if (link) {
-        if (link.classList.contains('doc-link-unresolved')) return;
-        var payload = docLinkPayload(link);
-        payload.type = 'tlda-doc-link-hover';
-        if (window.parent !== window) window.parent.postMessage(payload, '*');
-        return;
-      }
-      if (window.location.search.indexOf('_tldaH=') !== -1) return;
-      var a = e.target.closest && e.target.closest('a[href]');
-      if (!a) return;
-      var related = e.relatedTarget;
-      if (related && related.closest && related.closest('a[href]') === a) return;
-      var info = parsePageLinkAnchor(a);
-      if (!isPreviewablePageLink(info, a)) return;
-      var rect = a.getBoundingClientRect();
-      if (window.parent !== window) {
+    // Previews open from the eye before a link (src/previewEye.ts), never
+    // from its words. The payload is still built from the link.
+    if (window.parent !== window) {
+      tldaPreviewEyes('.doc-link, a[href]', function(link) {
+        if (link.classList.contains('doc-link')) return !link.classList.contains('doc-link-unresolved');
+        if (window.location.search.indexOf('_tldaH=') !== -1) return false;
+        return isPreviewablePageLink(parsePageLinkAnchor(link), link);
+      }, function(link, trigger) {
+        if (link.classList.contains('doc-link')) {
+          var payload = docLinkPayload(link);
+          payload.type = 'tlda-doc-link-hover';
+          payload.eyeTrigger = trigger;
+          window.parent.postMessage(payload, '*');
+          return;
+        }
+        var info = parsePageLinkAnchor(link);
+        var rect = link.getBoundingClientRect();
         window.parent.postMessage({
           type: 'tlda-page-link-hover',
           shapeId: shapeId,
@@ -2344,36 +2455,21 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
             width: rect.width,
             height: rect.height,
           },
+          eyeTrigger: trigger,
         }, '*');
-      }
-    }, true);
-
-    document.addEventListener('mouseout', function(e) {
-      var link = e.target.closest && e.target.closest('.doc-link');
-      if (link) {
-        var related = e.relatedTarget;
-        if (related && related.closest && related.closest('.doc-link') === link) return;
-        if (window.parent !== window) {
+      }, function(link, e) {
+        if (link.classList.contains('doc-link')) {
           window.parent.postMessage({ type: 'tlda-doc-link-out', shapeId: shapeId }, '*');
+          return;
         }
-        return;
-      }
-      if (window.location.search.indexOf('_tldaH=') !== -1) return;
-      var a = e.target.closest && e.target.closest('a[href]');
-      if (!a) return;
-      var relatedOut = e.relatedTarget;
-      if (relatedOut && relatedOut.closest && relatedOut.closest('a[href]') === a) return;
-      var info = parsePageLinkAnchor(a);
-      if (!isPreviewablePageLink(info, a)) return;
-      if (window.parent !== window) {
         window.parent.postMessage({
           type: 'tlda-page-link-out',
           shapeId: shapeId,
           clientX: e.clientX,
           clientY: e.clientY,
         }, '*');
-      }
-    }, true);
+      });
+    }
 
     function postDocLinkClick(e, docLink) {
       if (!docLink || docLink.classList.contains('doc-link-unresolved')) return false;

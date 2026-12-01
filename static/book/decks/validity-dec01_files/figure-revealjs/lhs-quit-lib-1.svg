@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='576.00pt' height='345.60pt' viewBox='0 0 576.00 345.60'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHw1NzYuMDB8MC4wMHwzNDUuNjA='>
+    <rect x='0.00' y='0.00' width='576.00' height='345.60' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwzNDUuNjA=)'>
+<rect x='0.00' y='0.00' width='576.00' height='345.60' style='stroke-width: 1.07; stroke: none;' />
+</g>
+<defs>
+  <clipPath id='cpMzMuNTB8NTcwLjUyfDUuNDh8MzI3LjE1'>
+    <rect x='33.50' y='5.48' width='537.03' height='321.67' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMzMuNTB8NTcwLjUyfDUuNDh8MzI3LjE1)'>
+<rect x='33.50' y='5.48' width='537.03' height='321.67' style='stroke-width: 1.07; stroke: none;' />
+<polyline points='33.50,258.38 570.52,258.38 ' style='stroke-width: 0.53; stroke: #000000; stroke-opacity: 0.071; stroke-linecap: butt;' />
+<polyline points='33.50,150.07 570.52,150.07 ' style='stroke-width: 0.53; stroke: #000000; stroke-opacity: 0.071; stroke-linecap: butt;' />
+<polyline points='33.50,41.76 570.52,41.76 ' style='stroke-width: 0.53; stroke: #000000; stroke-opacity: 0.071; stroke-linecap: butt;' />
+<polyline points='33.50,312.53 570.52,312.53 ' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.071; stroke-linecap: butt;' />
+<polyline points='33.50,204.22 570.52,204.22 ' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.071; stroke-linecap: butt;' />
+<polyline points='33.50,95.92 570.52,95.92 ' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.071; stroke-linecap: butt;' />
+<polyline points='179.96,327.15 179.96,5.48 ' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.071; stroke-linecap: butt;' />
+<polyline points='424.06,327.15 424.06,5.48 ' style='stroke-width: 1.07; stroke: #000000; stroke-opacity: 0.071; stroke-linecap: butt;' />
+<rect x='112.83' y='254.05' width='134.26' height='58.49' style='stroke-width: 0.043; stroke: #BEBEBE; stroke-linecap: butt; stroke-linejoin: miter; fill: #F8766D;' />
+<rect x='356.93' y='77.50' width='134.26' height='235.03' style='stroke-width: 0.043; stroke: #BEBEBE; stroke-linecap: butt; stroke-linejoin: miter; fill: #00BFC4;' />
+<text x='179.96' y='249.97' text-anchor='middle' style='font-size: 14.23px; font-family: "Arial";' textLength='20.55px' lengthAdjust='spacingAndGlyphs'>5%</text>
+<text x='424.06' y='73.43' text-anchor='middle' style='font-size: 14.23px; font-family: "Arial";' textLength='28.45px' lengthAdjust='spacingAndGlyphs'>22%</text>
+</g>
+<g clip-path='url(#cpMC4wMHw1NzYuMDB8MC4wMHwzNDUuNjA=)'>
+<text x='19.49' y='317.54' text-anchor='middle' style='font-size: 14.00px;fill: #AAAAAA; font-family: "Arial";' textLength='20.23px' lengthAdjust='spacingAndGlyphs'>0%</text>
+<text x='19.49' y='209.24' text-anchor='middle' style='font-size: 14.00px;fill: #AAAAAA; font-family: "Arial";' textLength='28.02px' lengthAdjust='spacingAndGlyphs'>10%</text>
+<text x='19.49' y='100.93' text-anchor='middle' style='font-size: 14.00px;fill: #AAAAAA; font-family: "Arial";' textLength='28.02px' lengthAdjust='spacingAndGlyphs'>20%</text>
+<text x='179.96' y='338.65' text-anchor='middle' style='font-size: 14.00px;fill: #AAAAAA; font-family: "Arial";' textLength='64.56px' lengthAdjust='spacingAndGlyphs'>usual care</text>
+<text x='424.06' y='338.65' text-anchor='middle' style='font-size: 14.00px;fill: #AAAAAA; font-family: "Arial";' textLength='78.55px' lengthAdjust='spacingAndGlyphs'>quit program</text>
+</g>
+</g>
+</svg>
