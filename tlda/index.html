@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/tlda/tlda-mark.svg" />
+    <link rel="manifest" href="/tlda/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/tlda/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#d2dfe3" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f1a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>tlda</title>
+    <style>
+      html[data-theme="dark"], html[data-theme="dark"] body { background: #0f0f1a; color: #c0c0d4; }
+      html[data-theme="light"], html[data-theme="light"] body { background: #d2dfe3; color: #222; }
+      .reader-boot { min-height: 100dvh; display: grid; place-items: center; }
+      .reader-loading-mark { width: 48px; height: 48px; object-fit: contain; }
+      html[data-theme="dark"] .reader-loading-mark { filter: invert(1); }
+    </style>
+    <script>
+      (() => {
+        let saved = null
+        try { saved = localStorage.getItem('tlda-color-scheme') } catch {}
+        const dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        document.documentElement.style.background = dark ? '#0f0f1a' : '#d2dfe3'
+      })()
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+<link rel="modulepreload" crossorigin href="/tlda/assets/tldraw-CtCFrjiz.js">
+    <link rel="stylesheet" crossorigin href="/tlda/assets/tldraw-9Z-FUrGA.css">
+    <link rel="stylesheet" crossorigin href="/tlda/assets/app-DjoHv-1y.css">
+  <script data-tlda-relay>(function(){
+  var KEY='tlda_relay_server';
+  var BASE_CFG={"name":"relay","database":{"http":"","ws":""},"store":{"http":"","ws":""},"licenseKey":"tldraw-2027-01-19/WyJhUGMwcWRBayIsWyIqLnF0bTI4NS5naXRodWIuaW8iXSw5LCIyMDI3LTAxLTE5Il0.Hq9z1V8oTLsZKgpB0pI3o/RXCoLOsh5Go7Co53YGqHNmtEO9Lv/iuyBPzwQwlxQoREjwkkFbpflOOPmQMwvQSQ","pages":"store","basePath":"/tlda/","allowServerParam":true};
+  var ENTRY="/tlda/assets/app-DFT_iwta.js";
+  function norm(raw){
+    if(typeof raw!=='string')return null;
+    var s=raw.trim();if(!s)return null;
+    try{var u=new URL(s);}catch(e){return null;}
+    if(u.username||u.password||u.search||u.hash)return null;
+    if(u.pathname&&u.pathname!=='/')return null;
+    if(u.protocol==='https:')return u.origin;
+    if(u.protocol==='http:'&&(u.hostname==='localhost'||u.hostname==='127.0.0.1'||u.hostname==='[::1]'))return u.origin;
+    return null;
+  }
+  var p=new URLSearchParams(location.search);
+  var forcePick=p.get('changeServer')==='1';
+  var rawParam=p.get('server');
+  var origin=null;
+  var errMsg='';
+  if(!forcePick&&rawParam!==null&&rawParam.trim()!==''){
+    origin=norm(rawParam);
+    if(origin){try{localStorage.setItem(KEY,origin);}catch(e){/* storage unavailable in private mode */}}
+    else{errMsg='Invalid ?server= URL. Use an HTTPS origin like https://tlda.example.com';}
+  }else if(!forcePick){
+    try{origin=norm(localStorage.getItem(KEY));}catch(e){/* storage unavailable in private mode */}
+  }
+  if(origin){
+    var ws=origin.replace(/^https:/,'wss:').replace(/^http:/,'ws:');
+    window.__TLDA_CONFIG__=Object.assign({},BASE_CFG,{database:{http:origin,ws:ws},store:{http:origin,ws:ws}});
+    var sc=document.createElement('script');sc.type='module';sc.crossOrigin='';sc.src=ENTRY;document.head.appendChild(sc);
+    return;
+  }
+  window.addEventListener('DOMContentLoaded',function(){
+    var root=document.getElementById('root')||document.body;
+    var saved='';try{saved=localStorage.getItem(KEY)||'';}catch(e){/* storage unavailable in private mode */}
+    root.innerHTML='<main style="max-width:460px;margin:12vh auto;padding:24px;font:15px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#1f2328">'
+      +'<h1 style="font-size:20px;margin:0 0 8px">Connect to your tlda server</h1>'
+      +'<p style="margin:0 0 16px;color:#57606a">Enter the private HTTPS address of your tlda server (for example, your Tailscale <code>.ts.net</code> URL). All document and chat traffic goes directly from your browser to that server.</p>'
+      +'<form id="tlda-relay-form" style="display:flex;flex-direction:column;gap:10px">'
+      +'<input id="tlda-relay-input" type="url" required placeholder="https://tlda.example.com" value="'+saved.replace(/"/g,'&quot;')+'" style="padding:10px 12px;font-size:15px;border:1px solid #d0d7de;border-radius:6px" />'
+      +'<button type="submit" style="padding:10px 14px;font-size:15px;font-weight:600;border:0;border-radius:6px;background:#1f2328;color:#fff;cursor:pointer">Open tlda</button>'
+      +'<div id="tlda-relay-err" style="color:#cf222e;font-size:13px;min-height:18px">'+(errMsg||'')+'</div>'
+      +'</form>'
+      +'<p style="margin:14px 0 0;font-size:13px;color:#57606a">In Chrome, allow the one-time <em>Local Network Access</em> prompt so this page can reach your Tailscale address.</p>'
+      +'</main>';
+    var form=document.getElementById('tlda-relay-form');
+    var input=document.getElementById('tlda-relay-input');
+    var err=document.getElementById('tlda-relay-err');
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var clean=norm(input.value);
+      if(!clean){err.textContent='Please enter a valid HTTPS origin (e.g. https://tlda.example.com).';return;}
+      try{localStorage.setItem(KEY,clean);}catch(e){/* storage unavailable in private mode */}
+      var next=new URL(location.href);
+      next.searchParams.delete('changeServer');
+      next.searchParams.set('server',clean);
+      location.href=next.toString();
+    });
+  });
+})();</script>
+</head>
+  <body>
+    <div id="root"><div class="reader-boot" role="status" aria-label="Loading">
+      <img class="reader-loading-mark" src="/tlda/tlda-mark.svg" width="48" height="48" alt="" />
+    </div></div>
+  </body>
+</html>
