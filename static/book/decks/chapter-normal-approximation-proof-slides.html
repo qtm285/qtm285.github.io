@@ -703,19 +703,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
     "\\diag": "\\operatorname{diag}",
     "\\sgn": "\\operatorname{sgn}",
 
-    // The course's \DeclareMathOperator declarations, as plain entries. KaTeX has
-    // no \DeclareMathOperator and fails silently on it -- literal text, no console
-    // error -- so the operators have to live here instead.
-    //
-    // Skip, 2026-09-12: "um just define \E to be \operatorname{E} no? ... like
-    // it's not that hard?" It is not. The alarming 2,577-call-site number came
-    // from costing a TeX-level rewrite, where \newcommand vs \renewcommand is
-    // fragile -- one line changed there killed eight working operators while the
-    // error count went from 1 to 0. Here each declaration is one string and no
-    // call site changes at all.
-    //
-    // \argmin is defined by stock KaTeX; a later key wins, which is what makes
-    // redefining it safe here and was NOT safe in the TeX route.
+    
     "\\E": "\\operatorname{E}",
     "\\P": "\\operatorname{P}",
     "\\V": "\\operatorname{V}",
@@ -760,13 +748,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       return `\\text{${raw}}`;
     },
 
-    // Paired delimiters. Skip, 2026-09-12: "i said \p \cb \sb".
-    //
-    // Bare is fixed, starred stretches -- he uses * for tacit \left\right
-    // consistently. KaTeX has no \DeclarePairedDelimiter and no \@ifstar, so the
-    // star is read by a function macro peeking at the next token. Verified
-    // against KaTeX 0.16.47, including the counterfactual that a BARE macro on
-    // tall content stays fixed, so the check is not merely detecting \frac.
+    
     "\\p": pairedDelimiter("(", ")"),
     "\\sb": pairedDelimiter("[", "]"),
     "\\cb": pairedDelimiter("\\{", "\\}"),
@@ -3831,23 +3813,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       deckLayoutStyle = document.createElement('style');
       document.head.appendChild(deckLayoutStyle);
     }
-    // =========================================================================
-    // DO NOT CHANGE — SLIDE UNCLIPPING INVARIANT (Skip, 2026-11-05):
-    //
-    //   "slide rects shouldn't clip / like if content overflows fking let it.
-    //    if there's a faint line through it who gives a fuck / just make shit
-    //    less brittle plz like designing around correct measurement or wahtever
-    //    like not cool"
-    //   "re unclipping: like this fucking like it was done and then it wasn't.
-    //    so a comment is warranted imo / saying like don't change"
-    //
-    // Every wrapper in the Reveal scroll-view strip (.reveal-viewport, .reveal,
-    // .slides, .scroll-page, .scroll-page-sticky, .scroll-page-content, and
-    // section / section.scrollable) MUST stay overflow:visible!important with
-    // max-height:none!important. Slide rects position the slide and draw the
-    // faint parent frame; they MUST NEVER clip overflowing content, even when
-    // contentHeight has not been measured yet or under-measures.
-    // =========================================================================
+    
     deckLayoutStyle.textContent = [
       '.reveal-viewport.reveal-scroll{overflow:visible!important}',
       '.reveal-viewport.reveal-scroll .slides{display:block!important;position:relative!important;width:max-content!important;height:max-content!important;overflow:visible!important}',
@@ -3898,15 +3864,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       // only: anything nested keeps reveal's behaviour relative to its
       // outer.
       '.reveal-viewport.reveal-scroll .scroll-page-content>section{top:var(--tlda-section-top,0px)!important;left:0!important;transform:none!important}',
-      // Reveal's scroll-snap markers. They are siblings of the slide inside
-      // .scroll-page, they inherit the strip's height the same way the boxes
-      // above did -- measured at 1290 x 31000, 39 of them -- and being later in
-      // DOM order they paint over the slide and take every pointer. That is
-      // Skip's "browse tool doesn't interact with shit": a real click landed on
-      // .scroll-snap-point and never reached the code cell underneath.
-      //
-      // We drive navigation from the canvas, so reveal's snapping has nothing
-      // to do here. Size them to their page and take them out of hit-testing.
+      
       '.reveal-viewport.reveal-scroll .scroll-snap-point{height:100%!important;pointer-events:none!important}',
       // A slide's images are part of the flat page, not objects to pick up.
       // Left draggable, a pen or finger pressed on a plot in Browse starts the
@@ -4603,37 +4561,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       }
     }
 
-    // Bring in the images for the slides the reader can actually see.
-    //
-    // Quarto emits every figure as a lazy img with data-src, never an eager
-    // one with src -- measured on the built deck: 34 lazy, 0 eager. Reveal
-    // swaps data-src to src in its visibility sweep, and in scroll view that
-    // sweep decides what is near FROM SCROLL POSITION. The strip never scrolls
-    // (see the deck CSS above), so the sweep always answers with the same few
-    // slides and every other figure stays unloaded for the life of the deck.
-    // Skip: "the picture on the Friday's Lab slide is there. From then on, I
-    // don't see pictures."
-    //
-    // This is the third symptom of that one cause, after navigation and
-    // fragments. The next person will meet a fourth.
-    //
-    // The slidechanged event is NOT the missing half -- measured, it fires on
-    // every move, 14 for 14. The loader is simply never called, so call it.
-    //
-    // Neighbours, not just the target: the deck is one row and he presents
-    // zoomed out, so the camera shows more than the slide it is addressed to.
-    // The distance is reveal's own configured viewDistance rather than a
-    // literal -- and when reveal does not state one we load the target alone
-    // rather than inventing a number. Unloading is deliberately left to reveal.
-    // Run done once every img in the current slide has finished loading
-    // (or failed), promoting a still-lazy data-src first, within maxMs.
-    //
-    // The target argument is the section the goto addressed. In the scroll-view strip
-    // Reveal's own current slide can still be the one before it (setCurrentScrollPage
-    // sets the address, not Reveal's pointer), so asking Reveal answers for the
-    // wrong slide: a single-slide capture then waited on slide 1's pictures and
-    // screenshotted slide 3 before its figure had loaded. A range from slide 1
-    // hid it, because visiting slide 2 had already preloaded slide 3.
+    
     function whenCurrentSlideImagesLoaded(maxMs, done, target) {
       var section = target || (Reveal.getCurrentSlide && Reveal.getCurrentSlide());
       var imgs = section ? Array.prototype.slice.call(section.querySelectorAll('img')) : [];
@@ -4827,16 +4755,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
           // the wrong page.
           scrollSlideForCapture(gotoTargetSection || (Reveal.getCurrentSlide && Reveal.getCurrentSlide()));
         }
-        // Capture hold only (the scrollIntoView flag is walk-only): answer
-        // when the addressed slide's images have loaded, not 50 ms after the
-        // address. The walk publishes the frame for a native screenshot as
-        // soon as this report arrives, and a lazily loaded figure that is
-        // still in flight screenshots as an empty body under its bullets.
-        // Measured 2026-10-21 on Skip's quality-assurance deck: the 1 MB
-        // coverage figure (sb-5-3, 9,608 points) came back empty in capture
-        // after capture while the 11 KB one beside it rendered; both are
-        // complete on disk and served. Bounded: a figure that never loads
-        // still gets its report, with whatever is there.
+        
         if (e.data.scrollIntoView === true) {
           var gotoRequestId = e.data.requestId;
           whenCurrentSlideImagesLoaded(10000, function() {

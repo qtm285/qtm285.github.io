@@ -621,19 +621,7 @@ window.__tldaKatexMacros = {
   "\\diag": "\\operatorname{diag}",
   "\\sgn": "\\operatorname{sgn}",
 
-  // The course's \DeclareMathOperator declarations, as plain entries. KaTeX has
-  // no \DeclareMathOperator and fails silently on it -- literal text, no console
-  // error -- so the operators have to live here instead.
-  //
-  // Skip, 2026-09-12: "um just define \E to be \operatorname{E} no? ... like
-  // it's not that hard?" It is not. The alarming 2,577-call-site number came
-  // from costing a TeX-level rewrite, where \newcommand vs \renewcommand is
-  // fragile -- one line changed there killed eight working operators while the
-  // error count went from 1 to 0. Here each declaration is one string and no
-  // call site changes at all.
-  //
-  // \argmin is defined by stock KaTeX; a later key wins, which is what makes
-  // redefining it safe here and was NOT safe in the TeX route.
+  
   "\\E": "\\operatorname{E}",
   "\\P": "\\operatorname{P}",
   "\\V": "\\operatorname{V}",
@@ -678,13 +666,7 @@ window.__tldaKatexMacros = {
     return `\\text{${raw}}`;
   },
 
-  // Paired delimiters. Skip, 2026-09-12: "i said \p \cb \sb".
-  //
-  // Bare is fixed, starred stretches -- he uses * for tacit \left\right
-  // consistently. KaTeX has no \DeclarePairedDelimiter and no \@ifstar, so the
-  // star is read by a function macro peeking at the next token. Verified
-  // against KaTeX 0.16.47, including the counterfactual that a BARE macro on
-  // tall content stays fixed, so the check is not merely detecting \frac.
+  
   "\\p": pairedDelimiter("(", ")"),
   "\\sb": pairedDelimiter("[", "]"),
   "\\cb": pairedDelimiter("\\{", "\\}"),
@@ -1317,7 +1299,7 @@ n_0 &amp;= 12{,}270 &amp;\quad&amp; \text{non-Black voters called.}
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="callout-solution">
-<!-- agent: this solution is agent text, added at Skip's request on Nov 13 (the extra-credit exercise had no solution). Structure per Skip, Nov 13: the hard way (the two-variable expansion of h), then how its remainder points to a change of variables, then the easy way (expand the denominator). -->
+
 <p>Write <span class="math inline">\Delta_1=\hat\mu(1)-\mu(1)</span> and <span class="math inline">\Delta_0=\hat\mu(0)-\mu(0)</span> for the turnout errors, and <span class="math inline">V_w=\operatorname{V}\{\hat\mu(w)\}=\frac{\sigma^2(w)}{n_w}\frac{m_w-n_w}{m_w-1}</span> for their variances. Write <span class="math inline">N=m_1\mu(1)\theta_1+m_0\mu(0)\theta_0</span> for the number of votes for the candidate and <span class="math inline">D=m_1\mu(1)+m_0\mu(0)</span> for the number of votes cast, so <span class="math inline">\theta=N/D</span>, and write <span class="math inline">\hat N</span> and <span class="math inline">\hat D</span> for the same expressions with <span class="math inline">\hat\mu(1)</span> and <span class="math inline">\hat\mu(0)</span>.</p>
 <section id="expanding-h-to-second-order" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="expanding-h-to-second-order">Expanding <span class="math inline">h</span> to second order</h4>
@@ -1519,7 +1501,7 @@ Figure&nbsp;24.1: Review of the lecture’s turnout-gap power calculation. The h
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="callout-solution">
-<!-- agent: the two opening paragraphs and the move of the picture are agent text, added Nov 13 for Skip's work order relayed by qtm285-pm-fable (chat#10449359: "not just do the calculations, but do the story ... what is the picture ... what is our technique"). -->
+
 <p><strong>The question and the picture.</strong> We want to know whether a turnout survey can show convincingly that the candidate has lost the majority. The power picture shows what that takes.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -1682,7 +1664,7 @@ n\ge\frac{0.02756835}{s_\theta^2}
 <div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="callout-solution">
-<!-- agent: the opening paragraph and the sentence before the size calculation are agent text, added Nov 13 at Skip's word ("we have to make sure that we narrate the solution to homework six properly"; Homework 7 builds on this exercise). -->
+
 <p><strong>The question and the technique.</strong> In <a href="#exr-vote-share-calls" class="quarto-xref">Exercise&nbsp;<span>24.1</span></a>, the number of calls we need is <span class="math inline">g(f)</span> times a number that doesn’t depend on the split. So the best split is the one that makes <span class="math inline">g(f)</span> smallest. That’s the same as minimizing the variance with the total number of calls fixed, which is the lecture’s <a href="../decks/georgia-oct29.html#exercise-2-choosing-the-allocation">optimal allocation</a> with each group’s variance <span class="math inline">\sigma^2(w)</span> multiplied by <span class="math inline">c_w^2</span>.</p>
 <p>With <span class="math inline">n_0=n-n_1</span>, the approximate variance is a function of the one sample size we can choose. Its derivative is</p>
 <p><span class="math display">
@@ -1989,7 +1971,7 @@ n\ge\frac{K}{s_\theta^2+C}
 \approx 240.24.
 </span></p>
 <p>The smallest sufficient integer design has 134 Black and 107 non-Black calls: 241 calls in total. Substituting them into the full vote-share variance, with each group’s contribution multiplied by its squared coefficient and its without-replacement factor, verifies the precision requirement.</p>
-<!-- agent: the display below is agent text, added at Skip's request on Nov 13 (show the check, as for the turnout gap). -->
+
 <p><span class="math display">
 \mathrm{se}
 =\sqrt{(0.167856)^2\frac{0.2436}{134}\frac{2{,}595}{2{,}728}
@@ -3913,19 +3895,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       tldaLastTouch = tldaTouchCenter(e.touches);
       tldaPostTouches(e);
     }, { passive: true });
-    // Send the touches themselves, not a scroll derived from them.
-    //
-    // This used to post the centroid delta as a WHEEL event, and that was the
-    // judder: a wheel carries translation and nothing else, so a pinch inside a
-    // page could only ever pan. Skip: "the slide seemed to refuse pinch
-    // gestures, and they comply with drag gestures but they vibrate while you
-    // do them." Pan arrived by one mechanism with its own timing while the
-    // scale it implied was thrown away.
-    //
-    // The parent already converts this frame's CSS pixels to screen pixels for
-    // the wheel path, and it owns the same pan/zoom classifier the canvas uses.
-    // So hand it the raw points and let one classifier read them, wherever the
-    // fingers happen to be.
+    
     function tldaPostTouches(e) {
       if (window.parent === window) return;
       var pts = [];
@@ -4666,16 +4636,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
     return x;
   }
 
-  // Figures stay in the page. They used to be lifted onto the canvas: an
-  // image figure was hidden here and redrawn over the page on a plate, and an
-  // inline SVG got a transparent pane over it that turned the wheel into a
-  // zoom of that figure. The plates trailed the text after every reflow and the
-  // panes took the wheel away from the canvas (Skip: "some images take scroll",
-  // "misplaced white plate scrolling svgs"; "ZOOM WORKS ON THE FULL CANVAS").
-  //
-  // What remains: inline SVGs are made to scale with their container, and the
-  // page still says it has no figures to lift. That empty report, under a key,
-  // is what retires the figure records earlier loads left in the room.
+  
   function reportFigures() {
     var inlineSvgs = document.querySelectorAll('div.inlined-svg > svg');
     inlineSvgs.forEach(function(svg) {

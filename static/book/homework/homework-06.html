@@ -383,9 +383,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="homework-06_files/libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script type="text/x-tex" id="qtm285-macros">
 % The course's TeX macros. This file is the only place they are defined.
-% Every format loads it with include-in-header (Skip, chat#9215600: "macros in
-% a tex file or whatever included in the like, config yaml file as
-% include-in-header"). Edit the definitions here; the script below hands them
+% Every format loads it with include-in-header. Edit the definitions here; the script below hands them
 % to KaTeX.
 \providecommand{\invlogit}{\operatorname{logit}^{-1}}
 \providecommand{\E}{\operatorname{E}}
@@ -1946,19 +1944,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       tldaLastTouch = tldaTouchCenter(e.touches);
       tldaPostTouches(e);
     }, { passive: true });
-    // Send the touches themselves, not a scroll derived from them.
-    //
-    // This used to post the centroid delta as a WHEEL event, and that was the
-    // judder: a wheel carries translation and nothing else, so a pinch inside a
-    // page could only ever pan. Skip: "the slide seemed to refuse pinch
-    // gestures, and they comply with drag gestures but they vibrate while you
-    // do them." Pan arrived by one mechanism with its own timing while the
-    // scale it implied was thrown away.
-    //
-    // The parent already converts this frame's CSS pixels to screen pixels for
-    // the wheel path, and it owns the same pan/zoom classifier the canvas uses.
-    // So hand it the raw points and let one classifier read them, wherever the
-    // fingers happen to be.
+    
     function tldaPostTouches(e) {
       if (window.parent === window) return;
       var pts = [];
@@ -2590,16 +2576,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
     return x;
   }
 
-  // Figures stay in the page. They used to be lifted onto the canvas: an
-  // image figure was hidden here and redrawn over the page on a plate, and an
-  // inline SVG got a transparent pane over it that turned the wheel into a
-  // zoom of that figure. The plates trailed the text after every reflow and the
-  // panes took the wheel away from the canvas (Skip: "some images take scroll",
-  // "misplaced white plate scrolling svgs"; "ZOOM WORKS ON THE FULL CANVAS").
-  //
-  // What remains: inline SVGs are made to scale with their container, and the
-  // page still says it has no figures to lift. That empty report, under a key,
-  // is what retires the figure records earlier loads left in the room.
+  
   function reportFigures() {
     var inlineSvgs = document.querySelectorAll('div.inlined-svg > svg');
     inlineSvgs.forEach(function(svg) {

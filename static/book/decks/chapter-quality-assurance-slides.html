@@ -703,19 +703,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
     "\\diag": "\\operatorname{diag}",
     "\\sgn": "\\operatorname{sgn}",
 
-    // The course's \DeclareMathOperator declarations, as plain entries. KaTeX has
-    // no \DeclareMathOperator and fails silently on it -- literal text, no console
-    // error -- so the operators have to live here instead.
-    //
-    // Skip, 2026-09-12: "um just define \E to be \operatorname{E} no? ... like
-    // it's not that hard?" It is not. The alarming 2,577-call-site number came
-    // from costing a TeX-level rewrite, where \newcommand vs \renewcommand is
-    // fragile -- one line changed there killed eight working operators while the
-    // error count went from 1 to 0. Here each declaration is one string and no
-    // call site changes at all.
-    //
-    // \argmin is defined by stock KaTeX; a later key wins, which is what makes
-    // redefining it safe here and was NOT safe in the TeX route.
+    
     "\\E": "\\operatorname{E}",
     "\\P": "\\operatorname{P}",
     "\\V": "\\operatorname{V}",
@@ -760,13 +748,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       return `\\text{${raw}}`;
     },
 
-    // Paired delimiters. Skip, 2026-09-12: "i said \p \cb \sb".
-    //
-    // Bare is fixed, starred stretches -- he uses * for tacit \left\right
-    // consistently. KaTeX has no \DeclarePairedDelimiter and no \@ifstar, so the
-    // star is read by a function macro peeking at the next token. Verified
-    // against KaTeX 0.16.47, including the counterfactual that a BARE macro on
-    // tall content stays fixed, so the check is not merely detecting \frac.
+    
     "\\p": pairedDelimiter("(", ")"),
     "\\sb": pairedDelimiter("[", "]"),
     "\\cb": pairedDelimiter("\\{", "\\}"),
@@ -1034,26 +1016,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
 </section>
 <section id="what-the-normal-interval-says" class="slide level2">
 <h2 data-source-line="165" data-source-end-line="165">What the normal interval says</h2>
-<!-- Skip's instructions on this slide.
-  9652487: "what are the objects in this motherfucking picture?" / 9652485: "is this what you're
-  showing is what... It's the fucking estimated sampling distribution or, like, have you tried
-  explaining your fucking self?"  DONE: the first bullet names the bars, the curve and both intervals.
-  9652490: "as far as I can tell, I'm looking at, like, the same plot over and over on these slides,
-  and you're just changing the fucking shape willy nilly."  DONE: the second state that redrew this
-  same figure under different bullets is gone; the surviving click is to a different picture.
-  9652521 (mine to you, unanswered): the plot changes from an estimated distribution at the observed
-  3% to sampling distributions at hypothetical true rates, and that change is still not announced
-  anywhere. OPEN: I have said "imagine θ is 2%, 1% or 0.5%" on the second state, which is the best I
-  can do without words from you about how you want that shift framed.
-  9652478: "why is everything in red or other fucking weird ass colors ... gray is how I fucking
-  color histograms if there's no fucking reason to have other fucking colors."  DONE: bars grey,
-  normal midnight, exact magenta, consistently through the deck.
-  ONE THING I DID AGAINST YOUR RULE, SO YOU CAN OVERRULE IT: 9635698 says interval estimates "are
-  fucking purple". There are two competing intervals on this slide and the next, so I could not make
-  both purple and still let you tell them apart, and you had just said you could not tell what
-  anything was. I used the deck's own normal/exact pair instead — midnight for the normal interval,
-  magenta for the hypergeometric one — and keyed both in the text. Purple stays your estimate alone.
-  Say the word and the intervals go purple with something else distinguishing them. -->
+
 <div class="r-stack">
 <div class="fragment fade-out" data-fragment-index="0">
 
@@ -1148,14 +1111,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
 </section>
 <section id="how-often-do-these-intervals-cover" class="slide level2">
 <h2 data-source-line="347" data-source-end-line="347">How often do these intervals cover?</h2>
-<!-- Skip's instructions on this slide.
-  9652467: "If you have a visualization that requires you to turn something fucking sideways to make
-  sense of it, turn the motherfucker sideways." / 9652470: "Turn it fucking sideways and match the
-  fucking coordinates." / 9652531: "yes, that's the fucking pair I mean."  DONE: both panels are
-  flipped onto a shared estimate axis with the same breaks and limits, and the grobs share heights.
-  9652538: "why am I looking at fucking slides with, like, a single fucking bullet on them. Okay. Why
-  are you saying for the normal interval call this shit this shit this shit? That's a general fucking
-  recipe."  DONE: the formula is stated for any interval rule, and the second state carries real text. -->
+
 <div class="r-stack">
 <div class="fragment fade-out" data-fragment-index="0">
 <div class="columns">
@@ -1277,25 +1233,7 @@ P\{\ell(\hat\theta)\le\theta\le u(\hat\theta)\}
 </section>
 <section id="why-a-fingernail-becomes-a-gap" class="slide level2">
 <h2 data-source-line="542" data-source-end-line="542">Why a fingernail becomes a gap</h2>
-<!-- Skip's instructions on this slide.
-  9652277: "what the croissant preserved like, by centering everything at zero for literally no
-  reason, right, by centering the fucking plots that are supposed to show a pile up at motherfucking
-  zero. You have fucked me over. Okay? I never wanna see this fucking plot again in my life. This goes
-  right fucking now."
-  READ AS: that is about the plots whose subject IS the pile-up at zero — the Poisson/normal grid, and
-  the standardized-count plot in section IV. Both are gone. The centred companion HERE is your own, from
-  the calibration deck's "Why Does it Work?" slide, where your bullet reads "The relevant difference
-  (after centering) is even smaller because *the way* the binomial changes is mostly location ... with
-  centering (right) and without (left)". So it is kept for the class case at 70%, where that is the
-  point, and NOT drawn for our own case at 2%, where zero is a real place on the axis. If you meant
-  this one too, say so and the right-hand panel goes.
-  9652347: "why a fingernail becomes a gap thing ... It's like piecewise linear in of, like like, is
-  this supposed to be a binomial distribution? ... Can it just be plotted as the fucking thing it is?
-  If it's discrete, like, fucking bars?" / 9652404: "or if not bars, at least fucking piecewise
-  constantly."  DONE: the discrete probabilities are bars.
-  9652551: "If you wanna look at, like, a bunch of fucking histograms, on a fucking plot, like, it
-  helps if the fill is fucking faint and the outline is significant and fucking colored." / 9652552:
-  "Like, on the wire fingernail becomes a gap fucking plot."  DONE: fill at .12, outline raised to .7. -->
+
 <div class="r-stack">
 <div class="fragment fade-out" data-fragment-index="0">
 <div class="columns">
@@ -1355,20 +1293,7 @@ P\{\ell(\hat\theta)\le\theta\le u(\hat\theta)\}
 </section>
 <section id="why-the-width-changes-so-much" class="slide level2">
 <h2 data-source-line="672" data-source-end-line="672">Why the width changes so much</h2>
-<!-- Skip's instructions on this slide.
-  9652603: "why the width changes so much? A, I can't fucking read it. B, like, why am I looking at,
-  like, two motherfucking slides that have, like, the same figure and just, like, phi bullets between
-  them. It's like some asshole decided everything needs some kind of reveal transition. So if there's
-  no transition in the fucking story, they may as well arbitrarily break shit up."
-  DONE: one slide, one picture, all its text, no fragments. The curves are now keyed in the text.
-  "I can't fucking read it" was also about the picture, and an independent look confirmed it: four
-  lines converged inside the leftmost fifth of the panel, which is the region the slide is about, while
-  the right four-fifths held one curve and faint steps.
-  DONE: the axis now stops at 5% instead of 10%, which gives that knot the width of the panel. Nothing
-  was dropped — the derivative at a couple of points (9644152) and the actual discrete width (9644165)
-  are both still drawn, and the exact steps were darkened because the text makes a claim about them
-  and they were the faintest thing on the slide. If you want fewer objects rather than more room, the
-  secants are the ones I would cut; say so and they go. -->
+
 
 
 <img data-src="chapter-quality-assurance-slides_files/figure-revealjs/sb-3-2-1.svg" style="width:100.0%" class="r-stretch" data-source-line="689" data-source-end-line="717"><ul>
@@ -1394,23 +1319,7 @@ w_n'(\theta)&amp;=\frac{1.96(1-2\theta)}{\sqrt{n\theta(1-\theta)}}.
 </section>
 <section id="can-we-get-off-the-boundary" class="slide level2">
 <h2 data-source-line="733" data-source-end-line="733">Can we get off the boundary?</h2>
-<!-- Skip's instructions on this slide.
-  9652614: "your letter t now is is, like... So so cool. So so thanks for thanks for like, what the
-  fuck is the letter t for?" / 9652618: "Can we get off the boundary? You define something called t?
-  I don't know what the fuck that is." / 9652622: "does that look like what I fucking call it in
-  my..." / 9652627: "I ALREADY FUCKING WROTE THIS PROPERLY SO FUCK YOU ... FOR CHANGING MY FUCKING
-  NOTATION EVERYWHERE".  DONE: the estimator, the bias and the standard deviation are now Homework 5's
-  (homework-comparing-estimators.qmd, "Recall the general form"), symbol for symbol. The macros
-  \nprior and \thetaprior are defined in that homework's preamble and not in the decks' shared style,
-  so they are written out longhand here; the rendered notation is identical.
-  9647244: "eg hw5 plots bias se and rmse on the same axes" / 9647252: "this asshole faceted the"
-  DONE/PARTLY: bias, standard error and RMSE are on shared axes in HW5's red, blue and green. They are
-  still in three panels, one per rate, with the rate across the top.
-  9647271: "coverage, frankly, can be plotted on the same shit just like, with a different scale which
-  ggplot makes fucking annoying but like...idk", then settled today: "yeah, I usually do like to put
-  coverage on the same axis. You just have to use a two axis plot, which is, like, annoying."
-  DONE: all four run against the number of prior observations at a fixed rate, errors left, coverage
-  right, which is the arrangement you described at 9647304. The separate coverage click is gone. -->
+
 
 
 <img data-src="chapter-quality-assurance-slides_files/figure-revealjs/sb-prior-1-1.svg" style="width:100.0%" class="r-stretch" data-source-line="753" data-source-end-line="805"><ul>
@@ -1449,14 +1358,7 @@ w_n'(\theta)&amp;=\frac{1.96(1-2\theta)}{\sqrt{n\theta(1-\theta)}}.
 </section>
 <section id="what-we-can-guarantee" class="slide level2">
 <h2 data-source-line="862" data-source-end-line="862">What we can guarantee</h2>
-<!-- Skip's instructions on this slide.
-  9652634: "the... What we can guarantee slide? Like like, I don't know. So cool. So you wanna have
-  fragments showing three distributions. Great. Thank you. Have you tried, like, ghosting one out? So,
-  like, as you transition to the next, so it's not like an unreadable shit pile."
-  DONE: each state draws its new rate in full and fades the ones that already made their point.
-  9652637: "And then, like, suddenly a purple bar appears. It's a miracle. Like, what the is the
-  purple bar?"  DONE: the purple line is introduced in the text of the state where it appears, and
-  named as our own observed 3% on the very first slide of the deck. -->
+
 <div class="r-stack">
 <div class="fragment fade-out" data-fragment-index="0">
 
@@ -1700,14 +1602,7 @@ w_n'(\theta)&amp;=\frac{1.96(1-2\theta)}{\sqrt{n\theta(1-\theta)}}.
 </section>
 <section id="what-the-normal-cannot-capture" class="slide level2">
 <h2 data-source-line="1206" data-source-end-line="1206">What the normal cannot capture</h2>
-<!-- Skip's instructions on this slide.
-  9652776: "Why are all the things that I I demanded be stripped out of the fucking garbage version I
-  looked at before back. Like, why are there fucking per slide fucking titles listing, like, 10,000
-  stupid little fucking attributes Like, it's like someone somehow took facet grid and was like, how
-  do I pass it a command to make it fucking illegible instead of just having the fucking grid arguments
-  on the fucking left and the fucking top?"
-  DONE: facet_grid, sample size down the left and rate across the top; the three-attribute per-panel
-  label is deleted. -->
+
 
 
 <img data-src="chapter-quality-assurance-slides_files/figure-revealjs/sb-5-4-1.svg" style="width:100.0%" class="r-stretch" data-source-line="1217" data-source-end-line="1250"><ul>
@@ -1718,14 +1613,7 @@ w_n'(\theta)&amp;=\frac{1.96(1-2\theta)}{\sqrt{n\theta(1-\theta)}}.
 </section>
 <section id="what-poisson-preserves" class="slide level2">
 <h2 data-source-line="1256" data-source-end-line="1256">What Poisson preserves</h2>
-<!-- Skip's instructions on this slide.
-  9652755: "maybe instead of the stupid fucking dot, for what the poisson preserves, you could just
-  draw horizontal lines matching the fucking bar. You could just draw the fucking corresponding Poisson
-  distribution as another histogram overlay."
-  DONE: a second histogram, faint fill and significant magenta outline, on the same density scale.
-  9652785: "the same plot is occurring on multiple slides in different shapes, and you just cannot
-  fucking do that."  DONE: this slide's second state redrew its own figure at a different width and
-  aspect, so the picture jumped on the click. It is one state now. -->
+
 
 
 <img data-src="chapter-quality-assurance-slides_files/figure-revealjs/sb-5-5-1.svg" style="width:100.0%" class="r-stretch" data-source-line="1267" data-source-end-line="1277"><ul>
@@ -1745,10 +1633,7 @@ P(S=k)\approx e^{-n\theta}\frac{(n\theta)^k}{k!}.
 </section>
 <section id="why-individual-probabilities-matter" class="slide level2">
 <h2 data-source-line="1289" data-source-end-line="1289">Why individual probabilities matter</h2>
-<!-- This figure joins discrete probabilities
-  with straight lines, which 9652347 and 9652404 rule out in general. It is kept because it is
-  Skip's own, verbatim: chapters/chapter-poisson-approximation.qmd, chunk normal-approximation-breakdown,
-  which draws geom_point + geom_line over k = 0..8. Flagging rather than changing his plot. -->
+
 
 
 <img data-src="chapter-quality-assurance-slides_files/figure-revealjs/sb-5-6-1.svg" style="width:100.0%" class="r-stretch" data-source-line="1296" data-source-end-line="1323"><ul>
@@ -1798,16 +1683,7 @@ P(S=k)\approx e^{-n\theta}\frac{(n\theta)^k}{k!}.
 <section>
 <section id="what-if-we-wanna-know-more" class="title-slide slide level1 center">
 <h1 data-source-line="1390" data-source-end-line="1390">What if we wanna know more?</h1>
-<!-- Skip, 9652928: "There's interval width, and there's fucking power. And yet somehow, I'm looking
-     at fucking page on page on page of fucking sawtooth bullshit. Before I get a fucking answer to
-     anything related to fucking power." And 9653175: "you're supposed to say, right, like, like,
-     interval width and then power. Okay? And, like, when you do power, you can be like, we're gonna
-     use two sided intervals. Oops. That's the wrong thing to do. We'll use one-sided intervals." /
-     9653178: "Just like a tiny fucking fragment."
-     So: what more data buys, then the two planning questions — width, then power, with the one-sided
-     move as a fragment inside power. The distributor's own rule was cut later the same day — see the
-     note on the sawtooth section — leaving one sample size, worked out by power. This order supersedes
-     the one in the accepted outline. -->
+
 </section>
 <section id="how-much-more-data" class="slide level2">
 <h2 data-source-line="1403" data-source-end-line="1403">How much more data?</h2>
@@ -1878,23 +1754,10 @@ n\ge\frac{1.96^2\,(.01)(.99)}{.01^2}\quad\Longrightarrow\quad n=381.
 </section>
 <section id="what-no-bad-bottles-tells-us" class="slide level2">
 <h2 data-source-line="1560" data-source-end-line="1560">What no bad bottles tells us</h2>
-<!-- Placed here as the warm-up you offered it as.
-  9652972: "Did anyone wanna know what fucking no bad tell you? ... perhaps, like, address the fucking
-  elephant in the room that no one fucking asked that question. Is it a warm up? For a question that
-  someone asked?"  9652982: "if it were a warm up for a follow-up question that addressed the actual
-  fucking question, which as far as I can tell is, like, the same thing but summing, maybe you would
-  have a motherfucking point."
-  So: this slide does the one-term case, the next does the sum, and the power slide after that uses the
-  result. You offered that role conditionally rather than ordering it, so if the condition is not met,
-  this is the slide to cut. -->
 
 
-<!-- Skip, 9652972: "Did anyone wanna know what fucking no bad tell you? ... perhaps, like, address
-     the fucking elephant in the room that no one fucking asked that question. Is it a warm up? For a
-     question that someone asked?" And 9652982: "if it were a warm up for a follow-up question that
-     addressed the actual fucking question, which as far as I can tell is, like, the same thing but
-     summing, maybe you would have a motherfucking point."
-     So this is the warm-up, and the slide says so; the summing version follows it. -->
+
+
 <img data-src="chapter-quality-assurance-slides_files/figure-revealjs/zero-count-bound-1.svg" style="width:100.0%" class="r-stretch" data-source-line="1572" data-source-end-line="1582"><ul>
 <li data-source-line="1591" data-source-end-line="1591">A warm-up, before the question we actually need answered.
 <ul>
@@ -1920,16 +1783,7 @@ P(S=0)=e^{-n\theta}=.05\quad\Longrightarrow\quad\bar\theta=\frac{-\log(.05)}{n}\
 </section>
 <section id="how-high-could-the-rate-be" class="slide level2">
 <h2 data-source-line="1605" data-source-end-line="1605">How high could the rate be?</h2>
-<!-- This slide is new, and it is the "same thing but
-  summing" from 9652982. It exists because the power slide was using this bound for every count it drew
-  and never saying where the bound came from.
-  9653196: "not only is this not established notation, and, frankly, like, violent, like, like, no one
-  says fucking PR here. It's also not a thing. Like, and theta is not an answer."  9653199: "you wanna
-  tail some, then try writing the motherfucking tell some. You know? Like, you can write it in abstract
-  terms. Right? Like... But, like, then you have to write it in concrete."
-  DONE: P(...) not \Pr, from your homework's usage; the expected count written nθ and not λ, per
-  9636830/9636831; the tail written out as an actual sum, abstract first and then our own four terms
-  with a number at the end, because an equation is not an answer. -->
+
 
 
 <img data-src="chapter-quality-assurance-slides_files/figure-revealjs/upper-bound-from-count-1.svg" style="width:100.0%" class="r-stretch" data-source-line="1618" data-source-end-line="1637"><ul>
@@ -2024,19 +1878,7 @@ n\ge\left\{\frac{1.645\sqrt{(.02)(.98)}+.842\sqrt{(.01)(.99)}}{.02-.01}\right\}^
 <section>
 <section id="what-is-this-sawtooth" class="title-slide slide level1 center">
 <h1 data-source-line="1749" data-source-end-line="1749">What is this sawtooth?</h1>
-<!-- Skip settled this section today. "Fuck the distributors rule ... can we just do power in the
-     traditional sense?" and "We can frame the distributors bullshit around the actual thing." So the
-     distributor's rule is the story's reason that 2% matters, not a second calculation: its own
-     question and its 400-bottle answer are cut, along with "What Poisson lets us solve", which existed
-     only to produce that number. The deck now works out one sample size, by power, the way the class
-     does power.
-     The sawtooth slides survive because they were always his — 9645948 "choose wisely", 9645962 "you
-     have to be smart about the sawtooth", 9645943 that the flicker matters, 9645965 "it goes at the
-     end". They now explain our own power answer instead of a deleted question.
-     "I'm assuming we'll see the tooth earlier. Yes?" — we do now: the power slide plots power against
-     sample size to read the answer off, so the teeth are unavoidable there, and that slide parks the
-     question. "It could almost be its own section. Like, what the fuck is this sawtooth, and what do
-     we do about it?" — this is that section. -->
+
 </section>
 <section id="why-the-answer-wasnt-smooth" class="slide level2">
 <h2 data-source-line="1765" data-source-end-line="1765">Why the answer wasn’t smooth</h2>
@@ -4028,23 +3870,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       deckLayoutStyle = document.createElement('style');
       document.head.appendChild(deckLayoutStyle);
     }
-    // =========================================================================
-    // DO NOT CHANGE — SLIDE UNCLIPPING INVARIANT (Skip, 2026-11-05):
-    //
-    //   "slide rects shouldn't clip / like if content overflows fking let it.
-    //    if there's a faint line through it who gives a fuck / just make shit
-    //    less brittle plz like designing around correct measurement or wahtever
-    //    like not cool"
-    //   "re unclipping: like this fucking like it was done and then it wasn't.
-    //    so a comment is warranted imo / saying like don't change"
-    //
-    // Every wrapper in the Reveal scroll-view strip (.reveal-viewport, .reveal,
-    // .slides, .scroll-page, .scroll-page-sticky, .scroll-page-content, and
-    // section / section.scrollable) MUST stay overflow:visible!important with
-    // max-height:none!important. Slide rects position the slide and draw the
-    // faint parent frame; they MUST NEVER clip overflowing content, even when
-    // contentHeight has not been measured yet or under-measures.
-    // =========================================================================
+    
     deckLayoutStyle.textContent = [
       '.reveal-viewport.reveal-scroll{overflow:visible!important}',
       '.reveal-viewport.reveal-scroll .slides{display:block!important;position:relative!important;width:max-content!important;height:max-content!important;overflow:visible!important}',
@@ -4095,15 +3921,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       // only: anything nested keeps reveal's behaviour relative to its
       // outer.
       '.reveal-viewport.reveal-scroll .scroll-page-content>section{top:var(--tlda-section-top,0px)!important;left:0!important;transform:none!important}',
-      // Reveal's scroll-snap markers. They are siblings of the slide inside
-      // .scroll-page, they inherit the strip's height the same way the boxes
-      // above did -- measured at 1290 x 31000, 39 of them -- and being later in
-      // DOM order they paint over the slide and take every pointer. That is
-      // Skip's "browse tool doesn't interact with shit": a real click landed on
-      // .scroll-snap-point and never reached the code cell underneath.
-      //
-      // We drive navigation from the canvas, so reveal's snapping has nothing
-      // to do here. Size them to their page and take them out of hit-testing.
+      
       '.reveal-viewport.reveal-scroll .scroll-snap-point{height:100%!important;pointer-events:none!important}',
       // A slide's images are part of the flat page, not objects to pick up.
       // Left draggable, a pen or finger pressed on a plot in Browse starts the
@@ -4800,37 +4618,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       }
     }
 
-    // Bring in the images for the slides the reader can actually see.
-    //
-    // Quarto emits every figure as a lazy img with data-src, never an eager
-    // one with src -- measured on the built deck: 34 lazy, 0 eager. Reveal
-    // swaps data-src to src in its visibility sweep, and in scroll view that
-    // sweep decides what is near FROM SCROLL POSITION. The strip never scrolls
-    // (see the deck CSS above), so the sweep always answers with the same few
-    // slides and every other figure stays unloaded for the life of the deck.
-    // Skip: "the picture on the Friday's Lab slide is there. From then on, I
-    // don't see pictures."
-    //
-    // This is the third symptom of that one cause, after navigation and
-    // fragments. The next person will meet a fourth.
-    //
-    // The slidechanged event is NOT the missing half -- measured, it fires on
-    // every move, 14 for 14. The loader is simply never called, so call it.
-    //
-    // Neighbours, not just the target: the deck is one row and he presents
-    // zoomed out, so the camera shows more than the slide it is addressed to.
-    // The distance is reveal's own configured viewDistance rather than a
-    // literal -- and when reveal does not state one we load the target alone
-    // rather than inventing a number. Unloading is deliberately left to reveal.
-    // Run done once every img in the current slide has finished loading
-    // (or failed), promoting a still-lazy data-src first, within maxMs.
-    //
-    // The target argument is the section the goto addressed. In the scroll-view strip
-    // Reveal's own current slide can still be the one before it (setCurrentScrollPage
-    // sets the address, not Reveal's pointer), so asking Reveal answers for the
-    // wrong slide: a single-slide capture then waited on slide 1's pictures and
-    // screenshotted slide 3 before its figure had loaded. A range from slide 1
-    // hid it, because visiting slide 2 had already preloaded slide 3.
+    
     function whenCurrentSlideImagesLoaded(maxMs, done, target) {
       var section = target || (Reveal.getCurrentSlide && Reveal.getCurrentSlide());
       var imgs = section ? Array.prototype.slice.call(section.querySelectorAll('img')) : [];
@@ -5024,16 +4812,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
           // the wrong page.
           scrollSlideForCapture(gotoTargetSection || (Reveal.getCurrentSlide && Reveal.getCurrentSlide()));
         }
-        // Capture hold only (the scrollIntoView flag is walk-only): answer
-        // when the addressed slide's images have loaded, not 50 ms after the
-        // address. The walk publishes the frame for a native screenshot as
-        // soon as this report arrives, and a lazily loaded figure that is
-        // still in flight screenshots as an empty body under its bullets.
-        // Measured 2026-10-21 on Skip's quality-assurance deck: the 1 MB
-        // coverage figure (sb-5-3, 9,608 points) came back empty in capture
-        // after capture while the 11 KB one beside it rendered; both are
-        // complete on disk and served. Bounded: a figure that never loads
-        // still gets its report, with whatever is there.
+        
         if (e.data.scrollIntoView === true) {
           var gotoRequestId = e.data.requestId;
           whenCurrentSlideImagesLoaded(10000, function() {

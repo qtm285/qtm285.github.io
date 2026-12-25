@@ -660,9 +660,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
   </style>
   <script type="text/x-tex" id="qtm285-macros">
   % The course's TeX macros. This file is the only place they are defined.
-  % Every format loads it with include-in-header (Skip, chat#9215600: "macros in
-  % a tex file or whatever included in the like, config yaml file as
-  % include-in-header"). Edit the definitions here; the script below hands them
+  % Every format loads it with include-in-header. Edit the definitions here; the script below hands them
   % to KaTeX.
   \providecommand{\invlogit}{\operatorname{logit}^{-1}}
   \providecommand{\E}{\operatorname{E}}
@@ -1002,19 +1000,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
     "\\diag": "\\operatorname{diag}",
     "\\sgn": "\\operatorname{sgn}",
 
-    // The course's \DeclareMathOperator declarations, as plain entries. KaTeX has
-    // no \DeclareMathOperator and fails silently on it -- literal text, no console
-    // error -- so the operators have to live here instead.
-    //
-    // Skip, 2026-09-12: "um just define \E to be \operatorname{E} no? ... like
-    // it's not that hard?" It is not. The alarming 2,577-call-site number came
-    // from costing a TeX-level rewrite, where \newcommand vs \renewcommand is
-    // fragile -- one line changed there killed eight working operators while the
-    // error count went from 1 to 0. Here each declaration is one string and no
-    // call site changes at all.
-    //
-    // \argmin is defined by stock KaTeX; a later key wins, which is what makes
-    // redefining it safe here and was NOT safe in the TeX route.
+    
     "\\E": "\\operatorname{E}",
     "\\P": "\\operatorname{P}",
     "\\V": "\\operatorname{V}",
@@ -1059,13 +1045,7 @@ if (new URLSearchParams(window.location.search).has("_tldaShape")) {
       return `\\text{${raw}}`;
     },
 
-    // Paired delimiters. Skip, 2026-09-12: "i said \p \cb \sb".
-    //
-    // Bare is fixed, starred stretches -- he uses * for tacit \left\right
-    // consistently. KaTeX has no \DeclarePairedDelimiter and no \@ifstar, so the
-    // star is read by a function macro peeking at the next token. Verified
-    // against KaTeX 0.16.47, including the counterfactual that a BARE macro on
-    // tall content stays fixed, so the check is not merely detecting \frac.
+    
     "\\p": pairedDelimiter("(", ")"),
     "\\sb": pairedDelimiter("[", "]"),
     "\\cb": pairedDelimiter("\\{", "\\}"),
@@ -1452,7 +1432,7 @@ we compared the people who got treatment to a national benchmark.</li>
 </div>
 </div>
 </div>
-<!-- Agent text removed (Skip chat#10329392): ", three times" after "the whole NSW population" described the figure's fragments, not the phenomenon. -->
+
 <div class="r-stack">
 <div class="fragment fade-out" data-fragment-index="0">
 <ul>
@@ -1475,7 +1455,7 @@ we compared the people who got treatment to a national benchmark.</li>
 </ul>
 </div>
 <div class="fragment fade-in" data-fragment-index="0">
-<!-- prec-scribe, written up from Skip's talk in chat#10306113; not verbatim. -->
+
 <ul>
 <li data-source-line="434" data-source-end-line="434">We’ve established that you can’t get a reference group that matches.</li>
 <li data-source-line="435" data-source-end-line="435">Experiments don’t give you that either. There aren’t enough people to match.
@@ -1527,7 +1507,7 @@ we compared the people who got treatment to a national benchmark.</li>
 </div>
 </div>
 </div>
-<!-- Skip's words, chat#10306136, with the transcript filler removed. -->
+
 <ul>
 <li><p data-source-line="475" data-source-end-line="475">We’re taking the <span style="background-color: #FFA50088;">orange line</span>, 75% of their peers’ mean income, and replacing it with the <span style="background-color: #F8766D88;">red line</span>, the control group’s mean income. It’s just a different reference point.</p></li>
 <li><p data-source-line="477" data-source-end-line="477">But it’s not just a different reference point. It’s a random point. It has its own distribution.</p></li>
@@ -1668,12 +1648,12 @@ we compared the people who got treatment to a national benchmark.</li>
 </div>
 </div></div>
 <ul>
-<li>One dot per assignment, <span class="math inline">\binom{6}{3} = 20</span> of them. <!-- agent text from his words, chat#10324112 to chat#10324375; the two sub-bullets are the agent's wording that was reported to him at the time (agent context to chat#10324413 and chat#10324682), and "with $s=3$ ones" is his dictation, chat#10324543 --> 
+<li>One dot per assignment, <span class="math inline">\binom{6}{3} = 20</span> of them.  
 <ul>
-<li data-source-line="662" data-source-end-line="662"><span class="math inline">\binom{n}{s}</span> is the number of binary sequences of length <span class="math inline">n</span> that sum to <span class="math inline">s</span>. <!-- agent text --> </li>
-<li data-source-line="663" data-source-end-line="663">An assignment <span class="math inline">W_1 \ldots W_6</span> is one with <span class="math inline">s=3</span> ones. The ones pick out who’s treated. <!-- agent text; "with $s=3$ ones" is his --> </li>
+<li data-source-line="662" data-source-end-line="662"><span class="math inline">\binom{n}{s}</span> is the number of binary sequences of length <span class="math inline">n</span> that sum to <span class="math inline">s</span>.  </li>
+<li data-source-line="663" data-source-end-line="663">An assignment <span class="math inline">W_1 \ldots W_6</span> is one with <span class="math inline">s=3</span> ones. The ones pick out who’s treated.  </li>
 </ul></li>
-<li data-source-line="664" data-source-end-line="664">Written as a sum over everyone, a group mean has expectation equal to the population mean, because each random indicator averages to <span class="math inline">m_w/m</span>. <!-- agent text from his ask, chat#10335875 (the main calculation as technique review); the display is the night revision's, which is agent text --> <span class="math display">\begin{aligned}
+<li data-source-line="664" data-source-end-line="664">Written as a sum over everyone, a group mean has expectation equal to the population mean, because each random indicator averages to <span class="math inline">m_w/m</span>.  <span class="math display">\begin{aligned}
 \hat\mu(w)
   &amp;=\frac1{m_w}\sum_{j:W_j=w}y_j(W_j)
    =\frac1{m_w}\sum_{j=1}^m y_j(W_j)\textcolor{#7b2cbf}{1_{=w}(W_j)}
@@ -1696,22 +1676,22 @@ we compared the people who got treatment to a national benchmark.</li>
 </section>
 <section id="power-needs-a-standard-error" class="slide level2">
 <h2 data-source-line="682" data-source-end-line="682">Power Needs a Standard Error</h2>
-<!-- Power reminder: Skip's call, chat#10283144. Simulation transition: chat#10283453. The exercise follows his later corrections in chat#10292710 and chat#10292872–10293046. -->
+
 
 
 
 <img data-src="nsw-precision-nov05_files/figure-revealjs/nsw-power-one-sided-filled-1.svg" style="width:100.0%" alt="The one-sided power picture for NSW. Purple shading marks estimates whose lower bound exceeds the $1,000 funding standard, under the assumed $2,000 effect." class="r-stretch" data-source-line="686" data-source-end-line="772"><ul>
-<li>If you want to report a confidence interval, you need to be able to calculate a standard error. <!-- chat#10283144, chat#10283453 --> </li>
+<li>If you want to report a confidence interval, you need to be able to calculate a standard error.  </li>
 <li data-source-line="799" data-source-end-line="799">And if you want to think about what your intervals are going to tell you—about power—you need the same thing.
 <ul>
-<li>Remember, <span class="math inline">\inpollc{1.65} + \inpollb{0.84} \approx 2.5</span> standard errors when you’re using a one-sided interval. <!-- chat#10283144 --> </li>
+<li>Remember, <span class="math inline">\inpollc{1.65} + \inpollb{0.84} \approx 2.5</span> standard errors when you’re using a one-sided interval.  </li>
 </ul></li>
-<li data-source-line="801" data-source-end-line="801">In the <a href="../docs/georgia-oct29/app/decks/georgia-oct29.html">Georgia</a> poll, we had a formula for the standard error. <!-- chat#10302176 --> 
+<li data-source-line="801" data-source-end-line="801">In the <a href="../docs/georgia-oct29/app/decks/georgia-oct29.html">Georgia</a> poll, we had a formula for the standard error.  
 <ul>
-<li data-source-line="802" data-source-end-line="802">In this case, it’s a different thing, and we don’t have a formula. <!-- chat#10302176 --> </li>
+<li data-source-line="802" data-source-end-line="802">In this case, it’s a different thing, and we don’t have a formula.  </li>
 </ul></li>
-<li data-source-line="803" data-source-end-line="803">So what is the standard error here? We haven’t learned how to calculate that yet. <!-- chat#10283144, chat#10283453 --> </li>
-<li data-source-line="804" data-source-end-line="804">Let’s do our usual thing: work with some fake data that feels plausible, and simulate. <!-- chat#10283453 --> </li>
+<li data-source-line="803" data-source-end-line="803">So what is the standard error here? We haven’t learned how to calculate that yet.  </li>
+<li data-source-line="804" data-source-end-line="804">Let’s do our usual thing: work with some fake data that feels plausible, and simulate.  </li>
 </ul>
 </section>
 <section id="what-might-have-happened" class="slide level2 nostretch">
@@ -1747,7 +1727,7 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVjaG8iOmZhbHNlLCJlZGl0IjpmYWxzZSwiZXZhbCI6dHJ1
 <li data-source-line="1042" data-source-end-line="1042">Suppose they sized their study the way we would if we didn’t know how to do the calculation.
 <ul>
 <li data-source-line="1043" data-source-end-line="1043">Make up a plausible population and simulate.</li>
-<li>How could they have gone wrong? <!-- chat#10283453 --> </li>
+<li>How could they have gone wrong?  </li>
 </ul></li>
 </ul>
 </section>
@@ -1774,13 +1754,13 @@ j &amp; w_j &amp; y_j(w_j) &amp; \ingroupb{y_j(1)} &amp; \ingroupa{y_j(0)} \\
 </div>
 </div><div class="column" style="width:70%;">
 <ul>
-<li>The code box is the table, one row per person. The <span class="math inline">?</span> cells are the ones wrapped in <code>c</code>. For <em>counterfactual</em><a href="#/footnotes" class="footnote-ref" id="fnref1" role="doc-noteref" data-footnote-href="#/fn1" onclick=""><sup>1</sup></a> <!-- Skip's words, chat#10308503 --> 
+<li>The code box is the table, one row per person. The <span class="math inline">?</span> cells are the ones wrapped in <code>c</code>. For <em>counterfactual</em><a href="#/footnotes" class="footnote-ref" id="fnref1" role="doc-noteref" data-footnote-href="#/fn1" onclick=""><sup>1</sup></a>  
 <ul>
 <li data-source-line="1068" data-source-end-line="1068">Right now they hold Thursday’s constant-effect completion. It’s constant.</li>
 </ul></li>
-<li><strong>Q.</strong> What happens when we change treatment, like we did last time, so we get a mix of signs? Treatment gets more variable? Does our estimator get more variable or less variable? Or is its variability the same? Or does it depend on how specifically you permute stuff? <!-- Skip's words, chat#10308915; vote chat#10308788 --> 
+<li><strong>Q.</strong> What happens when we change treatment, like we did last time, so we get a mix of signs? Treatment gets more variable? Does our estimator get more variable or less variable? Or is its variability the same? Or does it depend on how specifically you permute stuff?  
 <ul>
-<li data-source-line="1070" data-source-end-line="1070">Vote first. Then permute the three counterfactuals in each column, click <strong>Run Code</strong>, and see. <!-- chat#10308634, chat#10308788 --> </li>
+<li data-source-line="1070" data-source-end-line="1070">Vote first. Then permute the three counterfactuals in each column, click <strong>Run Code</strong>, and see.  </li>
 <li data-source-line="1071" data-source-end-line="1071">It randomizes our six people 10,000 times and plots the estimate.</li>
 </ul></li>
 </ul>
@@ -1926,7 +1906,7 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImVycm9yIjpmYWxzZSwiZXZhbCI6dHJ1
 </div>
 </div>
 </div></div>
-<!-- Section-owner comparison text; the pictures identify the cases, per Skip chat#10296795. -->
+
 <ul>
 <li data-source-line="1253" data-source-end-line="1253">Three completions of Thursday’s game. Same <span class="target">average effect</span>, different spreads.</li>
 <li data-source-line="1254" data-source-end-line="1254">Almost certainly that isn’t what happened to NSW; what happened was probably about money.
@@ -1940,12 +1920,12 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImVycm9yIjpmYWxzZSwiZXZhbCI6dHJ1
 <section>
 <section id="doing-the-calculation" class="title-slide slide level1 center">
 <h1 data-source-line="1259" data-source-end-line="1259">Doing the Calculation</h1>
-<!-- Realized from the accepted Section 4 outline in nsw-thinker-proposal.md; Skip chat#10300316–10300320, manager order chat#10300376. Provenance ids remain beside the transferred text in source comments. -->
+
 
 </section>
 <section id="squaring-the-error" class="slide level2 nostretch">
 <h2 data-source-line="1269" data-source-end-line="1269">Squaring the Error</h2>
-<!-- Mine on this slide: the four tooltips on the equals signs (Skip asked for tooltips, chat#10307167, chat#10307422). Every bullet, display and the picture are as taught. -->
+
 
 
 <div class="cell" data-source-line="1273" data-source-end-line="1301">
@@ -1962,7 +1942,7 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImVycm9yIjpmYWxzZSwiZXZhbCI6dHJ1
 \hat\tau-\bar\tau
 \explain{=}{Subtract the control group's error from the treatment group's error.} \{\ingroupb{\hat\mu(1)}-\ingroupb{\mu(1)}\}-\{\ingroupa{\hat\mu(0)}-\ingroupa{\mu(0)}\}\\
 </span></li>
-<li>Since <span class="math inline">\mathbb{E}[\hat\tau] = \bar\tau</span>, the variance is the expected squared error. <!-- chat#10289552, chat#10290358, chat#10290417 --></li>
+<li>Since <span class="math inline">\mathbb{E}[\hat\tau] = \bar\tau</span>, the variance is the expected squared error. </li>
 <li>Squaring the error gives two squared terms and a cross term. <span class="math display">
 \operatorname{Var}(\hat\tau)
 \explain{=}{Square the difference: the two squares minus twice their product.} \mathbb{E}\bigl[\{\ingroupb{\hat\mu(1)}-\ingroupb{\mu(1)}\}^2\bigr]
@@ -1979,9 +1959,9 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImVycm9yIjpmYWxzZSwiZXZhbCI6dHJ1
 </section>
 <section id="sec-centering" class="slide level2">
 <h2 data-source-line="1334" data-source-end-line="1334">Centering</h2>
-<!-- writing-mgr, Nov 14, at Skip's direction (chat#10487192, chat#10487388, chat#10487412, chat#10487479): this slide and Products of Indicators replace Setting Up the Cross Term. The definition of z, the indicator-sum form of the error and the table are as taught; the derivations under them are new, written so that nothing is only asserted. The centered individual effect moved here from the top of Assembly. -->
+
 <ul>
-<li>The centered outcomes in a column average to zero. <!-- Skip, Nov 14: z defined in a where clause on the first line, not in its own bullet --> <span class="math display">\frac1m\sum_{j=1}^m z_j(w) = \frac1m\sum_{j=1}^m y_j(w) - \mu(w) = \mu(w) - \mu(w) = 0
+<li>The centered outcomes in a column average to zero.  <span class="math display">\frac1m\sum_{j=1}^m z_j(w) = \frac1m\sum_{j=1}^m y_j(w) - \mu(w) = \mu(w) - \mu(w) = 0
 \qquad\text{where}\qquad z_j(w) = y_j(w) - \mu(w).</span> </li>
 <li data-source-line="1338" data-source-end-line="1340">The difference of one person’s centered outcomes is their centered individual effect. <span class="math display">\textcolor{#1b9e77}{z_j(1)-z_j(0)}
 = \{y_j(1)-y_j(0)\}-\{\mu(1)-\mu(0)\}
@@ -2001,10 +1981,10 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImVycm9yIjpmYWxzZSwiZXZhbCI6dHJ1
 <section id="sec-products-of-indicators" class="slide level2">
 <h2 data-source-line="1370" data-source-end-line="1370">Products of Indicators</h2>
 <ul>
-<li>Multiplying the two errors gives products of indicators. <!-- chat#10290658 --> 
+<li>Multiplying the two errors gives products of indicators.  
 <ul>
-<li data-source-line="1372" data-source-end-line="1372">When <span class="math inline">j = k</span>, nobody is in both groups, so the product is <span class="math inline">0</span>. <!-- chat#10289552, chat#10290320 --> </li>
-<li data-source-line="1373" data-source-end-line="1373">When <span class="math inline">j \ne k</span>, Homework 4’s table gives the values and probabilities. <!-- chat#10290320, chat#10290658 --> </li>
+<li data-source-line="1372" data-source-end-line="1372">When <span class="math inline">j = k</span>, nobody is in both groups, so the product is <span class="math inline">0</span>.  </li>
+<li data-source-line="1373" data-source-end-line="1373">When <span class="math inline">j \ne k</span>, Homework 4’s table gives the values and probabilities.  </li>
 </ul></li>
 </ul>
 <table class="caption-top" data-source-line="1374" data-source-end-line="1374">
@@ -2050,8 +2030,8 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImVycm9yIjpmYWxzZSwiZXZhbCI6dHJ1
 </tbody>
 </table>
 <ul>
-<li>Each probability multiplies <span class="math inline">j</span>’s chance by <span class="math inline">k</span>’s chance among the <span class="math inline">m-1</span> places left. <!-- chat#10307111: where the table comes from --> </li>
-<li data-source-line="1383" data-source-end-line="1383">The product <span class="math inline">\textcolor{#7b2cbf}{1_{=1}(W_j)1_{=0}(W_k)}</span> is an indicator for a row, so its expectation is that row’s probability. <!-- Skip, chat#10488504: "this is an indicator for an event with this probability" --> <span class="math display">\mathbb{E}[\textcolor{#7b2cbf}{1_{=1}(W_j)1_{=0}(W_k)}] = \begin{cases} 0 &amp; j=k \\ \dfrac{m_1m_0}{m(m-1)} &amp; j\ne k \end{cases}</span> </li>
+<li>Each probability multiplies <span class="math inline">j</span>’s chance by <span class="math inline">k</span>’s chance among the <span class="math inline">m-1</span> places left.  </li>
+<li data-source-line="1383" data-source-end-line="1383">The product <span class="math inline">\textcolor{#7b2cbf}{1_{=1}(W_j)1_{=0}(W_k)}</span> is an indicator for a row, so its expectation is that row’s probability.  <span class="math display">\mathbb{E}[\textcolor{#7b2cbf}{1_{=1}(W_j)1_{=0}(W_k)}] = \begin{cases} 0 &amp; j=k \\ \dfrac{m_1m_0}{m(m-1)} &amp; j\ne k \end{cases}</span> </li>
 </ul>
 </section>
 <section id="sec-multiplying-sums" class="slide level2">
@@ -2088,10 +2068,10 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImVycm9yIjpmYWxzZSwiZXZhbCI6dHJ1
 <aside></aside></section>
 <section id="the-cross-term" class="slide level2">
 <h2 data-source-line="1424" data-source-end-line="1424">The Cross Term</h2>
-<!-- Mine on this slide: the "Remember" line is Skip's ask (chat#10342158) and the tooltips on the equals signs are asked for (chat#10307167, chat#10307422); "Cross-world" is his word (chat#10307456). The calculation, from the line that substitutes the indicator sums to the last line, is as he taught it. The struck-out full sum carries no tooltip: the "Remember" line names it ahead of time. The version with four added lines before the first taught one is the next slide, titled (alt). -->
+
 <ul>
-<li>We use <a href="#/sec-centering" class="quarto-xref">centering</a>, the <a href="#/sec-products-of-indicators" class="quarto-xref">expected products of indicators</a> and the <a href="#/sec-multiplying-sums" class="quarto-xref">product-of-sums identity</a>. <!-- writing-mgr, Nov 14: one line of links in place of the restated block and the separate Remember line, Skip chat#10487287 and chat#10487335 --> </li>
-<li data-source-line="1428" data-source-end-line="1428">Substitute the indicator sums into the cross term, multiply the sums, and take expectations. <!-- Original lead: chat#10290320, chat#10292503, chat#10292550. Reference added under chat#10466102, chat#10466114 and chat#10466269. --> <span class="math display">\begin{aligned}
+<li>We use <a href="#/sec-centering" class="quarto-xref">centering</a>, the <a href="#/sec-products-of-indicators" class="quarto-xref">expected products of indicators</a> and the <a href="#/sec-multiplying-sums" class="quarto-xref">product-of-sums identity</a>.  </li>
+<li data-source-line="1428" data-source-end-line="1428">Substitute the indicator sums into the cross term, multiply the sums, and take expectations.  <span class="math display">\begin{aligned}
 \mathbb{E}\bigl[\{\hat\mu(1)-\mu(1)\}\{\hat\mu(0)-\mu(0)\}\bigr]
 &amp;\explain{=}{Write each error as a sum over everyone, multiply the two sums, and take the expectation of each term.} \frac1{m_1m_0}\sum_{j=1}^m\sum_{k=1}^m z_j(1)z_k(0)\,
 \mathbb{E}[\textcolor{#7b2cbf}{1_{=1}(W_j)1_{=0}(W_k)}]\\
@@ -2106,15 +2086,15 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImVycm9yIjpmYWxzZSwiZXZhbCI6dHJ1
 </section>
 <section id="neymans-formula" class="slide level2">
 <h2 data-source-line="1459" data-source-end-line="1459">Assembly</h2>
-<!-- Mine on this slide: the list of two named steps in the preparation (the regrouping and the squared-deviation lines), the two added equalities in the calculation (the borrow shown before the sums; the named sigma^2(tau)/(m-1) before the final factoring) and every tooltip except "we borrow from the squared terms to complete the square", which is Skip's sentence (chat#10306332). The rest is as taught. -->
-<!-- writing-mgr, Nov 14, at Skip's direction: the three terms listed and identified (chat#10488717, chat#10489642), nothing left to remember (chat#10488736), one tall chain (chat#10489509) -->
+
+
 <ul>
 <li data-source-line="1464" data-source-end-line="1464">The variance is the three terms from <a href="#/squaring-the-error" class="quarto-xref">Squaring the Error</a>.
 <ul>
 <li data-source-line="1465" data-source-end-line="1465">The two squared terms are Homework 4’s variances.</li>
 <li data-source-line="1466" data-source-end-line="1466">The third is <a href="#/the-cross-term" class="quarto-xref">the <span class="groupb">cross</span> <span class="groupa">term</span></a>.</li>
 </ul></li>
-<li>The strategy is to borrow what we need from the squared terms to complete the square. <!-- Skip, chat#10488809 and chat#10488815: "For assembly, there's a strategy … borrow what you need to complete the square"; and his earlier sentence, chat#10306332 --> 
+<li>The strategy is to borrow what we need from the squared terms to complete the square.  
 <ul>
 <li data-source-line="1467" data-source-end-line="1467">The cross term needs <span class="math inline">\sigma^2(1)+\sigma^2(0)</span> beside it to make the <a href="#/sec-centering" class="quarto-xref" style="color: #1b9e77;">variance of the individual effects</a>.</li>
 <li>Each squared term can lend its share, because <span class="math inline">\frac{m-m_w}{m-1} = \frac{m}{m-1}-\frac{m_w}{m-1}</span>. <span class="math display">\begin{aligned}
@@ -2140,7 +2120,7 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImVycm9yIjpmYWxzZSwiZXZhbCI6dHJ1
 </section>
 <section id="what-do-we-do-about-it" class="slide level2 nostretch">
 <h2 data-source-line="1495" data-source-end-line="1495">A Conservative Standard Error</h2>
-<!-- writing-mgr, Nov 14, at Skip's direction (chat#10490412, chat#10490427, chat#10490468, chat#10490476): the three solutions side by side with their randomization distributions under them, then the statement, as on the taught slide; pictures in place of the taught tables (his chat#10314556). The one-at-a-time walkthrough written after class is removed. His taught extreme-case question and calculation are kept in the notes below, not on the slide. The slide that was titled What Do We Do About It? is merged in here at his direction (chat#10490991, chat#10491003, and his correction "You were to merge two slides"): its question is centered under the equation and its text follows; its single-histogram picture is removed. This slide carries that slide's id because Homework 7 links to it. -->
+
 <div class="columns">
 <div class="column" style="width:33%;">
 
@@ -2234,7 +2214,7 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImVycm9yIjpmYWxzZSwiZXZhbCI6dHJ1
 </section>
 <section id="making-the-case" class="slide level2 nostretch">
 <h2 data-source-line="1666" data-source-end-line="1666">Making the Case</h2>
-<!-- writing-mgr, Nov 14. Skip's go on changing randomizations by swaps (chat#10493742, chat#10493759); how change is shown: show the change, then ghost the old situation (chat#10494667); ghost every earlier arrow, dotted lines for what swaps with what, all six randomizations, people and spread side by side, text that doesn't wrap (chat#10495422 to chat#10495428). Four people only (chat#10493570 to chat#10493583). Group-mean lines in the group colours and the green arrow are his Nov 10 spec (chat#10305264). -->
+
 
 <div class="r-stack" style="width: 100%;" data-source-line="1670" data-source-end-line="1767">
 <div class="fragment fade-out" data-fragment-index="0" style="width: 100%;">
@@ -4810,24 +4790,7 @@ function installDeckStepCues(doc, reveal) {
     observeDeckHeights();
   }
 
-  // Re-post the extent when slide content settles at a new height. Figures
-  // and fonts arrive after reveal builds its pages, so the first post often
-  // measures short; the parent grows that slide's box to fit -- a tall slide
-  // stays tall. Deliberately NOT a ResizeObserver: our boxes are fixed by
-  // design and content growth is overflow, which no box resize reports.
-  // Widths never change here, so a taller box cannot reflow text and move
-  // heights again: posts stop when the content stops, by the check below.
-  //
-  // Late arrivals are not only images and fonts. A webR or OJS cell adds its
-  // output (editor, plots, tables) by script seconds after the deck loads,
-  // and reveal's own lazy loading and fragment steps add and resize nodes
-  // too. None of those fire a load event. On 2026-11-10 Skip's slide 13
-  // ("Exercise: CausalDoku Again") kept its authored height while the two
-  // plots its code drew landed below the frame, where the next slide painted
-  // over them: "MY SLIDE 13 CLIPS ... SLIDES ARE NEVER TO CLIP". So every
-  // mutation under .slides is a candidate: the debounce coalesces bursts and
-  // heightsMoved() drops the ones that changed nothing, which is what keeps
-  // this from chattering during reveal's own layout passes.
+  
   var deckHeightsSettled = false;
   var deckHeightTimer = null;
   function maybeRepostDeckExtent() {
@@ -4882,23 +4845,7 @@ function installDeckStepCues(doc, reveal) {
       deckLayoutStyle = document.createElement('style');
       document.head.appendChild(deckLayoutStyle);
     }
-    // =========================================================================
-    // DO NOT CHANGE — SLIDE UNCLIPPING INVARIANT (Skip, 2026-11-05):
-    //
-    // Skip's rule, in his words minus the swearing (this script ships inside
-    // every served and published page, so his exact quote cannot live here):
-    // slide rects must not clip; if content overflows, let it, and a faint
-    // line through it does not matter. Make it less brittle rather than
-    // designing around correct measurement. This was done once and then
-    // undone, so the comment says: don't change it.
-    //
-    // Every wrapper in the Reveal scroll-view strip (.reveal-viewport, .reveal,
-    // .slides, .scroll-page, .scroll-page-sticky, .scroll-page-content, and
-    // section / section.scrollable) MUST stay overflow:visible!important with
-    // max-height:none!important. Slide rects position the slide and draw the
-    // faint parent frame; they MUST NEVER clip overflowing content, even when
-    // contentHeight has not been measured yet or under-measures.
-    // =========================================================================
+    
     deckLayoutStyle.textContent = [
       '.reveal-viewport.reveal-scroll{overflow:visible!important}',
       '.reveal-viewport.reveal-scroll .slides{display:block!important;position:relative!important;width:max-content!important;height:max-content!important;overflow:visible!important}',
@@ -4949,15 +4896,7 @@ function installDeckStepCues(doc, reveal) {
       // only: anything nested keeps reveal's behaviour relative to its
       // outer.
       '.reveal-viewport.reveal-scroll .scroll-page-content>section{top:var(--tlda-section-top,0px)!important;left:0!important;transform:none!important}',
-      // Reveal's scroll-snap markers. They are siblings of the slide inside
-      // .scroll-page, they inherit the strip's height the same way the boxes
-      // above did -- measured at 1290 x 31000, 39 of them -- and being later in
-      // DOM order they paint over the slide and take every pointer. That is
-      // Skip's report that the browse tool doesn't interact with anything: a real click landed on
-      // .scroll-snap-point and never reached the code cell underneath.
-      //
-      // We drive navigation from the canvas, so reveal's snapping has nothing
-      // to do here. Size them to their page and take them out of hit-testing.
+      
       '.reveal-viewport.reveal-scroll .scroll-snap-point{height:100%!important;pointer-events:none!important}',
       // A slide's images are part of the flat page, not objects to pick up.
       // Left draggable, a pen or finger pressed on a plot in Browse starts the
@@ -5635,37 +5574,7 @@ function installDeckStepCues(doc, reveal) {
       }
     }
 
-    // Bring in the images for the slides the reader can actually see.
-    //
-    // Quarto emits every figure as a lazy img with data-src, never an eager
-    // one with src -- measured on the built deck: 34 lazy, 0 eager. Reveal
-    // swaps data-src to src in its visibility sweep, and in scroll view that
-    // sweep decides what is near FROM SCROLL POSITION. The strip never scrolls
-    // (see the deck CSS above), so the sweep always answers with the same few
-    // slides and every other figure stays unloaded for the life of the deck.
-    // Skip: "the picture on the Friday's Lab slide is there. From then on, I
-    // don't see pictures."
-    //
-    // This is the third symptom of that one cause, after navigation and
-    // fragments. The next person will meet a fourth.
-    //
-    // The slidechanged event is NOT the missing half -- measured, it fires on
-    // every move, 14 for 14. The loader is simply never called, so call it.
-    //
-    // Neighbours, not just the target: the deck is one row and he presents
-    // zoomed out, so the camera shows more than the slide it is addressed to.
-    // The distance is reveal's own configured viewDistance rather than a
-    // literal -- and when reveal does not state one we load the target alone
-    // rather than inventing a number. Unloading is deliberately left to reveal.
-    // Run done once every img in the current slide has finished loading
-    // (or failed), promoting a still-lazy data-src first, within maxMs.
-    //
-    // The target argument is the section the goto addressed. In the scroll-view strip
-    // Reveal's own current slide can still be the one before it (setCurrentScrollPage
-    // sets the address, not Reveal's pointer), so asking Reveal answers for the
-    // wrong slide: a single-slide capture then waited on slide 1's pictures and
-    // screenshotted slide 3 before its figure had loaded. A range from slide 1
-    // hid it, because visiting slide 2 had already preloaded slide 3.
+    
     function promoteSlideLazyMedia(section) {
       if (!section) return;
       if (Reveal.loadSlide) Reveal.loadSlide(section);
@@ -5937,16 +5846,7 @@ function installDeckStepCues(doc, reveal) {
           // the wrong page.
           scrollSlideForCapture(gotoTargetSection || (Reveal.getCurrentSlide && Reveal.getCurrentSlide()));
         }
-        // Capture hold only (the scrollIntoView flag is walk-only): answer
-        // when the addressed slide's images have loaded, not 50 ms after the
-        // address. The walk publishes the frame for a native screenshot as
-        // soon as this report arrives, and a lazily loaded figure that is
-        // still in flight screenshots as an empty body under its bullets.
-        // Measured 2026-10-21 on Skip's quality-assurance deck: the 1 MB
-        // coverage figure (sb-5-3, 9,608 points) came back empty in capture
-        // after capture while the 11 KB one beside it rendered; both are
-        // complete on disk and served. Bounded: a figure that never loads
-        // still gets its report, with whatever is there.
+        
         if (e.data.scrollIntoView === true) {
           var gotoRequestId = e.data.requestId;
           whenCurrentSlideImagesLoaded(10000, function() {
