@@ -1,0 +1,81 @@
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Package only the verified student files
+        shell: bash
+        # The private build checks the schedules, solutions and downloads.
+        # Update this fingerprint only from its checked student export.
+        env:
+          STUDENT_SHA256: '5d3049f3dfba744b6f994f592971f7e6f166238bd18177ffee7fe355400d15e0'
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib, os, pathlib, subprocess
+          root = pathlib.Path.cwd().resolve()
+          dest = pathlib.Path(os.environ['RUNNER_TEMP']) / 'student'
+          dest.mkdir()
+          names = subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
+          names.remove('')
+          names.remove('.github/workflows/pages.yml')
+          digest = hashlib.sha256()
+          for name in sorted(names):
+              path = root / name
+              if (path.resolve() != path or not path.is_file() or path.stat().st_nlink != 1
+                      or (name != '.nojekyll' and any(part.startswith('.') for part in name.split('/')))):
+                  raise SystemExit('Unexpected release path')
+              data = path.read_bytes()
+              target = dest / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              with target.open('xb') as output:
+                  output.write(data)
+              digest.update(name.encode() + b'\0' + hashlib.sha256(data).digest())
+          if digest.hexdigest() != os.environ['STUDENT_SHA256']:
+              raise SystemExit('Student files differ from the checked export')
+          print('Verified', len(names), 'files', digest.hexdigest())
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/student
+      - name: Check the Pages archive before deployment
+        shell: bash
+        run: |
+          python3 -I -B - <<'PY'
+          import os, pathlib, tarfile
+          temp = pathlib.Path(os.environ['RUNNER_TEMP'])
+          root = temp / 'student'
+          files = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
+          with tarfile.open(temp / 'artifact.tar', 'r:') as archive:
+              for member in archive:
+                  if member.isdir():
+                      continue
+                  name = member.name.removeprefix('./')
+                  if not member.isreg() or name not in files:
+                      raise SystemExit('Unexpected Pages archive entry')
+                  if archive.extractfile(member).read() != (root / name).read_bytes():
+                      raise SystemExit('Pages archive content mismatch')
+                  files.remove(name)
+          if files:
+              raise SystemExit('Incomplete Pages archive')
+          PY
+      - uses: actions/deploy-pages@v4
+        id: deployment

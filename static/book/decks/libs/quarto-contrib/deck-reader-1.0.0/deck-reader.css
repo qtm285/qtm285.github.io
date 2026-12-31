@@ -1,0 +1,39 @@
+/* deck-reader.css: layout the deck reader adds to an ordinary chapter. */
+
+/* Layers of one frame, overlaid the way .r-stack overlays them on a slide. */
+.reader-layers {
+  display: grid;
+}
+.reader-layers > .reader-layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* A step with no text of its own: the deck advanced the picture without
+   adding words. It holds just enough scroll to show that frame. */
+.reader-spacer {
+  min-height: 18vh;
+  color: #aaa;
+  text-align: center;
+}
+
+/* What the reader could not translate is said on the page. */
+.reader-note {
+  font-size: 0.8em;
+  color: #888;
+  border-left: 2px solid #ddd;
+  padding-left: 0.6em;
+  margin: 0.5em 0;
+}
+
+/* Pinned, a text-less step needs no room of its own: the runway gives every
+   frame its scroll distance. */
+.image-toggle-sidebar.pinned .reader-spacer {
+  display: none;
+}
+
+/* Flip-then-read (opt-in): the steps follow the pinned figure as ordinary
+   text, so a text-less step needs no room there either. */
+.image-toggle-after .reader-spacer {
+  display: none;
+}

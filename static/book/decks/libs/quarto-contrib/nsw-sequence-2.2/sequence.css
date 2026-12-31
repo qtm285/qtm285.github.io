@@ -1,0 +1,310 @@
+main { min-width: 0; }
+main img { max-width: 100%; }
+main .columns { display: flex; gap: 1rem; align-items: flex-start; }
+main .columns > .column { flex: 1 1 0; min-width: 0; }
+main .columns p, main .columns figure { margin-bottom: .45rem; }
+main .r-stack { display: grid; align-items: start; min-width: 0; }
+main .r-stack > * { grid-area: 1 / 1; min-width: 0; }
+main .fragment { visibility: hidden; }
+main .fragment.fade-out, main .fragment.reader-shown { visibility: visible; }
+main .fragment.reader-hidden { visibility: hidden; pointer-events: none; }
+main .fragment.reader-hidden * { visibility: hidden !important; }
+main .reader-static .r-stack { display: block; }
+main .reader-static .fragment,
+main .reader-static .fragment * { visibility: visible !important; pointer-events: auto !important; }
+main .math.display, main .katex-display { display: block; overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+main .reader-stage { background: transparent; display: flow-root; min-width: 0; }
+main .reader-stage h2 { margin-top: .8rem; }
+main .reader-stage .katex-display { margin: .4em 0; }
+main .reader-stage .column { overflow-x: auto; }
+main .reader-stage .r-stack { grid-template-columns: minmax(0,1fr); }
+/* Text-only stacks read in order in the chapter; a superseded build-up step is dropped */
+main .r-stack.reader-flow { display: block; }
+main .r-stack.reader-flow > .fragment.reader-hidden { display: none; }
+
+/* Italicized role subheadings & micro-labels so chapter intent is always clear */
+main h3.chapter-role-heading {
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-style: italic;
+  color: rgba(7, 59, 76, 0.78);
+  margin: 1.35rem 0 0.55rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(7, 59, 76, 0.10);
+}
+main .role-label {
+  display: inline-block;
+  font-style: italic;
+  font-weight: 500;
+  color: rgba(7, 59, 76, 0.72);
+  margin-right: 0.25rem;
+}
+
+/* Subtle panel titles above side-by-side figures */
+main .panel-label {
+  display: block;
+  font: 600 0.88rem/1.3 system-ui, -apple-system, sans-serif;
+  color: rgba(7, 59, 76, 0.72);
+  margin: 0 0 0.25rem;
+}
+
+/* Fixed-height exercise solution controls + soft borderless frosted mist (zero canvas layout shift) */
+main .reader-solution-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0.55rem 0 0.65rem;
+}
+main .reader-solution-btn {
+  border: 0;
+  border-bottom: 1px solid rgba(7, 59, 76, 0.22);
+  color: rgba(7, 59, 76, 0.58);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.1rem 0.05rem;
+  min-height: 24px;
+  font: italic 0.86rem/1.3 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+main .reader-solution-btn:hover {
+  color: rgba(7, 59, 76, 0.88);
+  border-bottom-color: rgba(7, 59, 76, 0.48);
+}
+main .reader-solution-variants {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+main .reader-solution-variants.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+main .reader-variant-btn {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: rgba(7, 59, 76, 0.42);
+  border-radius: 0;
+  padding: 0.08rem 0.05rem;
+  font: 0.78rem/1.25 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+main .reader-variant-btn:hover {
+  color: rgba(7, 59, 76, 0.72);
+}
+main .reader-variant-btn.active {
+  border-bottom-color: rgba(7, 59, 76, 0.46);
+  color: rgba(7, 59, 76, 0.80);
+  font-weight: 500;
+}
+
+main .reader-frosted-box {
+  position: relative;
+  margin: 0.4rem 0 0.7rem;
+}
+main .reader-frosted-box > .fragment.answer,
+main .reader-frosted-box > .chapter-frosted {
+  visibility: visible !important;
+  pointer-events: auto !important;
+  padding: 0.35rem 0;
+  border: 0;
+  transition: filter 180ms ease, opacity 180ms ease;
+}
+main .reader-frosted-box > .fragment.answer *,
+main .reader-frosted-box > .chapter-frosted * {
+  visibility: visible !important;
+}
+main .reader-frosted-box.is-frosted > .fragment.answer,
+main .reader-frosted-box.is-frosted > .chapter-frosted {
+  filter: blur(6px);
+  opacity: 0.24;
+  user-select: none;
+  pointer-events: none !important;
+}
+main .reader-frosted-box.is-frosted > .fragment.answer *,
+main .reader-frosted-box.is-frosted > .chapter-frosted * {
+  pointer-events: none !important;
+}
+main .reader-frosted-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+main .reader-frosted-box.is-frosted .reader-frosted-veil {
+  opacity: 1;
+  pointer-events: auto;
+}
+main .reader-frosted-hide {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  z-index: 4;
+  border: 0;
+  border-bottom: 1px solid rgba(7, 59, 76, 0.20);
+  background: rgba(255, 255, 255, 0.78);
+  color: rgba(7, 59, 76, 0.52);
+  border-radius: 0;
+  padding: 0.08rem 0.12rem;
+  font: italic 0.78rem/1.2 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 150ms ease, color 140ms ease;
+}
+main .reader-frosted-hide:hover {
+  color: rgba(7, 59, 76, 0.85);
+}
+main .reader-frosted-box.is-frosted .reader-frosted-hide {
+  opacity: 0;
+  pointer-events: none;
+}
+main .reader-frosted-label {
+  border: 0;
+  border-bottom: 1px solid rgba(7, 59, 76, 0.22);
+  background: transparent;
+  color: rgba(7, 59, 76, 0.56);
+  border-radius: 0;
+  padding: 0.1rem 0.05rem;
+  font: italic 0.86rem/1.3 system-ui, -apple-system, sans-serif;
+  pointer-events: none;
+}
+
+/* Delicate, faint thin underline-arrows: each sub-step segment reorients in place, right before its step and left after */
+main .reader-cue-prose {
+  position: relative;
+  padding-top: 1.5rem;
+  margin-top: -0.75rem;
+  /* Pen tuning for the step cues (see sequence.js). */
+  --cue-smoothing: 3;
+  --cue-speed-gain: 0.01;
+  --cue-stickiness: 12;
+  --cue-dwell: 60;
+}
+main .reader-cue-prose > *:not(.reader-under-svg):not(.reader-margin-cue) {
+  position: relative;
+  z-index: 1;
+}
+main .reader-cue-prose .step-cue {
+  cursor: pointer;
+  white-space: nowrap;
+}
+main .reader-under-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+main .quiet-arrow {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+main .quiet-arrow.shown {
+  opacity: 1;
+}
+main .quiet-arrow-shaft {
+  stroke: rgba(7, 59, 76, 0.20);
+  stroke-width: 1;
+  stroke-linecap: round;
+  fill: none;
+}
+main .quiet-arrow-head {
+  fill: rgba(7, 59, 76, 0.25);
+  stroke: none;
+}
+
+/* Ultra-quiet right-margin indicators, drawn outside the text column so the prose keeps its full width */
+main .reader-margin-cue {
+  position: absolute;
+  left: calc(100% + 1.2rem);
+  width: 8.4rem;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 0.16rem;
+  font: 0.76rem/1.25 system-ui, -apple-system, sans-serif;
+  color: rgba(7, 59, 76, 0.26);
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+main .reader-margin-cue.active-cue {
+  color: rgba(7, 59, 76, 0.42);
+}
+main .reader-margin-label,
+main .reader-margin-step {
+  border: 0;
+  background: transparent;
+  padding: 0.06rem 0.2rem;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+main .reader-margin-label::before {
+  content: "› ";
+  opacity: 0.6;
+}
+main .reader-margin-label:hover,
+main .reader-margin-step:hover {
+  color: rgba(7, 59, 76, 0.58);
+}
+main .reader-margin-step {
+  font-size: 0.72rem;
+  padding: 0.02rem 0.22rem;
+  border-bottom: 1px solid transparent;
+}
+main .reader-margin-step.active-step {
+  color: rgba(7, 59, 76, 0.52);
+  border-bottom-color: rgba(7, 59, 76, 0.38);
+}
+
+/* Phones: the labels sit in a row above their figure (see placeCueLabels). */
+@media screen and (max-width: 767.98px) {
+  main .reader-cue-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin: 0.2rem 0 0.3rem;
+  }
+  main .reader-cue-bar .reader-margin-cue {
+    position: static;
+    width: auto;
+    white-space: normal;
+    color: rgba(7, 59, 76, 0.72);
+  }
+  main .reader-cue-bar .reader-margin-cue.active-cue,
+  main .reader-cue-bar .reader-margin-step.active-step { color: rgb(7, 59, 76); }
+  main .reader-cue-bar button { padding: 0.45rem 0.35rem; }
+}
+
+@media print {
+  main .reader-solution-bar,
+  main .reader-frosted-veil,
+  main .reader-margin-cue,
+  main .reader-under-svg { display: none !important; }
+  main .reader-frosted-box.is-frosted > .fragment.answer,
+  main .reader-frosted-box.is-frosted > .chapter-frosted {
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  main .r-stack { display: block; }
+  main .fragment, main .fragment * { visibility: visible !important; }
+}

@@ -1,0 +1,74 @@
+/* The look of the course front page, in one place. The class site links this
+   file (index.template) and the page in tlda includes it (index.qmd), so a
+   change here changes both. Sizes are in px because the two pages have
+   different root font sizes. */
+@import url("https://fonts.googleapis.com/css?family=Raleway:400,300,600");
+
+body:has(.front-page) { background: #fff; }
+:is(.front-page, #quarto-document-content) {
+  box-sizing: border-box;
+  grid-column: 1 / -1;
+  width: 80%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0;
+  font: 400 15px/1.6 "Raleway", "HelveticaNeue", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #222;
+}
+@media (max-width: 549px) {
+  :is(.front-page, #quarto-document-content) { width: 85%; }
+}
+
+/* Titles. Quarto's headings sit two levels above the class site's. */
+:is(.front-page h3, #title-block-header h1.title) {
+  margin: 0 0 20px; border: 0; text-align: center;
+  font-family: inherit; font-size: 36px; font-weight: 300; line-height: 1.3; letter-spacing: -1px; color: inherit;
+}
+:is(.front-page h4, #quarto-document-content h2) {
+  margin: 0 0 20px; padding: 0; border: 0; opacity: 1;
+  font-family: inherit; font-size: 30px; font-weight: 300; line-height: 1.35; letter-spacing: -.8px; color: inherit;
+}
+:is(.front-page h5, #quarto-document-content h3) {
+  margin: 0 0 20px; padding: 0; border: 0; opacity: 1;
+  font-family: inherit; font-size: 24px; font-weight: 300; line-height: 1.5; letter-spacing: -.5px; color: inherit;
+}
+:is(.front-page h6, #quarto-document-content h4, #title-block-header p.subtitle) {
+  margin: 0 0 20px; padding: 0; border: 0; opacity: 1;
+  font-family: inherit; font-size: 15px; font-weight: 300; line-height: 1.6; letter-spacing: 0; color: inherit;
+}
+:is(.front-page h6, #title-block-header p.subtitle) { text-align: center; }
+
+/* Text */
+:is(.front-page, #quarto-document-content) :is(p, ul, ol) { margin-top: 0; margin-bottom: 25px; }
+:is(.front-page, #quarto-document-content) :is(ul, ol) { padding-left: 0; list-style-position: inside; }
+:is(.front-page, #quarto-document-content) li { margin-bottom: 10px; }
+:is(.front-page, #quarto-document-content) li > p { display: inline; }
+:is(.front-page, #quarto-document-content) a {
+  color: #1EAEDB; border: 0; text-decoration: underline; text-decoration-thickness: auto; text-underline-offset: auto;
+}
+:is(.front-page, #quarto-document-content) a:hover { color: #0FA0CE; }
+#next-class { text-align: center; }
+
+/* The top of the page in tlda, in the class site's order: picture, title, name.
+   Quarto adds a second copy of the picture as the book's cover; hide that one. */
+#quarto-document-content { display: flex; flex-direction: column; }
+#quarto-document-content > p:has(> img.quarto-cover-image) { display: none; }
+#quarto-document-content > p:has(> img[src$="example-plot.svg"]:not(.quarto-cover-image)) { order: -1; margin: 0; text-align: center; }
+#title-block-header { margin: 0; }
+#title-block-header .quarto-title-meta { display: block !important; margin: 0 0 25px; text-align: center; }
+#title-block-header .quarto-title-meta-heading { display: none; }
+#title-block-header .quarto-title-meta-contents p { margin: 0; font-size: 15px; }
+
+/* The schedule: one line per date, a thin rule under each, no boxes. */
+:is(.front-page, #quarto-document-content) table {
+  width: 100%; margin: 0 0 25px; border: 0; border-collapse: collapse; border-spacing: 0;
+  font-size: 15px; color: inherit; background: none;
+}
+:is(.front-page, #quarto-document-content) table :is(thead, colgroup) { display: none; }
+:is(.front-page, #quarto-document-content) tbody { border: 0; }
+:is(.front-page, #quarto-document-content) td {
+  padding: 12px 15px; border: 0; border-bottom: 1px solid #E1E1E1;
+  background: none; box-shadow: none; text-align: left; vertical-align: middle;
+}
+:is(.front-page, #quarto-document-content) td:first-child { box-sizing: border-box; width: 123px; padding-left: 0; white-space: nowrap; }
+:is(.front-page, #quarto-document-content) td:last-child { padding-right: 0; }

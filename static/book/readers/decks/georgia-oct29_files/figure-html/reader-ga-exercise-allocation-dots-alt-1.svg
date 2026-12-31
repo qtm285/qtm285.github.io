@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='792.00pt' height='216.00pt' viewBox='0 0 792.00 216.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3OTIuMDB8MC4wMHwyMTYuMDA='>
+    <rect x='0.00' y='0.00' width='792.00' height='216.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3OTIuMDB8MC4wMHwyMTYuMDA=)'>
+<rect x='0.00' y='0.00' width='792.00' height='216.00' style='stroke-width: 1.07; stroke: none;' />
+<rect x='32.22' y='4.98' width='630.27' height='193.51' style='stroke-width: 1.07; stroke: none;' />
+<polyline points='32.22,197.98 662.49,197.98 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='32.22,152.12 662.49,152.12 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='32.22,106.26 662.49,106.26 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='32.22,60.40 662.49,60.40 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='32.22,14.54 662.49,14.54 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='183.64,198.49 183.64,4.98 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='347.35,198.49 347.35,4.98 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='511.06,198.49 511.06,4.98 ' style='stroke-width: 0.53; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='32.22,175.05 662.49,175.05 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='32.22,129.19 662.49,129.19 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='32.22,83.33 662.49,83.33 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='32.22,37.47 662.49,37.47 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='101.79,198.49 101.79,4.98 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='265.50,198.49 265.50,4.98 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='429.20,198.49 429.20,4.98 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<polyline points='592.91,198.49 592.91,4.98 ' style='stroke-width: 1.07; stroke: #FFFFFF; stroke-linecap: butt;' />
+<circle cx='183.64' cy='152.70' r='2.49' style='stroke-width: 0.71; stroke: #118AB2; fill: #118AB2;' />
+<circle cx='347.35' cy='189.55' r='2.49' style='stroke-width: 0.71; stroke: #EF476F; fill: #EF476F;' />
+<text x='18.60' y='179.86' text-anchor='middle' style='font-size: 14.00px;fill: #606C70; font-family: "Liberation Sans";' textLength='27.23px' lengthAdjust='spacingAndGlyphs'>1.00</text>
+<text x='18.60' y='134.00' text-anchor='middle' style='font-size: 14.00px;fill: #606C70; font-family: "Liberation Sans";' textLength='27.23px' lengthAdjust='spacingAndGlyphs'>1.25</text>
+<text x='18.60' y='88.14' text-anchor='middle' style='font-size: 14.00px;fill: #606C70; font-family: "Liberation Sans";' textLength='27.23px' lengthAdjust='spacingAndGlyphs'>1.50</text>
+<text x='18.60' y='42.28' text-anchor='middle' style='font-size: 14.00px;fill: #606C70; font-family: "Liberation Sans";' textLength='27.23px' lengthAdjust='spacingAndGlyphs'>1.75</text>
+<text x='101.79' y='209.57' text-anchor='middle' style='font-size: 14.00px;fill: #606C70; font-family: "Liberation Sans";' textLength='28.02px' lengthAdjust='spacingAndGlyphs'>20%</text>
+<text x='265.50' y='209.57' text-anchor='middle' style='font-size: 14.00px;fill: #606C70; font-family: "Liberation Sans";' textLength='28.02px' lengthAdjust='spacingAndGlyphs'>40%</text>
+<text x='429.20' y='209.57' text-anchor='middle' style='font-size: 14.00px;fill: #606C70; font-family: "Liberation Sans";' textLength='28.02px' lengthAdjust='spacingAndGlyphs'>60%</text>
+<text x='592.91' y='209.57' text-anchor='middle' style='font-size: 14.00px;fill: #606C70; font-family: "Liberation Sans";' textLength='28.02px' lengthAdjust='spacingAndGlyphs'>80%</text>
+</g>
+</g>
+</svg>
