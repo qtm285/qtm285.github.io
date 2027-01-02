@@ -859,6 +859,9 @@ window.__tldaKatexMacros = {
 })()
 
 </script>
+<style>
+div.callout-exercise > .callout-header:has(.callout-title-container > .screen-reader-only:only-child) { display: none !important; }
+</style>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../katex-assets/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -965,7 +968,7 @@ window.Quarto = {
 <h1>Summary</h1>
 <p>This assignment has two connected parts—both working in <strong>saturated models</strong>, before we fit lines or curves next week:</p>
 <ol type="1">
-<li><strong>Calibrating interval estimates for complex summaries.</strong> Using the California income data from <a href="../decks/chapter-multivariate-adjustment-slides.html">Multivariate Analysis</a> and <a href="homework-covariate-shift.html">Homework 2</a>, we implement the general form <span class="math inline">\sum_{w,x}\hat\alpha(w,x)\hat\mu(w,x)</span> from <a href="../decks/chapter-inference-for-complicated-summaries-slides.html">Inference for Complicated Summaries</a> and compare bootstrap, normal-approximation, and union-bound (Bonferroni) intervals.</li>
+<li><strong>Calibrating interval estimates for complex summaries.</strong> Using the California income data from <a href="../decks/chapter-multivariate-adjustment-slides.html">Multivariate Analysis</a> and <a href="homework-covariate-shift.html">Homework 1</a>, we implement the general form <span class="math inline">\sum_{w,x}\hat\alpha(w,x)\hat\mu(w,x)</span> from <a href="../decks/chapter-inference-for-complicated-summaries-slides.html">Inference for Complicated Summaries</a> and compare bootstrap, normal-approximation, and union-bound (Bonferroni) intervals.</li>
 <li><strong>Simulating a conditionally randomized experiment.</strong> Following <a href="../decks/chapter-conditional-randomization-slides.html">Conditionally Randomized Experiments</a>, you will build a potential-outcomes simulator for a campaign-donation experiment, check that saturated estimators of the ATE and ATT are centered on their targets, check interval coverage for the ATE, and see how inverse-probability weighting with a <em>known</em> randomization probability <span class="math inline">\pi(x)</span> works directly on sample averages—without needing least squares.</li>
 </ol>
 <p>Organizing your code so that it looks as much like the mathematical notation as possible really pays off here. We’ll use <code>tidyverse</code> throughout.</p>
@@ -1001,7 +1004,7 @@ window.Quarto = {
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-ca-income-plots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;42.1
+Figure&nbsp;1
 </figcaption>
 </figure>
 </div>
@@ -1015,7 +1018,7 @@ Figure&nbsp;42.1
 </span> Replacing <span class="math inline">\mu</span>, <span class="math inline">m_{wx}</span>, and <span class="math inline">m_w</span> by the sample cell means <span class="math inline">\hat\mu(w,x) = \frac{1}{N_{wx}}\sum_{i:W_i=w, X_i=x} Y_i</span> and sample counts <span class="math inline">N_{wx}, N_w</span> gives our saturated sample estimators <span class="math inline">\hat\Delta_{\text{raw}}, \hat\Delta_0, \hat\Delta_1, \hat\Delta_{\text{all}}</span>.</p>
 <section id="calculating-point-estimates-three-ways" class="level2">
 <h2 class="anchored" data-anchor-id="calculating-point-estimates-three-ways">Calculating Point Estimates Three Ways</h2>
-<p>Let’s load <code>data/ca-income.csv</code> and implement <a href="homework-covariate-shift.html#exr-calc-ca-estimator">Homework 2’s table calculation</a> directly on the raw observations—three ways:</p>
+<p>Let’s load <code>data/ca-income.csv</code> and implement <a href="homework-covariate-shift.html#exr-calc-ca-estimator">Homework 1’s table calculation</a> directly on the raw observations—three ways:</p>
 <ol type="1">
 <li>Summing over people,</li>
 <li>Using “histogram form” weights <span class="math inline">P_{x\mid 1}, P_{x\mid 0}, P_x</span>, and</li>
@@ -1100,7 +1103,7 @@ Figure&nbsp;42.1
 </div>
 </div>
 <div id="exr-calc" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 42.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 1</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1141,7 +1144,7 @@ Figure&nbsp;42.1
 </section>
 <section id="calibrating-interval-estimates" class="level2">
 <h2 class="anchored" data-anchor-id="calibrating-interval-estimates">Calibrating Interval Estimates</h2>
-<p>Now let’s calibrate 95% confidence intervals around these point estimates using the bootstrap and normal approximation. Below I’ve done the bootstrap for <span class="math inline">\hat\Delta_{\text{raw}}</span> and <span class="math inline">\hat\Delta_1</span> using <span class="math inline">1{,}000</span> bootstrap draws (using <code>default = mean(Ystar)</code> if a bootstrap cell ever goes empty; see <a href="homework-conditioning.html#empty-groups">Homework 1</a>).</p>
+<p>Now let’s calibrate 95% confidence intervals around these point estimates using the bootstrap and normal approximation. Below I’ve done the bootstrap for <span class="math inline">\hat\Delta_{\text{raw}}</span> and <span class="math inline">\hat\Delta_1</span> using <span class="math inline">1{,}000</span> bootstrap draws (using <code>default = mean(Ystar)</code> if a bootstrap cell ever goes empty; see <a href="homework-conditioning.html#empty-groups">Homework 0</a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>width <span class="ot">=</span> <span class="cf">function</span>(draws, <span class="at">center =</span> <span class="fu">mean</span>(draws), <span class="at">alpha =</span> <span class="fl">0.05</span>) {</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  covg.dif <span class="ot">=</span> <span class="cf">function</span>(w) <span class="fu">mean</span>(center <span class="sc">-</span> w <span class="sc">/</span> <span class="dv">2</span> <span class="sc">&lt;=</span> draws <span class="sc">&amp;</span> draws <span class="sc">&lt;=</span> center <span class="sc">+</span> w <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> alpha)</span>
@@ -1213,7 +1216,7 @@ Figure&nbsp;42.1
 </div>
 </div>
 <div id="exr-calibration-review" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 42.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 2</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1245,7 +1248,7 @@ Figure&nbsp;42.1
 </div>
 </div>
 <div id="exr-calibrate-intervals" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 42.3</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 3</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1258,7 +1261,7 @@ Figure&nbsp;42.1
 <div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p>Extend the bootstrap loop to include <span class="math inline">\hat\Delta_0</span> and <span class="math inline">\hat\Delta_\text{all}</span>, draw their annotated bootstrap histograms, and report bootstrap-calibrated 95% confidence intervals around your point estimates from <a href="#exr-calc" class="quarto-xref">Exercise&nbsp;<span>42.1</span></a>.</p>
+<p>Extend the bootstrap loop to include <span class="math inline">\hat\Delta_0</span> and <span class="math inline">\hat\Delta_\text{all}</span>, draw their annotated bootstrap histograms, and report bootstrap-calibrated 95% confidence intervals around your point estimates from <a href="#exr-calc" class="quarto-xref">Exercise&nbsp;<span>1</span></a>.</p>
 </div>
 </div>
 </div>
@@ -1322,7 +1325,7 @@ Figure&nbsp;42.1
 </div>
 </div>
 <div id="exr-normal-intervals" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 42.4</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 4</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1337,7 +1340,7 @@ Figure&nbsp;42.1
 <div class="callout-exercise">
 <ol type="1">
 <li>Based on the red normal curves overlaid on the bootstrap histograms above, does ignoring the random-weights variance term noticeably underestimate the spread of <span class="math inline">\hat\Delta_{\text{raw}}</span> or <span class="math inline">\hat\Delta_1</span> here? (Yes or No, plus a sentence explaining how you tell.)</li>
-<li>Using your <code>alphahat.0</code> and <code>alphahat.all</code> from <a href="#exr-calc" class="quarto-xref">Exercise&nbsp;<span>42.1</span></a>, compute normal-approximation 95% confidence intervals (<span class="math inline">\pm 1.96\sqrt{\hat V}</span>) for <span class="math inline">\Delta_0</span> and <span class="math inline">\Delta_{\text{all}}</span> and compare their endpoints to <code>bootstrap.interval.0</code> and <code>bootstrap.interval.all</code>.</li>
+<li>Using your <code>alphahat.0</code> and <code>alphahat.all</code> from <a href="#exr-calc" class="quarto-xref">Exercise&nbsp;<span>1</span></a>, compute normal-approximation 95% confidence intervals (<span class="math inline">\pm 1.96\sqrt{\hat V}</span>) for <span class="math inline">\Delta_0</span> and <span class="math inline">\Delta_{\text{all}}</span> and compare their endpoints to <code>bootstrap.interval.0</code> and <code>bootstrap.interval.all</code>.</li>
 </ol>
 </div>
 </div>
@@ -1364,7 +1367,7 @@ Figure&nbsp;42.1
 </div>
 </div>
 <div id="exr-bonferroni-looks" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 42.5</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 5</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1379,7 +1382,7 @@ Figure&nbsp;42.1
 <div class="callout-exercise">
 <p>Suppose a report presents confidence intervals for <strong>all four</strong> summaries (<span class="math inline">\Delta_{\text{raw}}, \Delta_0, \Delta_1, \Delta_{\text{all}}</span>) at once, and we want at least a <span class="math inline">95\%</span> chance that <em>every</em> reported interval covers its target simultaneously.</p>
 <ol type="1">
-<li>Using <a href="homework-conditioning.html#exr-union-bound">Homework 1’s union bound</a>, what individual confidence level <span class="math inline">1 - \alpha_{\text{each}}</span> (and normal multiplier <code>qnorm(1 - alpha.each / 2)</code> in place of <span class="math inline">1.96</span>) guarantees simultaneous miscoverage at most <span class="math inline">5\%</span> across all four intervals, without assuming the four estimators are independent?</li>
+<li>Using <a href="homework-conditioning.html#exr-union-bound">Homework 0’s union bound</a>, what individual confidence level <span class="math inline">1 - \alpha_{\text{each}}</span> (and normal multiplier <code>qnorm(1 - alpha.each / 2)</code> in place of <span class="math inline">1.96</span>) guarantees simultaneous miscoverage at most <span class="math inline">5\%</span> across all four intervals, without assuming the four estimators are independent?</li>
 <li>Now suppose an investigator plans to check one summary’s interval twice—once mid-survey at <span class="math inline">n = 1{,}000</span> and again at the end of data collection at <span class="math inline">n = 2{,}271</span>—and wants at least a <span class="math inline">95\%</span> chance that <em>both</em> looks cover the true parameter simultaneously. What individual confidence level and normal multiplier at each look guarantee that?</li>
 </ol>
 </div>
@@ -1409,7 +1412,7 @@ Figure&nbsp;42.1
 <h1>Part 2: Simulating a Conditionally Randomized Experiment</h1>
 <p>Now let’s bring fake-data simulation into causal inference, working with the campaign-donation pilot study from <a href="../decks/chapter-conditional-randomization-slides.html">Conditionally Randomized Experiments</a>. We have a list of <span class="math inline">m = 1{,}000</span> potential donors and want to estimate the effect of contacting them by <span class="groupb">phone (<span class="math inline">w = 1</span>)</span> rather than <span class="groupa">email (<span class="math inline">w = 0</span>)</span>: <span class="math display">
 \text{ATE} = \frac{1}{m}\sum_{j=1}^m \cb*{\textcolor{#00BFC4}{y_j(1)} - \textcolor{#F8766D}{y_j(0)}}.
-</span> To simulate a conditionally randomized experiment, we go in three explicit stages—and we will reuse this exact simulator later in <a href="homework-estimating-average-treatment-effects.html">Homework 7</a> when we move to nonsaturated regression models!</p>
+</span> To simulate a conditionally randomized experiment, we go in three explicit stages—and we will reuse this exact simulator later in <a href="homework-estimating-average-treatment-effects.html">Homework 6</a> when we move to nonsaturated regression models!</p>
 <section id="step-0-make-up-the-population-of-potential-outcomes-once" class="level3">
 <h3 class="anchored" data-anchor-id="step-0-make-up-the-population-of-potential-outcomes-once">Step 0: Make Up the Population of Potential Outcomes <em>(Once)</em></h3>
 <p>Each person <span class="math inline">j</span> in the population has an age <span class="math inline">x_j \in \{20, 30, 40, 50\}</span> and two potential outcomes <span class="math inline">y_j(0), y_j(1)</span>. We generate this population <em>once</em> and hold it fixed across all simulated experiments:</p>
@@ -1501,7 +1504,7 @@ Figure&nbsp;42.1
 </div>
 </div>
 <div id="exr-att-conditional-randomization" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 43.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 6</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1545,7 +1548,7 @@ Figure&nbsp;42.1
 <section id="writing-the-experiment-simulator-and-checking-saturated-estimators" class="level2">
 <h2 class="anchored" data-anchor-id="writing-the-experiment-simulator-and-checking-saturated-estimators">Writing the Experiment Simulator and Checking Saturated Estimators</h2>
 <div id="exr-simulate-conditional-experiment" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 43.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 7</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1609,7 +1612,7 @@ Figure&nbsp;42.1
 \end{aligned}
 </span> Notice the difference: <span class="math inline">\hat\theta_0</span> (Horvitz–Thompson) divides by <span class="math inline">n</span>, where the weights have <em>expected</em> sum <span class="math inline">n</span> in each group, while <span class="math inline">\hat\theta_1</span> (normalized / Hájek IPW) normalizes by the realized sum of weights in each group.</p>
 <div id="exr-unbiased-ipw-estimator" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 43.3</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 8</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1624,7 +1627,7 @@ Figure&nbsp;42.1
 <div class="callout-exercise">
 <ol type="1">
 <li>Exactly one of <span class="math inline">\hat\theta_0</span> and <span class="math inline">\hat\theta_1</span> is <em>unbiased</em> for the ATE at finite <span class="math inline">n</span>. Which one? Prove that it is unbiased using iterated expectations and the indicator trick.</li>
-<li>On your <span class="math inline">1{,}000</span> simulated experiments <code>po.samples</code> from <a href="#exr-simulate-conditional-experiment" class="quarto-xref">Exercise&nbsp;<span>43.2</span></a>, compute <span class="math inline">\hat\theta_0</span> and <span class="math inline">\hat\theta_1</span> and compare their means and standard deviations against the saturated cell-mean estimator <span class="math inline">\hat\Delta_{\text{all}}</span>. Which estimator is noisier here, and why?</li>
+<li>On your <span class="math inline">1{,}000</span> simulated experiments <code>po.samples</code> from <a href="#exr-simulate-conditional-experiment" class="quarto-xref">Exercise&nbsp;<span>7</span></a>, compute <span class="math inline">\hat\theta_0</span> and <span class="math inline">\hat\theta_1</span> and compare their means and standard deviations against the saturated cell-mean estimator <span class="math inline">\hat\Delta_{\text{all}}</span>. Which estimator is noisier here, and why?</li>
 </ol>
 </div>
 </div>
@@ -1656,7 +1659,7 @@ Figure&nbsp;42.1
 </div>
 </div>
 <div id="exr-ate-approximate" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 43.4</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 9</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1669,7 +1672,7 @@ Figure&nbsp;42.1
 <div id="callout-18" class="callout-18-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p><em>Extra Credit</em>. Using the linear ratio approximation from <a href="homework-06.html">Homework 6</a>, explain in three or four sentences why <span class="math inline">\hat\theta_1</span> is nearly unbiased for large <span class="math inline">n</span> even though it is a ratio of random sums.</p>
+<p><em>Extra Credit</em>. Using the linear ratio approximation from <a href="homework-06.html">last fall’s Homework 6</a>, explain in three or four sentences why <span class="math inline">\hat\theta_1</span> is nearly unbiased for large <span class="math inline">n</span> even though it is a ratio of random sums.</p>
 </div>
 </div>
 </div>
@@ -2375,11 +2378,13 @@ setTimeout(function() {
 
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script><script type="application/json" id="tlda-deck-r-context">{"sharedImage":{"dataFile":"qtm285-shared.data.gz","metadataFile":"qtm285-shared.js.metadata"},"chunks":["library(ggplot2)\nlibrary(dplyr)\nlibrary(purrr)\nlibrary(tidyr)\nlibrary(htmltools)\nlibrary(scales)\nlibrary(knitr)\n\ndefault.seed = 0\npercent = label_percent(accuracy=1)\npercentpoint = label_percent(accuracy=.1)\napprox  = function(x,accuracy=.01) { \n    label_number(accuracy=accuracy, scale_cut=cut_short_scale())(x) \n}\nthousand = function(x, accuracy=.1) {\n    approx(round((x/1000) / accuracy) * 1000 * accuracy, accuracy)\n}\nround2 = function(x) { round(x, 2) }","twocolor.red   = rgb(248,118,109, maxColorValue=255)\ntwocolor.green = rgb(0,191,196,   maxColorValue=255)\ngroupa = twocolor.red\ngroupb = twocolor.green\n\npink     = '#ef476f'  # rgb(239,71,111)\nmustard  = '#ffd166'  # rgb(255,209,102)\ngreen    = '#06d6a0'  # rgb(6, 214,160)\nteal     = '#118ab2'  # rgb(17,138,178)\nmidnight = '#073b4c'  # rgb(7,59,76)\n# fwiw, col2rgb is a function that converts a color to its RGB values\n\nmap.background = green\npolla  = midnight\npollb  = pink\npollc  = teal\npolld  = green\npolle  = mustard\n# THESE COLORS ARE DEFINED IN class.scss, TOO. IF YOU CHANGE THEM HERE, CHANGE THEM THERE.","with_seed = function(x, seed=default.seed) {\n    had_seed = exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    if(had_seed) {\n        old_seed = get(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    }\n    on.exit({\n        if(had_seed) {\n            assign(\".Random.seed\", old_seed, envir=.GlobalEnv)\n        } else if(exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)) {\n            rm(\".Random.seed\", envir=.GlobalEnv)\n        }\n    }, add=TRUE)\n    set.seed(seed)\n    force(x)\n}","set.seed(1)\nyears = 8:20\nscale_y = function(limits = c(0, 2e5), breaks = seq(0, max(limits), by = 25e3), ...) {\n  list(\n    scale_y_continuous(breaks = breaks, labels = scales::label_dollar(scale = 1e-3, suffix = \"k\"), ...),\n    coord_cartesian(ylim = limits)\n  )\n}\nscale_x = function(limits = c(min(years) - 0.5, max(years) + 0.5)) {\n  scale_x_continuous(breaks = years, labels = sprintf(\"%dy\", years), limits = limits)\n}\nearnings = read.csv(\"data/ca-income.csv\")\npop.earnings = read.csv(\"data/pop-earnings.csv\")","ca = read.csv(\"data/ca-income.csv\")\nsam = data.frame(\n  w = ca$sex == \"female\",\n  x = ca$education,\n  y = ca$income\n)\n\nsummaries = sam |>\n  group_by(w, x) |>\n  summarize(muhat = mean(y), sigmahat = sd(y), Nwx = n(), .groups = \"drop\")\n\nsummary.lookup = function(column.name, summaries, default = NA) {\n  function(w, x) {\n    out = left_join(data.frame(w = w, x = x),\n                    summaries[, c(\"w\", \"x\", column.name)],\n                    by = c(\"w\", \"x\")) |>\n      pull(column.name)\n    out[is.na(out)] = default\n    out\n  }\n}\n\nmuhat    = summary.lookup(\"muhat\",    summaries)\nsigmahat = summary.lookup(\"sigmahat\", summaries)\nNwx      = summary.lookup(\"Nwx\",      summaries)\n\nW = sam$w;  X = sam$x;  Y = sam$y\nx = unique(X);  n = length(Y)\n\n# 1. Sum-over-people form (for raw and Delta_1)\nDeltahat.raw = mean(Y[W == 1]) - mean(Y[W == 0])\nDeltahat.1   = mean(muhat(1, X[W == 1]) - muhat(0, X[W == 1]))\n\n# 2. Histogram form\nNw   = function(w) sum(Nwx(w, x))\nPx.1 = function(x) Nwx(1, x) / Nw(1)\nPx.0 = function(x) Nwx(0, x) / Nw(0)\nPx   = function(x) (Nwx(0, x) + Nwx(1, x)) / n\n\nDeltahat.raw.histform = sum(Px.1(x) * muhat(1, x)) - sum(Px.0(x) * muhat(0, x))\nDeltahat.1.histform   = sum(Px.1(x) * (muhat(1, x) - muhat(0, x)))","alphahat.raw = function(w, x) ifelse(w == 1, Px.1(x), -Px.0(x))\nalphahat.1   = function(w, x) ifelse(w == 1, Px.1(x), -Px.1(x))\n\ngeneral.form.estimate = function(alphahat, muhat, w, x) {\n  grid = expand_grid(w = w, x = x)\n  sum(alphahat(grid$w, grid$x) * muhat(grid$w, grid$x))\n}\n\nDeltahat.raw.generalform = general.form.estimate(alphahat.raw, muhat, w = c(0, 1), x = x)\nDeltahat.1.generalform   = general.form.estimate(alphahat.1,   muhat, w = c(0, 1), x = x)\n\nc(Deltahat.raw, Deltahat.raw.histform, Deltahat.raw.generalform)\nc(Deltahat.1,   Deltahat.1.histform,   Deltahat.1.generalform)"]}</script><script type="application/x-quarto-qmd" data-hw-notebook-source>---
 title: "Homework: Calibration and Causal Simulation in Saturated Models"
-tlda-classroom-server: "https://class.skipstats.now"
+tlda-classroom-server: "https://class.cormorant-matrix.ts.net"
 withhold-solutions: true
 ready: true
 tlda-role: main
 tlda-classroom-assignment: "spring27-calibration-for-complex-summaries"
+crossref:
+  chapters: false
 format:
   html:
     theme: [default, "class.scss"]
@@ -2405,8 +2410,32 @@ filters:
 #| label: class-library
 #| cache: false
 #| include: false
+# Install the R packages this homework uses, if they aren't on this computer yet.
+if (!grepl("emscripten", R.version$platform)) local({
+    needed = c("tidyverse", "knitr", "rmarkdown", "kableExtra", "htmltools", "scales", "gt", "rstudioapi")
+    not.here = function() needed[!nzchar(vapply(needed, function(p) system.file(package = p), ""))]
+    if (!length(not.here())) return(invisible())
+    if (!interactive()) stop("This homework uses R packages that aren't on this computer yet. Open it in Positron and run its first chunk, which installs them. Then render it again.", call. = FALSE)
+    cran = "https://cloud.r-project.org"
+    if (!nrow(suppressWarnings(available.packages(repos = cran)))) stop("This homework uses R packages that aren't on this computer yet, and R can't reach the internet to get them. Connect, then run this chunk again.", call. = FALSE)
+    message("Installing the R packages this homework uses. This happens once. It usually takes a few minutes, and longer on a slow connection, so let it finish.")
+    options(timeout = max(600, getOption("timeout")))
+    # Use your own package folder, so R never has to ask where to put them.
+    own = path.expand(strsplit(Sys.getenv("R_LIBS_USER"), .Platform$path.sep)[[1]][1])
+    if (!is.na(own) && own != "NULL") {
+        dir.create(own, recursive = TRUE, showWarnings = FALSE)
+        .libPaths(c(own, .libPaths()))
+    }
+    install.packages(not.here(), lib = .libPaths()[1], repos = cran, type = .Platform$pkgType)
+    if (length(not.here())) stop("R couldn't install ", paste(not.here(), collapse = ", "), ". Please send me the messages above, and I'll help you sort it out.", call. = FALSE)
+})
+# Work in the folder this homework is in, even if R started somewhere else.
+if (interactive() && requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    here = tryCatch(dirname(rstudioapi::documentPath()), error = function(e) NULL)
+    if (length(here) == 1 && dir.exists(file.path(here, "shared/qtm285base/R"))) setwd(here)
+}
 library.files = sort(list.files("shared/qtm285base/R", pattern = "[.][Rr]$", full.names = TRUE))
-if (!length(library.files)) stop("class library missing at shared/qtm285base/R")
+if (!length(library.files)) stop("R can't find this homework's files. Unzip the download, then use File > Open Folder to open the whole homework folder.", call. = FALSE)
 for (f in library.files) source(f)
 ```
 {{< include shared/shared-style.qmd >}}
@@ -2436,7 +2465,7 @@ pop.earnings = read.csv("data/pop-earnings.csv")
 
 This assignment has two connected parts—both working in **saturated models**, before we fit lines or curves next week:
 
-1. **Calibrating interval estimates for complex summaries.** Using the California income data from [Multivariate Analysis](https://qtm285.github.io/static/book/decks/chapter-multivariate-adjustment-slides.html) and [Homework 2](https://qtm285.github.io/static/book/homework/homework-covariate-shift.html), we implement the general form $\sum_{w,x}\hat\alpha(w,x)\hat\mu(w,x)$ from [Inference for Complicated Summaries](https://qtm285.github.io/static/book/decks/chapter-inference-for-complicated-summaries-slides.html) and compare bootstrap, normal-approximation, and union-bound (Bonferroni) intervals.
+1. **Calibrating interval estimates for complex summaries.** Using the California income data from [Multivariate Analysis](https://qtm285.github.io/static/book/decks/chapter-multivariate-adjustment-slides.html) and [Homework 1](https://qtm285.github.io/static/book/homework/homework-covariate-shift.html), we implement the general form $\sum_{w,x}\hat\alpha(w,x)\hat\mu(w,x)$ from [Inference for Complicated Summaries](https://qtm285.github.io/static/book/decks/chapter-inference-for-complicated-summaries-slides.html) and compare bootstrap, normal-approximation, and union-bound (Bonferroni) intervals.
 2. **Simulating a conditionally randomized experiment.** Following [Conditionally Randomized Experiments](https://qtm285.github.io/static/book/decks/chapter-conditional-randomization-slides.html), you will build a potential-outcomes simulator for a campaign-donation experiment, check that saturated estimators of the ATE and ATT are centered on their targets, check interval coverage for the ATE, and see how inverse-probability weighting with a *known* randomization probability $\pi(x)$ works directly on sample averages—without needing least squares.
 
 Organizing your code so that it looks as much like the mathematical notation as possible really pays off here. We'll use `tidyverse` throughout.
@@ -2501,7 +2530,7 @@ Replacing $\mu$, $m_{wx}$, and $m_w$ by the sample cell means $\hat\mu(w,x) = \f
 
 ## Calculating Point Estimates Three Ways
 
-Let's load `data/ca-income.csv` and implement [Homework 2's table calculation](https://qtm285.github.io/static/book/homework/homework-covariate-shift.html#exr-calc-ca-estimator) directly on the raw observations—three ways:
+Let's load `data/ca-income.csv` and implement [Homework 1's table calculation](https://qtm285.github.io/static/book/homework/homework-covariate-shift.html#exr-calc-ca-estimator) directly on the raw observations—three ways:
 
 1. Summing over people,
 2. Using "histogram form" weights $P_{x\mid 1}, P_{x\mid 0}, P_x$, and
@@ -2611,7 +2640,7 @@ Deltahat.all = general.form.estimate(alphahat.all, muhat, w = c(0, 1), x = x)
 
 ## Calibrating Interval Estimates
 
-Now let's calibrate 95% confidence intervals around these point estimates using the bootstrap and normal approximation. Below I've done the bootstrap for $\hat\Delta_{\text{raw}}$ and $\hat\Delta_1$ using $1{,}000$ bootstrap draws (using `default = mean(Ystar)` if a bootstrap cell ever goes empty; see [Homework 1](https://qtm285.github.io/static/book/homework/homework-conditioning.html#empty-groups)).
+Now let's calibrate 95% confidence intervals around these point estimates using the bootstrap and normal approximation. Below I've done the bootstrap for $\hat\Delta_{\text{raw}}$ and $\hat\Delta_1$ using $1{,}000$ bootstrap draws (using `default = mean(Ystar)` if a bootstrap cell ever goes empty; see [Homework 0](https://qtm285.github.io/static/book/homework/homework-conditioning.html#empty-groups)).
 
 ```{r}
 #| label: boot-raw-and-1
@@ -2770,7 +2799,7 @@ Vhat.all = sum(alphahat.all(ww, xx)^2 * sigmahat(ww, xx)^2 / Nwx(ww, xx))
 ::: {#exr-bonferroni-looks .callout-exercise}
 Suppose a report presents confidence intervals for **all four** summaries ($\Delta_{\text{raw}}, \Delta_0, \Delta_1, \Delta_{\text{all}}$) at once, and we want at least a $95\%$ chance that *every* reported interval covers its target simultaneously.
 
-1. Using [Homework 1's union bound](https://qtm285.github.io/static/book/homework/homework-conditioning.html#exr-union-bound), what individual confidence level $1 - \alpha_{\text{each}}$ (and normal multiplier `qnorm(1 - alpha.each / 2)` in place of $1.96$) guarantees simultaneous miscoverage at most $5\%$ across all four intervals, without assuming the four estimators are independent?
+1. Using [Homework 0's union bound](https://qtm285.github.io/static/book/homework/homework-conditioning.html#exr-union-bound), what individual confidence level $1 - \alpha_{\text{each}}$ (and normal multiplier `qnorm(1 - alpha.each / 2)` in place of $1.96$) guarantees simultaneous miscoverage at most $5\%$ across all four intervals, without assuming the four estimators are independent?
 2. Now suppose an investigator plans to check one summary's interval twice—once mid-survey at $n = 1{,}000$ and again at the end of data collection at $n = 2{,}271$—and wants at least a $95\%$ chance that *both* looks cover the true parameter simultaneously. What individual confidence level and normal multiplier at each look guarantee that?
 :::
 
@@ -2790,7 +2819,7 @@ Now let's bring fake-data simulation into causal inference, working with the cam
 $$
 \text{ATE} = \frac{1}{m}\sum_{j=1}^m \cb*{\ingroupb{y_j(1)} - \ingroupa{y_j(0)}}.
 $$
-To simulate a conditionally randomized experiment, we go in three explicit stages—and we will reuse this exact simulator later in [Homework 7](https://qtm285.github.io/static/book/homework/homework-estimating-average-treatment-effects.html) when we move to nonsaturated regression models!
+To simulate a conditionally randomized experiment, we go in three explicit stages—and we will reuse this exact simulator later in [Homework 6](https://qtm285.github.io/static/book/homework/homework-estimating-average-treatment-effects.html) when we move to nonsaturated regression models!
 
 ### Step 0: Make Up the Population of Potential Outcomes *(Once)*
 
@@ -2983,7 +3012,7 @@ ipw.draws = po.samples |> map(function(s) {
 :::
 
 ::: {#exr-ate-approximate .callout-exercise}
-*Extra Credit*. Using the linear ratio approximation from [Homework 6](https://qtm285.github.io/static/book/homework/homework-06.html), explain in three or four sentences why $\hat\theta_1$ is nearly unbiased for large $n$ even though it is a ratio of random sums.
+*Extra Credit*. Using the linear ratio approximation from [last fall's Homework 6](https://qtm285.github.io/static/book/homework/homework-06.html), explain in three or four sentences why $\hat\theta_1$ is nearly unbiased for large $n$ even though it is a ratio of random sums.
 :::
 
 

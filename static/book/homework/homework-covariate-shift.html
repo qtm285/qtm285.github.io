@@ -859,6 +859,9 @@ window.__tldaKatexMacros = {
 })()
 
 </script>
+<style>
+div.callout-exercise > .callout-header:has(.callout-title-container > .screen-reader-only:only-child) { display: none !important; }
+</style>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../katex-assets/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -981,7 +984,7 @@ window.Quarto = {
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-histogram-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;39.1: A histogram of the sample <span class="math inline">Y_1 \ldots Y_{10000}</span>. The mean of each distribution is marked with a blue line and the mean plus and minus one standard deviation are marked with dashed blue lines.
+Figure&nbsp;1: A histogram of the sample <span class="math inline">Y_1 \ldots Y_{10000}</span>. The mean of each distribution is marked with a blue line and the mean plus and minus one standard deviation are marked with dashed blue lines.
 </figcaption>
 </figure>
 </div>
@@ -1018,19 +1021,19 @@ Figure&nbsp;39.1: A histogram of the sample <span class="math inline">Y_1 \ldots
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-histogram-theta-star-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;39.2: The bootstrap sampling distributions of our three estimators. The mean of each distribution is marked with a blue line.
+Figure&nbsp;2: The bootstrap sampling distributions of our three estimators. The mean of each distribution is marked with a blue line.
 </figcaption>
 </figure>
 </div>
-<p>In <a href="#fig-histogram-data" class="quarto-xref">Figure&nbsp;<span>39.1</span></a>, I’ve drawn two histograms. The first shows a population <span class="math inline">y_1 \ldots y_m</span> with mean <span class="math inline">\mu = \frac1m \sum_{j=1}^m y_j</span> and variance <span class="math inline">\sigma^2 = \frac1m \sum_{j=1}^m (y_j - \mu)^2</span>. The second shows a sample <span class="math inline">Y_1 \ldots Y_n</span> drawn with replacement from this population.</p>
-<p>In <a href="#fig-histogram-theta-star" class="quarto-xref">Figure&nbsp;<span>39.2</span></a>, I’ve drawn the bootstrap sampling distributions of three estimators of the population mean.</p>
+<p>In <a href="#fig-histogram-data" class="quarto-xref">Figure&nbsp;<span>1</span></a>, I’ve drawn two histograms. The first shows a population <span class="math inline">y_1 \ldots y_m</span> with mean <span class="math inline">\mu = \frac1m \sum_{j=1}^m y_j</span> and variance <span class="math inline">\sigma^2 = \frac1m \sum_{j=1}^m (y_j - \mu)^2</span>. The second shows a sample <span class="math inline">Y_1 \ldots Y_n</span> drawn with replacement from this population.</p>
+<p>In <a href="#fig-histogram-theta-star" class="quarto-xref">Figure&nbsp;<span>2</span></a>, I’ve drawn the bootstrap sampling distributions of three estimators of the population mean.</p>
 <ol type="1">
 <li><span class="math inline">\hat\mu = \bar{Y}/2</span> for <span class="math inline">\bar{Y} = \frac1n \sum_{i=1}^n Y_i</span></li>
 <li><span class="math inline">\hat\mu = 1 + \bar{Y}/2</span>.</li>
 <li><span class="math inline">\hat\mu = Y_2</span>.</li>
 </ol>
 <div id="exr-match-theta-hat-star" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 39.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 1</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1062,7 +1065,7 @@ Figure&nbsp;39.2: The bootstrap sampling distributions of our three estimators. 
 </div>
 </div>
 <div id="exr-mean" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 39.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 2</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1099,7 +1102,7 @@ Figure&nbsp;39.2: The bootstrap sampling distributions of our three estimators. 
 </div>
 </div>
 <div id="exr-mean-vis" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 39.3</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 3</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1131,7 +1134,7 @@ Figure&nbsp;39.2: The bootstrap sampling distributions of our three estimators. 
 </div>
 </div>
 <div id="exr-variance" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 39.4</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 4</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1147,8 +1150,8 @@ Figure&nbsp;39.2: The bootstrap sampling distributions of our three estimators. 
 <p>For each of the three estimators, do the following.</p>
 <ol type="1">
 <li>Write a formula for its standard deviation. Your formula may involve the sample size <span class="math inline">n</span> and some summaries of the population, e.g.&nbsp;<span class="math inline">m</span>, <span class="math inline">\mu</span>, or <span class="math inline">\sigma</span>.</li>
-<li>Using information shown in <a href="#fig-histogram-data" class="quarto-xref">Figure&nbsp;<span>39.1</span></a>, calculate it approximately and report the number.</li>
-<li>Check that your answer looks about right using <a href="#fig-histogram-theta-star" class="quarto-xref">Figure&nbsp;<span>39.2</span></a> and <em>describe how you checked</em>.</li>
+<li>Using information shown in <a href="#fig-histogram-data" class="quarto-xref">Figure&nbsp;<span>1</span></a>, calculate it approximately and report the number.</li>
+<li>Check that your answer looks about right using <a href="#fig-histogram-theta-star" class="quarto-xref">Figure&nbsp;<span>2</span></a> and <em>describe how you checked</em>.</li>
 </ol>
 </div>
 </div>
@@ -1194,7 +1197,7 @@ Figure&nbsp;39.2: The bootstrap sampling distributions of our three estimators. 
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-greenred-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.1: Scatter plot of <code>education</code> vs <code>income</code> colored by <code>sex</code> with histograms of <code>education</code> overlaid. Note that, because incomes are on a very different scale than the proportions we’re displaying in the histogram, two different scales for the y-axis are used. The scale on the left is for income. The scale on the right is for the proportions.
+Figure&nbsp;3: Scatter plot of <code>education</code> vs <code>income</code> colored by <code>sex</code> with histograms of <code>education</code> overlaid. Note that, because incomes are on a very different scale than the proportions we’re displaying in the histogram, two different scales for the y-axis are used. The scale on the left is for income. The scale on the right is for the proportions.
 </figcaption>
 </figure>
 </div>
@@ -1213,7 +1216,7 @@ Figure&nbsp;40.1: Scatter plot of <code>education</code> vs <code>income</code> 
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-greenred-histograms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;40.2: Histograms of <code>education</code> colored by <code>sex</code> in two layouts. On the left, they’re plotted one above the other. On the right, they’re overlaid.
+Figure&nbsp;4: Histograms of <code>education</code> colored by <code>sex</code> in two layouts. On the left, they’re plotted one above the other. On the right, they’re overlaid.
 </figcaption>
 </figure>
 </div>
@@ -1771,7 +1774,7 @@ Figure&nbsp;40.2: Histograms of <code>education</code> colored by <code>sex</cod
 \end{aligned}
 </span></p>
 <div id="exr-calc-ca-estimator" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 40.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 5</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1813,7 +1816,7 @@ Figure&nbsp;40.2: Histograms of <code>education</code> colored by <code>sex</cod
 </div>
 </div>
 <div id="exr-inner-product" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 40.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 6</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1826,7 +1829,7 @@ Figure&nbsp;40.2: Histograms of <code>education</code> colored by <code>sex</cod
 <div id="callout-11" class="callout-11-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p>In <a href="#exr-calc-ca-estimator" class="quarto-xref">Exercise&nbsp;<span>40.1</span></a>, the weight on the income difference at <span class="math inline">x</span> years of schooling in <span class="math inline">\hat\Delta_1</span> is <span class="math inline">P_{x\mid 1}=N_{1x}/N_1</span>. Suppose we change two of the female sample means, <span class="math inline">\hat\mu(1,12)</span> and <span class="math inline">\hat\mu(1,18)</span>, leaving the counts and every other mean alone.</p>
+<p>In <a href="#exr-calc-ca-estimator" class="quarto-xref">Exercise&nbsp;<span>5</span></a>, the weight on the income difference at <span class="math inline">x</span> years of schooling in <span class="math inline">\hat\Delta_1</span> is <span class="math inline">P_{x\mid 1}=N_{1x}/N_1</span>. Suppose we change two of the female sample means, <span class="math inline">\hat\mu(1,12)</span> and <span class="math inline">\hat\mu(1,18)</span>, leaving the counts and every other mean alone.</p>
 <ol type="1">
 <li>If the first mean goes up by $900 and the second by $500, by how many dollars does <span class="math inline">\hat\Delta_1</span> change? Write the change as an <em>inner product</em>. For two pairs of numbers, that’s <span class="math inline">(a,b)\cdot(u,v)=au+bv</span>.</li>
 <li>This time the first mean goes up by $500. How much would the second have to change for <span class="math inline">\hat\Delta_1</span> to stay the same? Draw your two pairs of changes as arrows from the origin on the same axes, with the change at 12 years measured horizontally and the change at 18 years vertically. Which arrow points along the pair of weights? Which is perpendicular to it?</li>
@@ -1952,7 +1955,7 @@ Figure&nbsp;40.2: Histograms of <code>education</code> colored by <code>sex</cod
 </div>
 </div>
 <div id="exr-shift-interp-practice" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 40.3</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 7</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1998,7 +2001,7 @@ Figure&nbsp;40.2: Histograms of <code>education</code> colored by <code>sex</cod
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note&nbsp;40.1: The Actual Numbers <span class="math inline">\hat\Delta_{\text{raw}}</span> and <span class="math inline">\hat\Delta_1</span>
+Note&nbsp;1: The Actual Numbers <span class="math inline">\hat\Delta_{\text{raw}}</span> and <span class="math inline">\hat\Delta_1</span>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -2036,7 +2039,7 @@ Note&nbsp;40.1: The Actual Numbers <span class="math inline">\hat\Delta_{\text{r
 </div>
 <p>We can derive similar decompositions for our other adjusted differences <span class="math inline">\hat\Delta_0</span> and <span class="math inline">\hat\Delta_{\text{all}}</span>. That is, we can decompose <span class="math inline">\hat\Delta_{\text{raw}}</span> as the sum of <span class="math inline">\hat\Delta_0</span> or <span class="math inline">\hat\Delta_{\text{all}}</span> and a different, but conceptually similar covariate shift term.</p>
 <div id="exr-decompose-ca-estimator" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 40.4</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 8</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -2073,7 +2076,7 @@ Note&nbsp;40.1: The Actual Numbers <span class="math inline">\hat\Delta_{\text{r
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note&nbsp;40.2: A Three-Term Decomposition
+Note&nbsp;2: A Three-Term Decomposition
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -2088,12 +2091,12 @@ Note&nbsp;40.2: A Three-Term Decomposition
 + \underset{\text{$\hat\Delta_1$'s covariate shift term}}{(\hat\Delta_{\text{raw}} - \hat\Delta_1)}
 \end{aligned}
 </span></p>
-<p>There’s an Extra Credit exercise, <a href="#exr-decompose-ca-estimator-ec" class="quarto-xref">Exercise&nbsp;<span>40.8</span></a>, on deriving and using this three-term decomposition.</p>
+<p>There’s an Extra Credit exercise, <a href="#exr-decompose-ca-estimator-ec" class="quarto-xref">Exercise&nbsp;<span>12</span></a>, on deriving and using this three-term decomposition.</p>
 </div>
 </div>
 <p>Now that we have these new decompositions, let’s use them.</p>
 <div id="exr-using-decompositions" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 40.5</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 9</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -2106,8 +2109,8 @@ Note&nbsp;40.2: A Three-Term Decomposition
 <div id="callout-19" class="callout-19-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p>Forget the calculations you did in <a href="#exr-calc-ca-estimator" class="quarto-xref">Exercise&nbsp;<span>40.1</span></a> for a moment. Explain how, using only <a href="#fig-greenred-scatter" class="quarto-xref">Figure&nbsp;<span>40.1</span></a> and <a href="#fig-greenred-histograms" class="quarto-xref">Figure&nbsp;<span>40.2</span></a>, you could predict whether <span class="math inline">\hat\Delta_{\text{raw}}</span> or <span class="math inline">\hat\Delta_0</span> would be larger.</p>
-<p>Are your answers here consistent with what you calculated in <a href="#exr-calc-ca-estimator" class="quarto-xref">Exercise&nbsp;<span>40.1</span></a>?</p>
+<p>Forget the calculations you did in <a href="#exr-calc-ca-estimator" class="quarto-xref">Exercise&nbsp;<span>5</span></a> for a moment. Explain how, using only <a href="#fig-greenred-scatter" class="quarto-xref">Figure&nbsp;<span>3</span></a> and <a href="#fig-greenred-histograms" class="quarto-xref">Figure&nbsp;<span>4</span></a>, you could predict whether <span class="math inline">\hat\Delta_{\text{raw}}</span> or <span class="math inline">\hat\Delta_0</span> would be larger.</p>
+<p>Are your answers here consistent with what you calculated in <a href="#exr-calc-ca-estimator" class="quarto-xref">Exercise&nbsp;<span>5</span></a>?</p>
 </div>
 </div>
 </div>
@@ -2127,7 +2130,7 @@ Note&nbsp;40.2: A Three-Term Decomposition
 </div>
 <p>Covariate shift isn’t just the phenomenon behind the difference between raw and adjusted differences. It shows up wherever we’re comparing averages over different groups. One example is comparing different adjusted differences, e.g.&nbsp;<span class="math inline">\hat \Delta_1</span> and <span class="math inline">\hat \Delta_0</span>. The following exercises will explore that. These are extra credit exercises, but I encourage you to look them over and think about them at least for a minute or two. There’s a good chance that, having made it this far, you’ll find them pretty easy.</p>
 <div id="exr-shift-between-adjusted" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 40.6</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 10</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -2140,7 +2143,7 @@ Note&nbsp;40.2: A Three-Term Decomposition
 <div id="callout-21" class="callout-21-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p><em>Extra Credit</em>. Explain how, using only <a href="#fig-greenred-scatter" class="quarto-xref">Figure&nbsp;<span>40.1</span></a> and <a href="#fig-greenred-histograms" class="quarto-xref">Figure&nbsp;<span>40.2</span></a>, you could predict whether <span class="math inline">\hat\Delta_{1}</span> or <span class="math inline">\hat\Delta_0</span> would be larger.</p>
+<p><em>Extra Credit</em>. Explain how, using only <a href="#fig-greenred-scatter" class="quarto-xref">Figure&nbsp;<span>3</span></a> and <a href="#fig-greenred-histograms" class="quarto-xref">Figure&nbsp;<span>4</span></a>, you could predict whether <span class="math inline">\hat\Delta_{1}</span> or <span class="math inline">\hat\Delta_0</span> would be larger.</p>
 <p><em>Hint</em>. Compare the ‘histogram form’ formulas for <span class="math inline">\hat\Delta_1</span> and <span class="math inline">\hat\Delta_0</span>.</p>
 </div>
 </div>
@@ -2160,7 +2163,7 @@ Note&nbsp;40.2: A Three-Term Decomposition
 </div>
 </div>
 <div id="exr-shift-between-adjusted-all" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 40.7</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 11</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -2179,7 +2182,7 @@ Note&nbsp;40.2: A Three-Term Decomposition
 <li>Referring to the formula, explain why, if you know which of <span class="math inline">\hat\Delta_0</span> or <span class="math inline">\hat\Delta_1</span> is larger, you also know whether <span class="math inline">\hat\Delta_0</span> or <span class="math inline">\hat\Delta_{\text{all}}</span> is larger and whether <span class="math inline">\hat\Delta_1</span> or <span class="math inline">\hat\Delta_{\text{all}}</span> is larger.</li>
 <li>Explain why in visual terms, too.</li>
 </ol>
-<p><em>Hint</em>. How does the purple histogram in <a href="#fig-greenred-scatter" class="quarto-xref">Figure&nbsp;<span>40.1</span></a> relate to the green and red ones? This is not just relevant to the in-visual-terms part; if you don’t already have a formula, what you see may guide you toward one.</p>
+<p><em>Hint</em>. How does the purple histogram in <a href="#fig-greenred-scatter" class="quarto-xref">Figure&nbsp;<span>3</span></a> relate to the green and red ones? This is not just relevant to the in-visual-terms part; if you don’t already have a formula, what you see may guide you toward one.</p>
 </div>
 </div>
 </div>
@@ -2198,7 +2201,7 @@ Note&nbsp;40.2: A Three-Term Decomposition
 </div>
 </div>
 <div id="exr-decompose-ca-estimator-ec" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 40.8</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 12</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -2211,7 +2214,7 @@ Note&nbsp;40.2: A Three-Term Decomposition
 <div id="callout-25" class="callout-25-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p><em>Extra Credit</em>. Write out the three-term decomposition for <span class="math inline">\hat\Delta_{\text{raw}}</span> described above in <a href="#nte-decompose-ca-estimator" class="quarto-xref">Note&nbsp;<span>40.2</span></a>. And, with reference to the California income data shown in <a href="#fig-greenred-scatter" class="quarto-xref">Figure&nbsp;<span>40.1</span></a> and <a href="#fig-greenred-histograms" class="quarto-xref">Figure&nbsp;<span>40.2</span></a>, explain how to use this to see whether <span class="math inline">\hat\Delta_{\text{raw}}</span> or <span class="math inline">\hat\Delta_{\text{all}}</span> is larger.</p>
+<p><em>Extra Credit</em>. Write out the three-term decomposition for <span class="math inline">\hat\Delta_{\text{raw}}</span> described above in <a href="#nte-decompose-ca-estimator" class="quarto-xref">Note&nbsp;<span>2</span></a>. And, with reference to the California income data shown in <a href="#fig-greenred-scatter" class="quarto-xref">Figure&nbsp;<span>3</span></a> and <a href="#fig-greenred-histograms" class="quarto-xref">Figure&nbsp;<span>4</span></a>, explain how to use this to see whether <span class="math inline">\hat\Delta_{\text{raw}}</span> or <span class="math inline">\hat\Delta_{\text{all}}</span> is larger.</p>
 </div>
 </div>
 </div>
@@ -2916,11 +2919,13 @@ setTimeout(function() {
 
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script><script type="application/json" id="tlda-deck-r-context">{"sharedImage":{"dataFile":"qtm285-shared.data.gz","metadataFile":"qtm285-shared.js.metadata"},"chunks":["library(ggplot2)\nlibrary(dplyr)\nlibrary(purrr)\nlibrary(tidyr)\nlibrary(htmltools)\nlibrary(scales)\nlibrary(knitr)\n\ndefault.seed = 0\npercent = label_percent(accuracy=1)\npercentpoint = label_percent(accuracy=.1)\napprox  = function(x,accuracy=.01) { \n    label_number(accuracy=accuracy, scale_cut=cut_short_scale())(x) \n}\nthousand = function(x, accuracy=.1) {\n    approx(round((x/1000) / accuracy) * 1000 * accuracy, accuracy)\n}\nround2 = function(x) { round(x, 2) }","twocolor.red   = rgb(248,118,109, maxColorValue=255)\ntwocolor.green = rgb(0,191,196,   maxColorValue=255)\ngroupa = twocolor.red\ngroupb = twocolor.green\n\npink     = '#ef476f'  # rgb(239,71,111)\nmustard  = '#ffd166'  # rgb(255,209,102)\ngreen    = '#06d6a0'  # rgb(6, 214,160)\nteal     = '#118ab2'  # rgb(17,138,178)\nmidnight = '#073b4c'  # rgb(7,59,76)\n# fwiw, col2rgb is a function that converts a color to its RGB values\n\nmap.background = green\npolla  = midnight\npollb  = pink\npollc  = teal\npolld  = green\npolle  = mustard\n# THESE COLORS ARE DEFINED IN class.scss, TOO. IF YOU CHANGE THEM HERE, CHANGE THEM THERE.","with_seed = function(x, seed=default.seed) {\n    had_seed = exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    if(had_seed) {\n        old_seed = get(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    }\n    on.exit({\n        if(had_seed) {\n            assign(\".Random.seed\", old_seed, envir=.GlobalEnv)\n        } else if(exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)) {\n            rm(\".Random.seed\", envir=.GlobalEnv)\n        }\n    }, add=TRUE)\n    set.seed(seed)\n    force(x)\n}","set.seed(1)\nyears = 8:20\nscale_y = function(limits = c(0, 2e5), breaks = seq(0, max(limits), by = 25e3), ...) {\n  list(\n    scale_y_continuous(breaks = breaks, labels = scales::label_dollar(scale = 1e-3, suffix = \"k\"), ...),\n    coord_cartesian(ylim = limits)\n  )\n}\nscale_x = function(limits = c(min(years) - 0.5, max(years) + 0.5)) {\n  scale_x_continuous(breaks = years, labels = sprintf(\"%dy\", years), limits = limits)\n}","ca = read.csv('data/earnings.csv')","xco = function(w,x, shift=.15) {\n  w=as.numeric(w)\n  x + shift*(2*w-1)\n}\n\nsam.dot = list(size=1,    alpha=.15)\npop.dot = list(size=.25,    alpha=.05)\nscatter.by.group = function(data, dot=sam.dot, width=sd, \n                            highlight=NULL, \n                            highlight.color='yellow', highlight.alpha=.25,\n                            line.alpha = NULL,\n                            group.means.alpha=NULL, \n                            mean.shift=.05,\n                            jitter.height=0)\n                            { \n  p = ggplot(data)\n  if(!is.null(highlight)) {\n    p = p + annotate('rect', \n                      xmin=min(highlight)-.5,\n                      xmax=min(highlight)+.5,\n                      ymin=-Inf, ymax=Inf, \n                      fill=highlight.color, alpha=highlight.alpha)\n  } \n  if(!is.null(group.means.alpha)) {\n    summaries = data |> group_by(group) |> summarize(income=mean(income))\n    p = p + geom_hline(aes(yintercept=income, color=group), alpha=group.means.alpha, data=summaries, linetype='dashed') \n  }\n  if(!is.null(line.alpha)) { \n    p = p + stat_summary(aes(x=xco(group, education,shift=mean.shift), y=income, color=group), \n    geom='line', alpha=line.alpha, fun=mean, linetype='solid') \n  }\n\n  p + geom_point(aes(x=xco(group, education),  y=income, color=group), \n               size=dot$size, position=position_jitter(seed=0,width=.15,height=jitter.height), alpha=dot$alpha) +\n      stat_summary(aes(x=xco(group, education,shift=mean.shift), y=income, color=group), geom=\"pointrange\", alpha=.7, fun.data=mean_sd)  +\n    scale_x(c(11.5,20.5)) + scale_y() + scale_alpha(range=c(0,1)) + guides(color='none')\n}\n\nmoney = function(x) { sprintf('%1.0fk', round(x/1000, digits=0)) }  \nmoney1 = function(x) { sprintf('%1.1fk', round(x/1000, digits=1)) }","proportion.scale = 200000\nscaled.interleaved.bars = list(geom_bar(aes(x=xco(group, education), y=proportion.scale*after_stat(prop), fill=group, color=group), \n                               position='identity', alpha=.1, linewidth=.1), \n                               scale_y(c(0,150000), sec.axis=sec_axis(~./proportion.scale, name='Proportion')),\n                               guides(color='none', fill='none'))\nscaled.purple.bars = geom_bar(aes(x=education, y=proportion.scale*after_stat(prop)), \n                       alpha=.1, linewidth=.025, fill='purple', color='purple', width=.2)\nbars= list(geom_bar(aes(x=education, y=after_stat(prop), fill=group, color=group), \n                     position='identity', alpha=.05, linewidth=.4))","ca$group = ca$sex == 'female'\nca = ca[ca$education >= 12,]","ca$W = as.numeric(ca$sex == 'female')\nca$X = ca$education\nsummaries = ca |> group_by(W,X) |> \n  summarize(mu.hat=money(mean(income)), N.wx=n(), .groups='drop')","nsummaries = ca |> group_by(W,X) |> \n  summarize(mu.hat=mean(income), N.wx=n(), .groups='drop')\nNwx = Vectorize(function(w,x) { nsummaries[nsummaries$W==w & nsummaries$X==x,]$N.wx })\nNw = Vectorize(function(w) { nsummaries[nsummaries$W==w,]$N.wx |> sum() }) \nPw = function(w) { Nw(w) / sum(Nw(c(0,1))) }\nPwx = function(w,x) { Nwx(w,x) / Nw(w) }","deltahat.raw = function(sam) { \n  mean(sam$income[sam$group==1]) - mean(sam$income[sam$group == 0])\n} \ndeltahat.adjusted = function(sam) {\n  summaries = sam |> group_by(group, education) |> \n    summarize(mu.hat=mean(income), N.wx=n(), .groups='drop')\n  muhat = Vectorize(function(w,x) { summaries[summaries$group==w & summaries$education==x,]$mu.hat })\n  mean(muhat(1, sam$education[sam$group==1]) - muhat(0, sam$education[sam$group==1]))\n}"]}</script><script type="application/x-quarto-qmd" data-hw-notebook-source>---
 title: "Homework: Covariate Shift"
-tlda-classroom-server: "https://class.skipstats.now"
+tlda-classroom-server: "https://class.cormorant-matrix.ts.net"
 withhold-solutions: true
 ready: true
 tlda-role: main
 tlda-classroom-assignment: "spring27-covariate-shift"
+crossref:
+  chapters: false
 format:
   html:
     theme: [default, "class.scss"]
@@ -2945,8 +2950,32 @@ filters:
 #| label: class-library
 #| cache: false
 #| include: false
+# Install the R packages this homework uses, if they aren't on this computer yet.
+if (!grepl("emscripten", R.version$platform)) local({
+    needed = c("tidyverse", "knitr", "rmarkdown", "kableExtra", "htmltools", "scales", "gt", "rstudioapi")
+    not.here = function() needed[!nzchar(vapply(needed, function(p) system.file(package = p), ""))]
+    if (!length(not.here())) return(invisible())
+    if (!interactive()) stop("This homework uses R packages that aren't on this computer yet. Open it in Positron and run its first chunk, which installs them. Then render it again.", call. = FALSE)
+    cran = "https://cloud.r-project.org"
+    if (!nrow(suppressWarnings(available.packages(repos = cran)))) stop("This homework uses R packages that aren't on this computer yet, and R can't reach the internet to get them. Connect, then run this chunk again.", call. = FALSE)
+    message("Installing the R packages this homework uses. This happens once. It usually takes a few minutes, and longer on a slow connection, so let it finish.")
+    options(timeout = max(600, getOption("timeout")))
+    # Use your own package folder, so R never has to ask where to put them.
+    own = path.expand(strsplit(Sys.getenv("R_LIBS_USER"), .Platform$path.sep)[[1]][1])
+    if (!is.na(own) && own != "NULL") {
+        dir.create(own, recursive = TRUE, showWarnings = FALSE)
+        .libPaths(c(own, .libPaths()))
+    }
+    install.packages(not.here(), lib = .libPaths()[1], repos = cran, type = .Platform$pkgType)
+    if (length(not.here())) stop("R couldn't install ", paste(not.here(), collapse = ", "), ". Please send me the messages above, and I'll help you sort it out.", call. = FALSE)
+})
+# Work in the folder this homework is in, even if R started somewhere else.
+if (interactive() && requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    here = tryCatch(dirname(rstudioapi::documentPath()), error = function(e) NULL)
+    if (length(here) == 1 && dir.exists(file.path(here, "shared/qtm285base/R"))) setwd(here)
+}
 library.files = sort(list.files("shared/qtm285base/R", pattern = "[.][Rr]$", full.names = TRUE))
-if (!length(library.files)) stop("class library missing at shared/qtm285base/R")
+if (!length(library.files)) stop("R can't find this homework's files. Unzip the download, then use File > Open Folder to open the whole homework folder.", call. = FALSE)
 for (f in library.files) source(f)
 ```
 {{< include shared/shared-style.qmd >}}

@@ -859,6 +859,9 @@ window.__tldaKatexMacros = {
 })()
 
 </script>
+<style>
+div.callout-exercise > .callout-header:has(.callout-title-container > .screen-reader-only:only-child) { display: none !important; }
+</style>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../katex-assets/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -960,7 +963,7 @@ Y_i = \mu(X_i) + \varepsilon_i \qqtext{for} \varepsilon_i = \pm 1.
 Y_i = \mu(X_i) + \varepsilon_i \qqtext{where $\varepsilon_1 \ldots \varepsilon_n$ are independent with} \varepsilon_i = \begin{cases} +1 &amp; \text{with probability $1/2$} \\ -1 &amp; \text{with probability $1/2$} \end{cases}.
 </span> We fit a cubic polynomial model by least squares to predict the number of rebounds we’d see from players at other heights, such as the odd heights <span class="math inline">61</span>, <span class="math inline">73</span>, and <span class="math inline">81</span>.</p>
 <div id="exr-prediction-variance" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 47.1 (Derive the Variance Formula)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Derive the Variance Formula)</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1005,7 +1008,7 @@ Y_i = \mu(X_i) + \varepsilon_i \qqtext{where $\varepsilon_1 \ldots \varepsilon_n
 </div>
 </div>
 <div id="exr-check-prediction-variance" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 47.2 (Check the Formula by Simulation)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Check the Formula by Simulation)</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1022,7 +1025,7 @@ Y_i = \mu(X_i) + \varepsilon_i \qqtext{where $\varepsilon_1 \ldots \varepsilon_n
 X = (60, 62, \ldots, 84), \qquad \varepsilon_i = 2\,\text{Bernoulli}(1/2) - 1, \qquad Y_i = X_i/4 + \varepsilon_i.
 </span> Fit a cubic polynomial to this data and record the prediction <span class="math inline">\hat\mu(x)</span> at <span class="math inline">x = 61</span>. Repeat <span class="math inline">1{,}000</span> times to obtain <span class="math inline">\hat \mu_{1}(61) \ldots \hat \mu_{1000}(61)</span>, compute their sample variance <span class="math display">
 \widehat{\mathop{\mathrm{\mathop{\mathrm{V}}}}}\{ \hat \mu(x) \} = \frac{1}{1000}\sum_{j=1}^{1000}\cbb{\hat \mu_{j}(x) - \frac{1}{1000}\sum_{h=1}^{1000} \hat \mu_h(x) }^2,
-</span> and compare it to your exact formula <span class="math inline">\mathop{\mathrm{\mathop{\mathrm{V}}}}\{\hat \mu(61)\}</span> from <a href="#exr-prediction-variance" class="quarto-xref">Exercise&nbsp;<span>47.1</span></a>. Then plot a histogram of your <span class="math inline">1{,}000</span> predictions and report roughly how many fall within one and within two theoretical standard deviations of the mean.</p>
+</span> and compare it to your exact formula <span class="math inline">\mathop{\mathrm{\mathop{\mathrm{V}}}}\{\hat \mu(61)\}</span> from <a href="#exr-prediction-variance" class="quarto-xref">Exercise&nbsp;<span>1</span></a>. Then plot a histogram of your <span class="math inline">1{,}000</span> predictions and report roughly how many fall within one and within two theoretical standard deviations of the mean.</p>
 </div>
 </div>
 </div>
@@ -1048,7 +1051,7 @@ X = (60, 62, \ldots, 84), \qquad \varepsilon_i = 2\,\text{Bernoulli}(1/2) - 1, \
 </div>
 </div>
 <div id="exr-other-heights" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 47.3 (Other Prediction Points)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Other Prediction Points)</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1061,7 +1064,7 @@ X = (60, 62, \ldots, 84), \qquad \varepsilon_i = 2\,\text{Bernoulli}(1/2) - 1, \
 <div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p>Repeat <a href="#exr-check-prediction-variance" class="quarto-xref">Exercise&nbsp;<span>47.2</span></a> for the interior heights <span class="math inline">x = 73</span> and <span class="math inline">x = 81</span>. What changes, and what stays the same?</p>
+<p>Repeat <a href="#exr-check-prediction-variance" class="quarto-xref">Exercise&nbsp;<span>2</span></a> for the interior heights <span class="math inline">x = 73</span> and <span class="math inline">x = 81</span>. What changes, and what stays the same?</p>
 </div>
 </div>
 </div>
@@ -1083,7 +1086,7 @@ X = (60, 62, \ldots, 84), \qquad \varepsilon_i = 2\,\text{Bernoulli}(1/2) - 1, \
 </div>
 </div>
 <div id="exr-other-models" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 47.4 (Other Models)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Other Models)</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1129,7 +1132,7 @@ X = (60, 62, \ldots, 84), \qquad \varepsilon_i = 2\,\text{Bernoulli}(1/2) - 1, \
 <h1>What Does the Average Case Take?</h1>
 <p>In the basketball example we fixed the heights and added an independent coin flip with constant variance at each one. Which parts of our prediction-variance calculation depended on those choices?</p>
 <div id="exr-prediction-sandwich" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 48.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 5</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1142,7 +1145,7 @@ X = (60, 62, \ldots, 84), \qquad \varepsilon_i = 2\,\text{Bernoulli}(1/2) - 1, \
 <div id="callout-9" class="callout-9-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p>Keep the heights <span class="math inline">X_1 \ldots X_n</span> fixed, and suppose the errors are independent with mean zero and height-dependent variance <span class="math inline">\sigma^2(X_i) = \mathop{\mathrm{\mathop{\mathrm{V}}}}(Y_i \mid X_i)</span> at height <span class="math inline">X_i</span>. Write <span class="math inline">\phi_i = \phi(X_i)</span> and <span class="math inline">v = \phi(x)</span> for the target height <span class="math inline">x</span>. In <a href="#exr-prediction-variance" class="quarto-xref">Exercise&nbsp;<span>47.1</span></a>, the weight on <span class="math inline">Y_i</span> was <span class="math inline">a_i = \frac{1}{n}v^T\hat\Sigma^{-1}\phi_i</span>.</p>
+<p>Keep the heights <span class="math inline">X_1 \ldots X_n</span> fixed, and suppose the errors are independent with mean zero and height-dependent variance <span class="math inline">\sigma^2(X_i) = \mathop{\mathrm{\mathop{\mathrm{V}}}}(Y_i \mid X_i)</span> at height <span class="math inline">X_i</span>. Write <span class="math inline">\phi_i = \phi(X_i)</span> and <span class="math inline">v = \phi(x)</span> for the target height <span class="math inline">x</span>. In <a href="#exr-prediction-variance" class="quarto-xref">Exercise&nbsp;<span>1</span></a>, the weight on <span class="math inline">Y_i</span> was <span class="math inline">a_i = \frac{1}{n}v^T\hat\Sigma^{-1}\phi_i</span>.</p>
 <ol type="1">
 <li>Write <span class="math inline">\mathop{\mathrm{\mathop{\mathrm{V}}}}\{\hat\mu(x) \mid X_1 \ldots X_n\}</span> in terms of the weights <span class="math inline">a_i</span> and <span class="math inline">\sigma^2(X_i)</span>, then rewrite it as a matrix product with <span class="math inline">\hat\Sigma^{-1}</span> on both sides.</li>
 <li>What cancels when <span class="math inline">\sigma^2(X_i) = \sigma^2</span> is constant across heights? Did we need normal errors anywhere in this calculation?</li>
@@ -1169,7 +1172,7 @@ X = (60, 62, \ldots, 84), \qquad \varepsilon_i = 2\,\text{Bernoulli}(1/2) - 1, \
 </div>
 <p>Now suppose we sample the heights too: <span class="math inline">(X_1, Y_1) \ldots (X_n, Y_n)</span> are independent draws from a population where the true conditional mean <span class="math inline">\mu(x) = \mathop{\mathrm{E}}[Y_i \mid X_i = x]</span> can be <em>any</em> curve. Our target at a fixed <span class="math inline">x</span> is <span class="math inline">\tilde\mu(x) = \phi(x)^T\tilde\beta</span>, the <strong>population least-squares predictor</strong> minimizing <span class="math inline">\mathop{\mathrm{E}}[\{Y_i - \phi(X_i)^T b\}^2]</span>.</p>
 <div id="exr-prediction-misspecification" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 48.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 6</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1215,7 +1218,7 @@ G = \mathop{\mathrm{E}}[\phi(X_i)\phi(X_i)^T], \qquad
 S = \frac{1}{\sqrt n}\sum_{i=1}^n\phi_i r_i,
 </span> with smallest eigenvalue <span class="math inline">\lambda &gt; 0</span> of <span class="math inline">G</span> and population sandwich scale <span class="math inline">s^2 = v^T G^{-1}\Omega G^{-1} v &gt; 0</span> at <span class="math inline">v = \phi(x)</span>. (If a sample has multiple least-squares solutions, take the minimum-norm one.)</p>
 <div id="exr-random-design-prediction" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 48.3</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 7</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1257,7 +1260,7 @@ T + R = \frac{\sqrt n\{\hat\mu(x) - \tilde\mu(x)\}}{s}.
 </div>
 </div>
 <div id="exr-finite-sample-slutsky" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 48.4</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 8</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1272,7 +1275,7 @@ T + R = \frac{\sqrt n\{\hat\mu(x) - \tilde\mu(x)\}}{s}.
 <div class="callout-exercise">
 <p><em>Optional (Challenge)</em>. How much normal-approximation error can the remainder <span class="math inline">R</span> add <strong>at a concrete sample size <span class="math inline">n</span></strong>? Let <span class="math inline">d</span> be the number of basis features, and choose thresholds <span class="math inline">0 &lt; a &lt; \lambda</span> and <span class="math inline">b &gt; 0</span>.</p>
 <ol type="1">
-<li>Bound the probability <span class="math inline">\delta</span> that <em>either</em> some entry <span class="math inline">(j,k)</span> of <span class="math inline">\hat\Sigma - G</span> exceeds <span class="math inline">a/d</span> in magnitude <em>or</em> <span class="math inline">\|S\| &gt; b</span>, using Chebyshev’s inequality on each of the <span class="math inline">d^2</span> entries, Markov’s inequality on <span class="math inline">\|S\|^2</span> (with <span class="math inline">\mathop{\mathrm{E}}[\|S\|^2] = \tr(\Omega)</span>), and <a href="homework-conditioning.html#exr-union-bound">Homework 1’s union bound</a>.</li>
+<li>Bound the probability <span class="math inline">\delta</span> that <em>either</em> some entry <span class="math inline">(j,k)</span> of <span class="math inline">\hat\Sigma - G</span> exceeds <span class="math inline">a/d</span> in magnitude <em>or</em> <span class="math inline">\|S\| &gt; b</span>, using Chebyshev’s inequality on each of the <span class="math inline">d^2</span> entries, Markov’s inequality on <span class="math inline">\|S\|^2</span> (with <span class="math inline">\mathop{\mathrm{E}}[\|S\|^2] = \tr(\Omega)</span>), and <a href="homework-conditioning.html#exr-union-bound">Homework 0’s union bound</a>.</li>
 <li>On the complementary “good event,” bound <span class="math inline">|R|</span> using two matrix facts: if every entry of <span class="math inline">\hat\Sigma - G</span> has magnitude at most <span class="math inline">a/d</span>, then <span class="math inline">\|\hat\Sigma - G\|_{\text{op}} \le a</span>, the smallest eigenvalue of <span class="math inline">\hat\Sigma</span> is at least <span class="math inline">\lambda - a</span>, and <span class="math inline">\|\hat\Sigma^{-1} - G^{-1}\|_{\text{op}} = \|\hat\Sigma^{-1}(G - \hat\Sigma)G^{-1}\|_{\text{op}} \le \frac{a}{(\lambda - a)\lambda}</span>.</li>
 <li>Suppose the one-dimensional normal approximation for <span class="math inline">T</span> has bounded-Lipschitz error at most <span class="math inline">\eta</span>, meaning <span class="math inline">|\mathop{\mathrm{E}}[f(T)] - \mathop{\mathrm{E}}[f(Z)]| \le \eta</span> for <span class="math inline">Z \sim \mathcal{N}(0,1)</span> and every <span class="math inline">f</span> with <span class="math inline">|f| \le 1</span> and <span class="math inline">|f(u) - f(w)| \le |u - w|</span>. Show that <span class="math inline">|\mathop{\mathrm{E}}[f(T+R)] - \mathop{\mathrm{E}}[f(Z)]| \le \eta + \epsilon + 2\delta</span> (where <span class="math inline">\epsilon</span> is your good-event bound on <span class="math inline">|R|</span>), without needing <span class="math inline">R</span> and <span class="math inline">T</span> to be independent.</li>
 </ol>
@@ -1985,11 +1988,13 @@ setTimeout(function() {
 
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script><script type="application/json" id="tlda-deck-r-context">{"sharedImage":{"dataFile":"qtm285-shared.data.gz","metadataFile":"qtm285-shared.js.metadata"},"chunks":["library(ggplot2)\nlibrary(dplyr)\nlibrary(purrr)\nlibrary(tidyr)\nlibrary(htmltools)\nlibrary(scales)\nlibrary(knitr)\n\ndefault.seed = 0\npercent = label_percent(accuracy=1)\npercentpoint = label_percent(accuracy=.1)\napprox  = function(x,accuracy=.01) { \n    label_number(accuracy=accuracy, scale_cut=cut_short_scale())(x) \n}\nthousand = function(x, accuracy=.1) {\n    approx(round((x/1000) / accuracy) * 1000 * accuracy, accuracy)\n}\nround2 = function(x) { round(x, 2) }","twocolor.red   = rgb(248,118,109, maxColorValue=255)\ntwocolor.green = rgb(0,191,196,   maxColorValue=255)\ngroupa = twocolor.red\ngroupb = twocolor.green\n\npink     = '#ef476f'  # rgb(239,71,111)\nmustard  = '#ffd166'  # rgb(255,209,102)\ngreen    = '#06d6a0'  # rgb(6, 214,160)\nteal     = '#118ab2'  # rgb(17,138,178)\nmidnight = '#073b4c'  # rgb(7,59,76)\n# fwiw, col2rgb is a function that converts a color to its RGB values\n\nmap.background = green\npolla  = midnight\npollb  = pink\npollc  = teal\npolld  = green\npolle  = mustard\n# THESE COLORS ARE DEFINED IN class.scss, TOO. IF YOU CHANGE THEM HERE, CHANGE THEM THERE.","with_seed = function(x, seed=default.seed) {\n    had_seed = exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    if(had_seed) {\n        old_seed = get(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    }\n    on.exit({\n        if(had_seed) {\n            assign(\".Random.seed\", old_seed, envir=.GlobalEnv)\n        } else if(exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)) {\n            rm(\".Random.seed\", envir=.GlobalEnv)\n        }\n    }, add=TRUE)\n    set.seed(seed)\n    force(x)\n}"]}</script><script type="application/x-quarto-qmd" data-hw-notebook-source>---
 title: "Homework: The Variance of Least Squares Predictions"
-tlda-classroom-server: "https://class.skipstats.now"
+tlda-classroom-server: "https://class.cormorant-matrix.ts.net"
 withhold-solutions: true
 ready: true
 tlda-role: main
 tlda-classroom-assignment: "spring27-least-squares-prediction-variance"
+crossref:
+  chapters: false
 format:
   html:
     theme: [default, "class.scss"]
@@ -2015,8 +2020,32 @@ filters:
 #| label: class-library
 #| cache: false
 #| include: false
+# Install the R packages this homework uses, if they aren't on this computer yet.
+if (!grepl("emscripten", R.version$platform)) local({
+    needed = c("tidyverse", "knitr", "rmarkdown", "kableExtra", "htmltools", "scales", "gt", "rstudioapi")
+    not.here = function() needed[!nzchar(vapply(needed, function(p) system.file(package = p), ""))]
+    if (!length(not.here())) return(invisible())
+    if (!interactive()) stop("This homework uses R packages that aren't on this computer yet. Open it in Positron and run its first chunk, which installs them. Then render it again.", call. = FALSE)
+    cran = "https://cloud.r-project.org"
+    if (!nrow(suppressWarnings(available.packages(repos = cran)))) stop("This homework uses R packages that aren't on this computer yet, and R can't reach the internet to get them. Connect, then run this chunk again.", call. = FALSE)
+    message("Installing the R packages this homework uses. This happens once. It usually takes a few minutes, and longer on a slow connection, so let it finish.")
+    options(timeout = max(600, getOption("timeout")))
+    # Use your own package folder, so R never has to ask where to put them.
+    own = path.expand(strsplit(Sys.getenv("R_LIBS_USER"), .Platform$path.sep)[[1]][1])
+    if (!is.na(own) && own != "NULL") {
+        dir.create(own, recursive = TRUE, showWarnings = FALSE)
+        .libPaths(c(own, .libPaths()))
+    }
+    install.packages(not.here(), lib = .libPaths()[1], repos = cran, type = .Platform$pkgType)
+    if (length(not.here())) stop("R couldn't install ", paste(not.here(), collapse = ", "), ". Please send me the messages above, and I'll help you sort it out.", call. = FALSE)
+})
+# Work in the folder this homework is in, even if R started somewhere else.
+if (interactive() && requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    here = tryCatch(dirname(rstudioapi::documentPath()), error = function(e) NULL)
+    if (length(here) == 1 && dir.exists(file.path(here, "shared/qtm285base/R"))) setwd(here)
+}
 library.files = sort(list.files("shared/qtm285base/R", pattern = "[.][Rr]$", full.names = TRUE))
-if (!length(library.files)) stop("class library missing at shared/qtm285base/R")
+if (!length(library.files)) stop("R can't find this homework's files. Unzip the download, then use File > Open Folder to open the whole homework folder.", call. = FALSE)
 for (f in library.files) source(f)
 ```
 {{< include shared/shared-style.qmd >}}
@@ -2205,7 +2234,7 @@ $$
 ::: {#exr-finite-sample-slutsky .callout-exercise}
 *Optional (Challenge)*. How much normal-approximation error can the remainder $R$ add **at a concrete sample size $n$**? Let $d$ be the number of basis features, and choose thresholds $0 < a < \lambda$ and $b > 0$.
 
-1. Bound the probability $\delta$ that *either* some entry $(j,k)$ of $\hat\Sigma - G$ exceeds $a/d$ in magnitude *or* $\|S\| > b$, using Chebyshev's inequality on each of the $d^2$ entries, Markov's inequality on $\|S\|^2$ (with $\E[\|S\|^2] = \tr(\Omega)$), and [Homework 1's union bound](https://qtm285.github.io/static/book/homework/homework-conditioning.html#exr-union-bound).
+1. Bound the probability $\delta$ that *either* some entry $(j,k)$ of $\hat\Sigma - G$ exceeds $a/d$ in magnitude *or* $\|S\| > b$, using Chebyshev's inequality on each of the $d^2$ entries, Markov's inequality on $\|S\|^2$ (with $\E[\|S\|^2] = \tr(\Omega)$), and [Homework 0's union bound](https://qtm285.github.io/static/book/homework/homework-conditioning.html#exr-union-bound).
 2. On the complementary "good event," bound $|R|$ using two matrix facts: if every entry of $\hat\Sigma - G$ has magnitude at most $a/d$, then $\|\hat\Sigma - G\|_{\text{op}} \le a$, the smallest eigenvalue of $\hat\Sigma$ is at least $\lambda - a$, and $\|\hat\Sigma^{-1} - G^{-1}\|_{\text{op}} = \|\hat\Sigma^{-1}(G - \hat\Sigma)G^{-1}\|_{\text{op}} \le \frac{a}{(\lambda - a)\lambda}$.
 3. Suppose the one-dimensional normal approximation for $T$ has bounded-Lipschitz error at most $\eta$, meaning $|\E[f(T)] - \E[f(Z)]| \le \eta$ for $Z \sim \mathcal{N}(0,1)$ and every $f$ with $|f| \le 1$ and $|f(u) - f(w)| \le |u - w|$. Show that $|\E[f(T+R)] - \E[f(Z)]| \le \eta + \epsilon + 2\delta$ (where $\epsilon$ is your good-event bound on $|R|$), without needing $R$ and $T$ to be independent.
 :::

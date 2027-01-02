@@ -824,6 +824,9 @@ window.__tldaKatexMacros = {
 })()
 
 </script>
+<style>
+div.callout-exercise > .callout-header:has(.callout-title-container > .screen-reader-only:only-child) { display: none !important; }
+</style>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../katex-assets/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -909,7 +912,7 @@ window.Quarto = {
 <p><em>Reminder: put each answer in its answer block. Working on paper is fine—photograph it and include it with <code>![](photo.png)</code> (image in the same folder as this file).</em></p>
 <p>Before our case-study criticism session, read <strong>Shah et al.&nbsp;(2007)</strong> and <strong>Kim et al.&nbsp;(2023)</strong> using the four-question checklist on <a href="../decks/chapter-heart-attack-application-slides.html#sec-what-to-read">What to Read</a>. (In Kim et al., skip Sections 3 and 4 as noted on that slide.) Each question below asks for two or three sentences—no coding required.</p>
 <div id="exr-shah-raw-vs-adjusted" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 50.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 1</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -948,7 +951,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-heart-attack-misspecification" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 50.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 2</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -981,7 +984,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-kim-balancing-weights" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 50.3</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 3</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1704,11 +1707,13 @@ setTimeout(function() {
 
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script><script type="application/json" id="tlda-deck-r-context">{"sharedImage":{"dataFile":"qtm285-shared.data.gz","metadataFile":"qtm285-shared.js.metadata"},"chunks":["library(ggplot2)\nlibrary(dplyr)\nlibrary(purrr)\nlibrary(tidyr)\nlibrary(htmltools)\nlibrary(scales)\nlibrary(knitr)\n\ndefault.seed = 0\npercent = label_percent(accuracy=1)\npercentpoint = label_percent(accuracy=.1)\napprox  = function(x,accuracy=.01) { \n    label_number(accuracy=accuracy, scale_cut=cut_short_scale())(x) \n}\nthousand = function(x, accuracy=.1) {\n    approx(round((x/1000) / accuracy) * 1000 * accuracy, accuracy)\n}\nround2 = function(x) { round(x, 2) }","twocolor.red   = rgb(248,118,109, maxColorValue=255)\ntwocolor.green = rgb(0,191,196,   maxColorValue=255)\ngroupa = twocolor.red\ngroupb = twocolor.green\n\npink     = '#ef476f'  # rgb(239,71,111)\nmustard  = '#ffd166'  # rgb(255,209,102)\ngreen    = '#06d6a0'  # rgb(6, 214,160)\nteal     = '#118ab2'  # rgb(17,138,178)\nmidnight = '#073b4c'  # rgb(7,59,76)\n# fwiw, col2rgb is a function that converts a color to its RGB values\n\nmap.background = green\npolla  = midnight\npollb  = pink\npollc  = teal\npolld  = green\npolle  = mustard\n# THESE COLORS ARE DEFINED IN class.scss, TOO. IF YOU CHANGE THEM HERE, CHANGE THEM THERE.","with_seed = function(x, seed=default.seed) {\n    had_seed = exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    if(had_seed) {\n        old_seed = get(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    }\n    on.exit({\n        if(had_seed) {\n            assign(\".Random.seed\", old_seed, envir=.GlobalEnv)\n        } else if(exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)) {\n            rm(\".Random.seed\", envir=.GlobalEnv)\n        }\n    }, add=TRUE)\n    set.seed(seed)\n    force(x)\n}"]}</script><script type="application/x-quarto-qmd" data-hw-notebook-source>---
 title: "Check-In: Reading the Heart Attack Papers"
-tlda-classroom-server: "https://class.skipstats.now"
+tlda-classroom-server: "https://class.cormorant-matrix.ts.net"
 withhold-solutions: true
 ready: true
 tlda-role: main
 tlda-classroom-assignment: "spring27-heart-attack-check"
+crossref:
+  chapters: false
 format:
   html:
     theme: [default, "class.scss"]
@@ -1733,8 +1738,32 @@ filters:
 #| label: class-library
 #| cache: false
 #| include: false
+# Install the R packages this homework uses, if they aren't on this computer yet.
+if (!grepl("emscripten", R.version$platform)) local({
+    needed = c("tidyverse", "knitr", "rmarkdown", "kableExtra", "htmltools", "scales", "gt", "rstudioapi")
+    not.here = function() needed[!nzchar(vapply(needed, function(p) system.file(package = p), ""))]
+    if (!length(not.here())) return(invisible())
+    if (!interactive()) stop("This homework uses R packages that aren't on this computer yet. Open it in Positron and run its first chunk, which installs them. Then render it again.", call. = FALSE)
+    cran = "https://cloud.r-project.org"
+    if (!nrow(suppressWarnings(available.packages(repos = cran)))) stop("This homework uses R packages that aren't on this computer yet, and R can't reach the internet to get them. Connect, then run this chunk again.", call. = FALSE)
+    message("Installing the R packages this homework uses. This happens once. It usually takes a few minutes, and longer on a slow connection, so let it finish.")
+    options(timeout = max(600, getOption("timeout")))
+    # Use your own package folder, so R never has to ask where to put them.
+    own = path.expand(strsplit(Sys.getenv("R_LIBS_USER"), .Platform$path.sep)[[1]][1])
+    if (!is.na(own) && own != "NULL") {
+        dir.create(own, recursive = TRUE, showWarnings = FALSE)
+        .libPaths(c(own, .libPaths()))
+    }
+    install.packages(not.here(), lib = .libPaths()[1], repos = cran, type = .Platform$pkgType)
+    if (length(not.here())) stop("R couldn't install ", paste(not.here(), collapse = ", "), ". Please send me the messages above, and I'll help you sort it out.", call. = FALSE)
+})
+# Work in the folder this homework is in, even if R started somewhere else.
+if (interactive() && requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    here = tryCatch(dirname(rstudioapi::documentPath()), error = function(e) NULL)
+    if (length(here) == 1 && dir.exists(file.path(here, "shared/qtm285base/R"))) setwd(here)
+}
 library.files = sort(list.files("shared/qtm285base/R", pattern = "[.][Rr]$", full.names = TRUE))
-if (!length(library.files)) stop("class library missing at shared/qtm285base/R")
+if (!length(library.files)) stop("R can't find this homework's files. Unzip the download, then use File > Open Folder to open the whole homework folder.", call. = FALSE)
 for (f in library.files) source(f)
 ```
 {{< include shared/shared-style.qmd >}}

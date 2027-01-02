@@ -859,6 +859,9 @@ window.__tldaKatexMacros = {
 })()
 
 </script>
+<style>
+div.callout-exercise > .callout-header:has(.callout-title-container > .screen-reader-only:only-child) { display: none !important; }
+</style>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../katex-assets/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -957,7 +960,7 @@ window.Quarto = {
 \mathcal{M} = \cbb{ m(x) = \phi(x)^T \beta : \beta \in \mathbb{R}^{k+1} } \qqtext{for} \phi(x) = \begin{pmatrix} \phi_0(x) \\ \phi_1(x) \\ \vdots \\ \phi_{k}(x) \end{pmatrix}.
 </span> We call the number of linearly independent basis functions, <span class="math inline">k+1</span>, the <em>dimension</em> of the model.</p>
 <div id="exr-basis-dimension" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 44.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 1</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1007,7 +1010,7 @@ window.Quarto = {
 \frac{1}{n}\sum_{i=1}^n \hat \varepsilon_i m(X_i) = 0 \qqtext{for all} m \in \mathcal{M}.
 </span></p>
 <div id="exr-residual-orthogonality" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 45.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 2</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1039,7 +1042,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-normal-equations" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 45.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 3</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1052,7 +1055,7 @@ window.Quarto = {
 <div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p>Use the zero-derivative condition from <a href="#exr-residual-orthogonality" class="quarto-xref">Exercise&nbsp;<span>45.1</span></a> to solve for <span class="math inline">\hat\beta</span> and describe <span class="math inline">\hat\mu(x)</span>. Assume the columns of the design matrix are linearly independent.</p>
+<p>Use the zero-derivative condition from <a href="#exr-residual-orthogonality" class="quarto-xref">Exercise&nbsp;<span>2</span></a> to solve for <span class="math inline">\hat\beta</span> and describe <span class="math inline">\hat\mu(x)</span>. Assume the columns of the design matrix are linearly independent.</p>
 </div>
 </div>
 </div>
@@ -1071,7 +1074,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-zero-covariance" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 45.3</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 4</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1086,7 +1089,7 @@ window.Quarto = {
 <div class="callout-exercise">
 <p>When we fit a line <span class="math inline">\mathcal{M} = \{b_0 + b_1 x\}</span>, the residuals have zero sample covariance with <span class="math inline">X_i</span>: <span class="math display">
 \frac{1}{n}\sum_{i=1}^n \hat\varepsilon_i (X_i - \bar X) = 0.
-</span> Prove it in one or two lines from <a href="#exr-residual-orthogonality" class="quarto-xref">Exercise&nbsp;<span>45.1</span></a>.</p>
+</span> Prove it in one or two lines from <a href="#exr-residual-orthogonality" class="quarto-xref">Exercise&nbsp;<span>2</span></a>.</p>
 </div>
 </div>
 </div>
@@ -1105,7 +1108,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-piece-means" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 45.4</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 5</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1122,7 +1125,7 @@ window.Quarto = {
 <ol type="1">
 <li>Prove it.</li>
 <li>Explain what this tells you about the fitted curve <span class="math inline">\hat\mu</span>: “On each occupied piece, the predictions <span class="math inline">\hat\mu(X_i)</span> have the same ___ as the ___.”</li>
-<li>Which, if any, other models from <a href="#exr-basis-dimension" class="quarto-xref">Exercise&nbsp;<span>44.1</span></a> have this property on every occupied piece?</li>
+<li>Which, if any, other models from <a href="#exr-basis-dimension" class="quarto-xref">Exercise&nbsp;<span>1</span></a> have this property on every occupied piece?</li>
 </ol>
 </div>
 </div>
@@ -1150,7 +1153,7 @@ window.Quarto = {
 <h1>Least Squares as Projection</h1>
 <p>Write <span class="math inline">y=(Y_1,\ldots,Y_n)^T</span> and <span class="math inline">\hat y=(\hat\mu(X_1),\ldots,\hat\mu(X_n))^T</span>. The vectors of predictions our model can make at the observed points form a subspace <span class="math inline">S \subset \mathbb{R}^n</span>. Use the empirical inner product <span class="math inline">\langle u,v\rangle_n = \frac{1}{n}\sum_{i=1}^n u_i v_i</span> and norm <span class="math inline">\|u\|_n^2 = \langle u,u\rangle_n</span>.</p>
 <div id="exr-project-fitted-values" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 46.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 6</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1192,7 +1195,7 @@ window.Quarto = {
 <section id="fitting-linear-models-in-r-simulated-california-income" class="level1">
 <h1>Fitting Linear Models in <code>R</code>: Simulated California Income</h1>
 <p>Now let’s put <code>lm</code> to work on our California income data. (For an interactive walkthrough of <code>lm</code> formula syntax—<code>w + x</code>, <code>w * x</code>, <code>I(x^2)</code>, <code>factor(x)</code>—keep the ungraded companion <a href="homework-least-squares-in-r.html">Least Squares in R</a> open alongside this section.)</p>
-<p>In <a href="homework-calibration-for-complex-summaries.html">Homework 3</a>, we calibrated confidence intervals for <span class="math inline">\Delta_0</span> and <span class="math inline">\Delta_{\text{all}}</span> using the saturated cell-mean estimator <span class="math inline">\hat\mu(w,x) = \frac{1}{N_{wx}}\sum_{i:W_i=w, X_i=x} Y_i</span>. Here we’ll build a realistic fake California population whose true conditional means <span class="math inline">\mu(w,x)</span> match the sample’s cell means, and see what happens to sampling distributions and interval coverage when we replace cell means by a smaller linear model.</p>
+<p>In <a href="homework-calibration-for-complex-summaries.html">Homework 2</a>, we calibrated confidence intervals for <span class="math inline">\Delta_0</span> and <span class="math inline">\Delta_{\text{all}}</span> using the saturated cell-mean estimator <span class="math inline">\hat\mu(w,x) = \frac{1}{N_{wx}}\sum_{i:W_i=w, X_i=x} Y_i</span>. Here we’ll build a realistic fake California population whose true conditional means <span class="math inline">\mu(w,x)</span> match the sample’s cell means, and see what happens to sampling distributions and interval coverage when we replace cell means by a smaller linear model.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ca <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">"data/ca-income.csv"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sam <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
@@ -1256,7 +1259,7 @@ window.Quarto = {
 <span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="exr-fake-data-lsq" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 47.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 7</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1293,7 +1296,7 @@ window.Quarto = {
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Because cell means are the least-squares fit in the saturated model (<a href="#exr-project-fitted-values" class="quarto-xref">Exercise&nbsp;<span>46.1</span></a>), changing your formula from <code>y ~ w * x</code> to <code>y ~ w * factor(x)</code> should match cell-mean point estimates up to floating-point rounding!</p>
+<p>Because cell means are the least-squares fit in the saturated model (<a href="#exr-project-fitted-values" class="quarto-xref">Exercise&nbsp;<span>6</span></a>), changing your formula from <code>y ~ w * x</code> to <code>y ~ w * factor(x)</code> should match cell-mean point estimates up to floating-point rounding!</p>
 </div>
 </div>
 </div>
@@ -1331,7 +1334,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-practice-midterm-1" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 47.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 8</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1344,11 +1347,11 @@ window.Quarto = {
 <div id="callout-16" class="callout-16-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p><em>Extra Credit</em>. Suppose you want to report an interval estimate centered on the same separate-lines point estimator from <a href="#exr-fake-data-lsq" class="quarto-xref">Exercise&nbsp;<span>47.1</span></a>, but calibrated to achieve closer to 95% coverage even in the presence of modest model misspecification.</p>
+<p><em>Extra Credit</em>. Suppose you want to report an interval estimate centered on the same separate-lines point estimator from <a href="#exr-fake-data-lsq" class="quarto-xref">Exercise&nbsp;<span>7</span></a>, but calibrated to achieve closer to 95% coverage even in the presence of modest model misspecification.</p>
 <p>Choose a width <span class="math inline">w</span> so that for 95% of bootstrap draws <span class="math inline">\hat\theta^\star</span>, the interval <span class="math inline">\hat\theta^\star \pm w/2</span> contains a “sample version” <span class="math inline">\theta^\star</span> of the true target <span class="math inline">\theta</span> (computed from the saturated cell means of <code>fake.sam</code> rather than the line fit!). Report:</p>
 <ol type="1">
 <li>A description of <span class="math inline">\theta^\star</span> in mathematical notation.</li>
-<li>The coverage probability of this interval estimator across your <span class="math inline">100</span> simulated samples, and how its average width compares to the standard bootstrap width in <a href="#exr-fake-data-lsq" class="quarto-xref">Exercise&nbsp;<span>47.1</span></a> (<code>width(thetahat.star, center = theta.star)</code>).</li>
+<li>The coverage probability of this interval estimator across your <span class="math inline">100</span> simulated samples, and how its average width compares to the standard bootstrap width in <a href="#exr-fake-data-lsq" class="quarto-xref">Exercise&nbsp;<span>7</span></a> (<code>width(thetahat.star, center = theta.star)</code>).</li>
 </ol>
 </div>
 </div>
@@ -2060,11 +2063,13 @@ setTimeout(function() {
 
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script><script type="application/json" id="tlda-deck-r-context">{"sharedImage":{"dataFile":"qtm285-shared.data.gz","metadataFile":"qtm285-shared.js.metadata"},"chunks":["library(ggplot2)\nlibrary(dplyr)\nlibrary(purrr)\nlibrary(tidyr)\nlibrary(htmltools)\nlibrary(scales)\nlibrary(knitr)\n\ndefault.seed = 0\npercent = label_percent(accuracy=1)\npercentpoint = label_percent(accuracy=.1)\napprox  = function(x,accuracy=.01) { \n    label_number(accuracy=accuracy, scale_cut=cut_short_scale())(x) \n}\nthousand = function(x, accuracy=.1) {\n    approx(round((x/1000) / accuracy) * 1000 * accuracy, accuracy)\n}\nround2 = function(x) { round(x, 2) }","twocolor.red   = rgb(248,118,109, maxColorValue=255)\ntwocolor.green = rgb(0,191,196,   maxColorValue=255)\ngroupa = twocolor.red\ngroupb = twocolor.green\n\npink     = '#ef476f'  # rgb(239,71,111)\nmustard  = '#ffd166'  # rgb(255,209,102)\ngreen    = '#06d6a0'  # rgb(6, 214,160)\nteal     = '#118ab2'  # rgb(17,138,178)\nmidnight = '#073b4c'  # rgb(7,59,76)\n# fwiw, col2rgb is a function that converts a color to its RGB values\n\nmap.background = green\npolla  = midnight\npollb  = pink\npollc  = teal\npolld  = green\npolle  = mustard\n# THESE COLORS ARE DEFINED IN class.scss, TOO. IF YOU CHANGE THEM HERE, CHANGE THEM THERE.","with_seed = function(x, seed=default.seed) {\n    had_seed = exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    if(had_seed) {\n        old_seed = get(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    }\n    on.exit({\n        if(had_seed) {\n            assign(\".Random.seed\", old_seed, envir=.GlobalEnv)\n        } else if(exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)) {\n            rm(\".Random.seed\", envir=.GlobalEnv)\n        }\n    }, add=TRUE)\n    set.seed(seed)\n    force(x)\n}","years = 8:20\nscale_y = function(limits = c(0, 2e5), breaks = seq(0, max(limits), by = 25e3), ...) {\n  list(\n    scale_y_continuous(breaks = breaks, labels = scales::label_dollar(scale = 1e-3, suffix = \"k\"), ...),\n    coord_cartesian(ylim = limits)\n  )\n}\nscale_x = function(limits = c(min(years) - 0.5, max(years) + 0.5)) {\n  scale_x_continuous(breaks = years, labels = sprintf(\"%dy\", years), limits = limits)\n}","ca = read.csv(\"data/ca-income.csv\")\nsam = data.frame(\n  w = (ca$sex == \"female\") + 0,\n  x = ca$education,\n  y = ca$income\n)\nn = nrow(sam)\n\nsummary.lookup = function(column.name, summaries, default = NA) {\n  function(w, x) {\n    out = left_join(data.frame(w = w, x = x),\n                    summaries[, c(\"w\", \"x\", column.name)],\n                    by = c(\"w\", \"x\")) |>\n      pull(column.name)\n    out[is.na(out)] = default\n    out\n  }\n}\n\nsam.summaries = sam |>\n  group_by(w, x) |>\n  summarize(muhat = mean(y), sigmahat = sd(y), Nwx = n(), .groups = \"drop\")\nmuhat.sam    = summary.lookup(\"muhat\",    sam.summaries)\nsigmahat.sam = summary.lookup(\"sigmahat\", sam.summaries)\n\n# Build a 10x fake California population by resampling (w, x) pairs and adding normal noise\nset.seed(1)\nm = n * 10\nI = sample(1:n, m, replace = TRUE)\npop = sam[I, ]\npop$y = muhat.sam(pop$w, pop$x) + rnorm(m) * sigmahat.sam(pop$w, pop$x)\n\npop.summaries = pop |>\n  group_by(w, x) |>\n  summarize(mu = mean(y), sigma = sd(y), Nwx = n(), .groups = \"drop\")\nmu.pop = summary.lookup(\"mu\", pop.summaries)\ntarget = data.frame(\n  Delta.0   = mean(mu.pop(1, pop$x[pop$w == 0]) - mu.pop(0, pop$x[pop$w == 0])),\n  Delta.all = mean(mu.pop(1, pop$x) - mu.pop(0, pop$x))\n)\n\nwidth = function(draws, center = mean(draws), alpha = 0.05) {\n  covg.dif = function(w) mean(center - w / 2 \u003c= draws & draws \u003c= center + w / 2) - (1 - alpha)\n  uniroot(covg.dif, interval = c(0, 2 * max(abs(draws - center))))$root\n}\nwidth_annotations = function(draws, center = mean(draws), alpha = 0.05, color = \"blue\") {\n  w = width(draws, center, alpha)\n  list(\n    geom_vline(xintercept = center - w / 2, linetype = \"dashed\", color = color),\n    geom_vline(xintercept = center + w / 2, linetype = \"dashed\", color = color),\n    geom_vline(xintercept = center, linetype = \"solid\", color = color)\n  )\n}\nplot.sampling.distribution = function(estimates, target.val) {\n  ggplot() +\n    geom_vline(xintercept = target.val, color = \"green\", linewidth = 2, alpha = 0.5) +\n    geom_histogram(aes(x = estimates, y = after_stat(density)), bins = 40, alpha = 0.2) +\n    width_annotations(estimates) +\n    coord_cartesian(xlim = c(-40000, 10000))\n}"]}</script><script type="application/x-quarto-qmd" data-hw-notebook-source>---
 title: "Homework: Linear Models, Projection, and Least Squares in R"
-tlda-classroom-server: "https://class.skipstats.now"
+tlda-classroom-server: "https://class.cormorant-matrix.ts.net"
 withhold-solutions: true
 ready: true
 tlda-role: main
 tlda-classroom-assignment: "spring27-linear-models-and-projection"
+crossref:
+  chapters: false
 format:
   html:
     theme: [default, "class.scss"]
@@ -2090,8 +2095,32 @@ filters:
 #| label: class-library
 #| cache: false
 #| include: false
+# Install the R packages this homework uses, if they aren't on this computer yet.
+if (!grepl("emscripten", R.version$platform)) local({
+    needed = c("tidyverse", "knitr", "rmarkdown", "kableExtra", "htmltools", "scales", "gt", "rstudioapi")
+    not.here = function() needed[!nzchar(vapply(needed, function(p) system.file(package = p), ""))]
+    if (!length(not.here())) return(invisible())
+    if (!interactive()) stop("This homework uses R packages that aren't on this computer yet. Open it in Positron and run its first chunk, which installs them. Then render it again.", call. = FALSE)
+    cran = "https://cloud.r-project.org"
+    if (!nrow(suppressWarnings(available.packages(repos = cran)))) stop("This homework uses R packages that aren't on this computer yet, and R can't reach the internet to get them. Connect, then run this chunk again.", call. = FALSE)
+    message("Installing the R packages this homework uses. This happens once. It usually takes a few minutes, and longer on a slow connection, so let it finish.")
+    options(timeout = max(600, getOption("timeout")))
+    # Use your own package folder, so R never has to ask where to put them.
+    own = path.expand(strsplit(Sys.getenv("R_LIBS_USER"), .Platform$path.sep)[[1]][1])
+    if (!is.na(own) && own != "NULL") {
+        dir.create(own, recursive = TRUE, showWarnings = FALSE)
+        .libPaths(c(own, .libPaths()))
+    }
+    install.packages(not.here(), lib = .libPaths()[1], repos = cran, type = .Platform$pkgType)
+    if (length(not.here())) stop("R couldn't install ", paste(not.here(), collapse = ", "), ". Please send me the messages above, and I'll help you sort it out.", call. = FALSE)
+})
+# Work in the folder this homework is in, even if R started somewhere else.
+if (interactive() && requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    here = tryCatch(dirname(rstudioapi::documentPath()), error = function(e) NULL)
+    if (length(here) == 1 && dir.exists(file.path(here, "shared/qtm285base/R"))) setwd(here)
+}
 library.files = sort(list.files("shared/qtm285base/R", pattern = "[.][Rr]$", full.names = TRUE))
-if (!length(library.files)) stop("class library missing at shared/qtm285base/R")
+if (!length(library.files)) stop("R can't find this homework's files. Unzip the download, then use File > Open Folder to open the whole homework folder.", call. = FALSE)
 for (f in library.files) source(f)
 ```
 {{< include shared/shared-style.qmd >}}
@@ -2227,7 +2256,7 @@ For any candidate prediction vector $z\in S$, split $y-z = (y-\hat y) + (\hat y-
 
 Now let's put `lm` to work on our California income data. (For an interactive walkthrough of `lm` formula syntax—`w + x`, `w * x`, `I(x^2)`, `factor(x)`—keep the ungraded companion [Least Squares in R](https://qtm285.github.io/static/book/homework/homework-least-squares-in-r.html) open alongside this section.)
 
-In [Homework 3](https://qtm285.github.io/static/book/homework/homework-calibration-for-complex-summaries.html), we calibrated confidence intervals for $\Delta_0$ and $\Delta_{\text{all}}$ using the saturated cell-mean estimator $\hat\mu(w,x) = \frac{1}{N_{wx}}\sum_{i:W_i=w, X_i=x} Y_i$. Here we'll build a realistic fake California population whose true conditional means $\mu(w,x)$ match the sample's cell means, and see what happens to sampling distributions and interval coverage when we replace cell means by a smaller linear model.
+In [Homework 2](https://qtm285.github.io/static/book/homework/homework-calibration-for-complex-summaries.html), we calibrated confidence intervals for $\Delta_0$ and $\Delta_{\text{all}}$ using the saturated cell-mean estimator $\hat\mu(w,x) = \frac{1}{N_{wx}}\sum_{i:W_i=w, X_i=x} Y_i$. Here we'll build a realistic fake California population whose true conditional means $\mu(w,x)$ match the sample's cell means, and see what happens to sampling distributions and interval coverage when we replace cell means by a smaller linear model.
 
 ```{r}
 #| label: ca-fake-pop-setup

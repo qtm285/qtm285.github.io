@@ -308,3 +308,9 @@ main .reader-margin-step.active-step {
   main .r-stack { display: block; }
   main .fragment, main .fragment * { visibility: visible !important; }
 }
+
+/* On a phone, a wide table inside a tab scrolls by itself, and doesn't make the
+   whole reading page slide sideways. */
+@media (max-width: 600px) {
+  main .tab-pane { overflow-x: auto; }
+}

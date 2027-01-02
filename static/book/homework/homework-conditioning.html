@@ -859,6 +859,9 @@ window.__tldaKatexMacros = {
 })()
 
 </script>
+<style>
+div.callout-exercise > .callout-header:has(.callout-title-container > .screen-reader-only:only-child) { display: none !important; }
+</style>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../katex-assets/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -968,7 +971,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="five-people">Five People</h2>
 <p>On <a href="../decks/ordinary-sampling-ii-nov17.html#unequal-group-sizes">Iterated Expectations with Unequal Group Sizes</a>, we dropped one person from our six-person population. That left three people in group 0, with responses <span class="math inline">3/4</span>, <span class="math inline">1</span>, and <span class="math inline">5/4</span>, and two people in group 1, with responses <span class="math inline">1</span> and <span class="math inline">3/2</span>. We choose one of these five people uniformly at random and observe their group <span class="math inline">W</span> and response <span class="math inline">Y</span>. On that slide, we found <span class="math inline">\mathop{\mathrm{E}}[Y] = 11/10</span>.</p>
 <div id="exr-five-people" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 36.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 1</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1019,7 +1022,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-whi-age" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 36.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 2</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1069,7 +1072,7 @@ window.Quarto = {
 \hat\sigma^2 = \frac1n\sum_{i=1}^n (Y_i - \bar Y)^2.
 </span></p>
 <div id="exr-bootstrap-stages" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 36.3</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 3</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1112,7 +1115,7 @@ window.Quarto = {
 \P(B_1 \text{ or } \cdots \text{ or } B_k) \le \P(B_1) + \cdots + \P(B_k).
 </span> The events don’t need to be independent.</p>
 <div id="exr-union-bound" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 37.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 4</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1125,7 +1128,7 @@ window.Quarto = {
 <div id="callout-7" class="callout-7-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p>Prove the union bound. Compare the indicator that at least one of <span class="math inline">B_1 \ldots B_k</span> happens with <span class="math inline">1_{B_1} + \cdots + 1_{B_k}</span>, as we did in <a href="homework-random-variables-and-moments.html#exr-rules-indicators">Homework 4</a>, and take expectations.</p>
+<p>Prove the union bound. Compare the indicator that at least one of <span class="math inline">B_1 \ldots B_k</span> happens with <span class="math inline">1_{B_1} + \cdots + 1_{B_k}</span>, as we did in <a href="homework-random-variables-and-moments.html#exr-rules-indicators">last fall’s Homework 4</a>, and take expectations.</p>
 </div>
 </div>
 </div>
@@ -1144,7 +1147,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-empty-chance" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 37.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 5</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1180,7 +1183,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="conditioning-on-the-count">Conditioning on the Count</h2>
 <p>On <a href="../decks/ordinary-sampling-ii-nov17.html#conditional-from-stratified">Conditional Bias and Variance</a>, we conditioned on the whole list of labels <span class="math inline">W_1 \ldots W_n</span>: when both groups appear, <span class="math inline">\hat\mu(1)</span> and <span class="math inline">\hat\mu(0)</span> have the same joint distribution as two independent sample means drawn with replacement from the two groups, with means <span class="math inline">\mu(w)</span> and variances <span class="math inline">\sigma^2(w)/N_w</span>, where <span class="math inline">\sigma^2(w) = \mathop{\mathrm{\mathop{\mathrm{V}}}}(Y_i \mid W_i = w)</span>. Now suppose we condition only on the count <span class="math inline">N_1 = n_1</span>, with <span class="math inline">n_1 &gt; 0</span> and <span class="math inline">n_0 = n - n_1 &gt; 0</span>.</p>
 <div id="exr-conditioning-on-count" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 37.3</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 6</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1216,7 +1219,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="keeping-the-samples-where-both-groups-appear">Keeping the Samples Where Both Groups Appear</h2>
 <p>Now we’re conditioning on even less: just that both groups appear. We’ll write <span class="math inline">A = 1_{&gt;0}(N_1)\,1_{&gt;0}(N_0)</span> for the indicator that both groups appear. It’s a function of the labels <span class="math inline">W_1 \ldots W_n</span>, so conditioning on the labels and <span class="math inline">A</span> is the same as conditioning on the labels.</p>
 <div id="exr-nonempty-unbiased" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 37.4</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 7</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1251,7 +1254,7 @@ window.Quarto = {
 \mathop{\mathrm{E}}[\{\hat\mu(1) - \mu(1)\}\{\hat\mu(0) - \mu(0)\} \mid A = 1] = 0.
 </span> So the two subsample means have zero covariance among the samples where both groups appear. That still doesn’t make them independent. To see that, we’ll draw <span class="math inline">n = 3</span> pairs with replacement from the four equally likely pairs <span class="math inline">(0, -1)</span>, <span class="math inline">(0, 1)</span>, <span class="math inline">(1, -1)</span>, and <span class="math inline">(1, 1)</span>, and keep only the samples in which both groups appear.</p>
 <div id="exr-nonempty-dependent" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 37.5</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 8</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1286,9 +1289,9 @@ window.Quarto = {
 </section>
 <section id="one-shuffle" class="level1">
 <h1>One Shuffle</h1>
-<p>Now let’s go back to potential outcomes. We have a population of <span class="math inline">m</span> people with potential outcomes <span class="math inline">y_j(0)</span> and <span class="math inline">y_j(1)</span>. We sample <span class="math inline">n = n_1 + n_0</span> of them without replacement, with <span class="math inline">n_1 &gt; 0</span>, <span class="math inline">n_0 &gt; 0</span>, and <span class="math inline">n \le m</span>. Then we completely randomize those <span class="math inline">n</span> people, <span class="math inline">n_1</span> to treatment and <span class="math inline">n_0</span> to control. In <a href="homework-random-variables-and-moments.html#sampling-without-replacement">Homework 4</a>, we thought of sampling without replacement as shuffling a deck of cards labeled <span class="math inline">1 \ldots m</span> and dealing off the top.</p>
+<p>Now let’s go back to potential outcomes. We have a population of <span class="math inline">m</span> people with potential outcomes <span class="math inline">y_j(0)</span> and <span class="math inline">y_j(1)</span>. We sample <span class="math inline">n = n_1 + n_0</span> of them without replacement, with <span class="math inline">n_1 &gt; 0</span>, <span class="math inline">n_0 &gt; 0</span>, and <span class="math inline">n \le m</span>. Then we completely randomize those <span class="math inline">n</span> people, <span class="math inline">n_1</span> to treatment and <span class="math inline">n_0</span> to control. In <a href="homework-random-variables-and-moments.html#sampling-without-replacement">last fall’s Homework 4</a>, we thought of sampling without replacement as shuffling a deck of cards labeled <span class="math inline">1 \ldots m</span> and dealing off the top.</p>
 <div id="exr-one-shuffle-deal" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 38.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 9</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1323,7 +1326,7 @@ window.Quarto = {
 \mathop{\mathrm{\mathop{\mathrm{V}}}}[\hat\mu(1) - \hat\mu(0)] = \frac{m}{m - 1}\left\{\frac{\sigma^2(1)}{n_1} + \frac{\sigma^2(0)}{n_0} - \frac{\sigma^2(\tau)}{m}\right\}.
 </span></p>
 <div id="exr-one-shuffle-variance" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 38.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 10</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1336,7 +1339,7 @@ window.Quarto = {
 <div id="callout-19" class="callout-19-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p>Verify this formula. Use <a href="homework-random-variables-and-moments.html#exr-without-replacement-variance">Homework 4’s without-replacement variance</a> for the two squared terms, as on <a href="../decks/nsw-precision-nov05.html#squaring-the-error">Squaring the Error</a>, and redo the steps on <a href="../decks/nsw-precision-nov05.html#the-cross-term">The Cross Term</a> and <a href="../decks/nsw-precision-nov05.html#neymans-formula">Assembly</a> with <span class="math inline">n_1</span> and <span class="math inline">n_0</span> in place of <span class="math inline">m_1</span> and <span class="math inline">m_0</span>, checking that nothing there needed <span class="math inline">n_1 + n_0 = m</span>.</p>
+<p>Verify this formula. Use <a href="homework-random-variables-and-moments.html#exr-without-replacement-variance">last fall’s Homework 4’s without-replacement variance</a> for the two squared terms, as on <a href="../decks/nsw-precision-nov05.html#squaring-the-error">Squaring the Error</a>, and redo the steps on <a href="../decks/nsw-precision-nov05.html#the-cross-term">The Cross Term</a> and <a href="../decks/nsw-precision-nov05.html#neymans-formula">Assembly</a> with <span class="math inline">n_1</span> and <span class="math inline">n_0</span> in place of <span class="math inline">m_1</span> and <span class="math inline">m_0</span>, checking that nothing there needed <span class="math inline">n_1 + n_0 = m</span>.</p>
 </div>
 </div>
 </div>
@@ -1355,7 +1358,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-one-shuffle-limit" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 38.3</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 11</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1401,7 +1404,7 @@ window.Quarto = {
 \hat\sigma^2(w) = \frac{1}{N_w}\sum_{i=1}^n 1_{=w}(W_i)\{Y_i - \hat\mu(w)\}^2.
 </span></p>
 <div id="exr-ca-interval" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 39.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 12</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1437,7 +1440,7 @@ window.Quarto = {
 </div>
 <p>Now let’s plan a new California survey. We want a 95% confidence interval with total width $5,000, so a half-width of $2,500. For planning, we’ll use this sample’s degree share <span class="math inline">\hat p = N_1/n</span> and its subsample standard deviations <span class="math inline">\hat\sigma(1)</span> and <span class="math inline">\hat\sigma(0)</span>. If we knew degree status before calling, we could choose the group sizes. As in <a href="../decks/georgia-oct29.html#allocation-optimum">Georgia</a>, when calls cost the same, the best split puts calls in proportion to <span class="math inline">\hat\sigma(1)</span> and <span class="math inline">\hat\sigma(0)</span>.</p>
 <div id="exr-ca-sizing" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 39.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 13</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1472,7 +1475,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-timing" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 39.3</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 14</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -2197,11 +2200,13 @@ setTimeout(function() {
 
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script><script type="application/json" id="tlda-deck-r-context">{"sharedImage":{"dataFile":"qtm285-shared.data.gz","metadataFile":"qtm285-shared.js.metadata"},"chunks":["library(ggplot2)\nlibrary(dplyr)\nlibrary(purrr)\nlibrary(tidyr)\nlibrary(htmltools)\nlibrary(scales)\nlibrary(knitr)\n\ndefault.seed = 0\npercent = label_percent(accuracy=1)\npercentpoint = label_percent(accuracy=.1)\napprox  = function(x,accuracy=.01) { \n    label_number(accuracy=accuracy, scale_cut=cut_short_scale())(x) \n}\nthousand = function(x, accuracy=.1) {\n    approx(round((x/1000) / accuracy) * 1000 * accuracy, accuracy)\n}\nround2 = function(x) { round(x, 2) }","twocolor.red   = rgb(248,118,109, maxColorValue=255)\ntwocolor.green = rgb(0,191,196,   maxColorValue=255)\ngroupa = twocolor.red\ngroupb = twocolor.green\n\npink     = '#ef476f'  # rgb(239,71,111)\nmustard  = '#ffd166'  # rgb(255,209,102)\ngreen    = '#06d6a0'  # rgb(6, 214,160)\nteal     = '#118ab2'  # rgb(17,138,178)\nmidnight = '#073b4c'  # rgb(7,59,76)\n# fwiw, col2rgb is a function that converts a color to its RGB values\n\nmap.background = green\npolla  = midnight\npollb  = pink\npollc  = teal\npolld  = green\npolle  = mustard\n# THESE COLORS ARE DEFINED IN class.scss, TOO. IF YOU CHANGE THEM HERE, CHANGE THEM THERE.","with_seed = function(x, seed=default.seed) {\n    had_seed = exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    if(had_seed) {\n        old_seed = get(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    }\n    on.exit({\n        if(had_seed) {\n            assign(\".Random.seed\", old_seed, envir=.GlobalEnv)\n        } else if(exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)) {\n            rm(\".Random.seed\", envir=.GlobalEnv)\n        }\n    }, add=TRUE)\n    set.seed(seed)\n    force(x)\n}","dollars = function(x) format(round(x), big.mark=\",\", scientific=FALSE)\nmdollars = function(x) gsub(\",\", \"{,}\", dollars(x))\nnum = function(x, d=2) formatC(x, format=\"f\", digits=d, big.mark=\",\")\nmnum = function(x, d=2) gsub(\",\", \"{,}\", num(x, d))","whi = read.csv(\"data/whidata.csv\")\nw = whi[whi$treat == 0, ]\nage.group = names(table(w$age))\nwomen = as.numeric(table(w$age))\nrate = 1000 * as.numeric(tapply(w$breastcancer, w$age, mean))\ndata.frame(age.group, women, rate)","ca = read.csv(\"data/ca-income.csv\")\nW = as.numeric(ca$degree == \"4-year degree\")\nY = ca$income"]}</script><script type="application/x-quarto-qmd" data-hw-notebook-source>---
 title: "Homework: Conditioning"
-tlda-classroom-server: "https://class.skipstats.now"
+tlda-classroom-server: "https://class.cormorant-matrix.ts.net"
 withhold-solutions: true
 ready: true
 tlda-role: main
 tlda-classroom-assignment: "spring27-conditioning"
+crossref:
+  chapters: false
 format:
   html:
     theme: [default, "class.scss"]
@@ -2227,8 +2232,32 @@ filters:
 #| label: class-library
 #| cache: false
 #| include: false
+# Install the R packages this homework uses, if they aren't on this computer yet.
+if (!grepl("emscripten", R.version$platform)) local({
+    needed = c("tidyverse", "knitr", "rmarkdown", "kableExtra", "htmltools", "scales", "gt", "rstudioapi")
+    not.here = function() needed[!nzchar(vapply(needed, function(p) system.file(package = p), ""))]
+    if (!length(not.here())) return(invisible())
+    if (!interactive()) stop("This homework uses R packages that aren't on this computer yet. Open it in Positron and run its first chunk, which installs them. Then render it again.", call. = FALSE)
+    cran = "https://cloud.r-project.org"
+    if (!nrow(suppressWarnings(available.packages(repos = cran)))) stop("This homework uses R packages that aren't on this computer yet, and R can't reach the internet to get them. Connect, then run this chunk again.", call. = FALSE)
+    message("Installing the R packages this homework uses. This happens once. It usually takes a few minutes, and longer on a slow connection, so let it finish.")
+    options(timeout = max(600, getOption("timeout")))
+    # Use your own package folder, so R never has to ask where to put them.
+    own = path.expand(strsplit(Sys.getenv("R_LIBS_USER"), .Platform$path.sep)[[1]][1])
+    if (!is.na(own) && own != "NULL") {
+        dir.create(own, recursive = TRUE, showWarnings = FALSE)
+        .libPaths(c(own, .libPaths()))
+    }
+    install.packages(not.here(), lib = .libPaths()[1], repos = cran, type = .Platform$pkgType)
+    if (length(not.here())) stop("R couldn't install ", paste(not.here(), collapse = ", "), ". Please send me the messages above, and I'll help you sort it out.", call. = FALSE)
+})
+# Work in the folder this homework is in, even if R started somewhere else.
+if (interactive() && requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    here = tryCatch(dirname(rstudioapi::documentPath()), error = function(e) NULL)
+    if (length(here) == 1 && dir.exists(file.path(here, "shared/qtm285base/R"))) setwd(here)
+}
 library.files = sort(list.files("shared/qtm285base/R", pattern = "[.][Rr]$", full.names = TRUE))
-if (!length(library.files)) stop("class library missing at shared/qtm285base/R")
+if (!length(library.files)) stop("R can't find this homework's files. Unzip the download, then use File > Open Folder to open the whole homework folder.", call. = FALSE)
 for (f in library.files) source(f)
 ```
 {{< include shared/shared-style.qmd >}}
@@ -2335,7 +2364,7 @@ $$
 The events don't need to be independent.
 
 ::: {#exr-union-bound .callout-exercise}
-Prove the union bound. Compare the indicator that at least one of $B_1 \ldots B_k$ happens with $1_{B_1} + \cdots + 1_{B_k}$, as we did in [Homework 4](https://qtm285.github.io/static/book/homework/homework-random-variables-and-moments.html#exr-rules-indicators), and take expectations.
+Prove the union bound. Compare the indicator that at least one of $B_1 \ldots B_k$ happens with $1_{B_1} + \cdots + 1_{B_k}$, as we did in [last fall's Homework 4](https://qtm285.github.io/static/book/homework/homework-random-variables-and-moments.html#exr-rules-indicators), and take expectations.
 :::
 
 ::: {#ans-exr-union-bound .callout-answer .callout-note title="Template"}
@@ -2400,7 +2429,7 @@ Among the samples in which both groups appear, find the probability that $\hat\m
 
 # One Shuffle {#one-shuffle}
 
-Now let's go back to potential outcomes. We have a population of $m$ people with potential outcomes $y_j(0)$ and $y_j(1)$. We sample $n = n_1 + n_0$ of them without replacement, with $n_1 > 0$, $n_0 > 0$, and $n \le m$. Then we completely randomize those $n$ people, $n_1$ to treatment and $n_0$ to control. In [Homework 4](https://qtm285.github.io/static/book/homework/homework-random-variables-and-moments.html#sampling-without-replacement), we thought of sampling without replacement as shuffling a deck of cards labeled $1 \ldots m$ and dealing off the top.
+Now let's go back to potential outcomes. We have a population of $m$ people with potential outcomes $y_j(0)$ and $y_j(1)$. We sample $n = n_1 + n_0$ of them without replacement, with $n_1 > 0$, $n_0 > 0$, and $n \le m$. Then we completely randomize those $n$ people, $n_1$ to treatment and $n_0$ to control. In [last fall's Homework 4](https://qtm285.github.io/static/book/homework/homework-random-variables-and-moments.html#sampling-without-replacement), we thought of sampling without replacement as shuffling a deck of cards labeled $1 \ldots m$ and dealing off the top.
 
 ::: {#exr-one-shuffle-deal .callout-exercise}
 Show that this two-stage design gives every pair of disjoint treated and control sets, of sizes $n_1$ and $n_0$, the same probability as one shuffle of all $m$ cards that deals the top $n_1$ to treatment and the next $n_0$ to control.
@@ -2418,7 +2447,7 @@ $$
 $$
 
 ::: {#exr-one-shuffle-variance .callout-exercise}
-Verify this formula. Use [Homework 4's without-replacement variance](https://qtm285.github.io/static/book/homework/homework-random-variables-and-moments.html#exr-without-replacement-variance) for the two squared terms, as on [Squaring the Error](https://qtm285.github.io/static/book/decks/nsw-precision-nov05.html#squaring-the-error), and redo the steps on [The Cross Term](https://qtm285.github.io/static/book/decks/nsw-precision-nov05.html#the-cross-term) and [Assembly](https://qtm285.github.io/static/book/decks/nsw-precision-nov05.html#neymans-formula) with $n_1$ and $n_0$ in place of $m_1$ and $m_0$, checking that nothing there needed $n_1 + n_0 = m$.
+Verify this formula. Use [last fall's Homework 4's without-replacement variance](https://qtm285.github.io/static/book/homework/homework-random-variables-and-moments.html#exr-without-replacement-variance) for the two squared terms, as on [Squaring the Error](https://qtm285.github.io/static/book/decks/nsw-precision-nov05.html#squaring-the-error), and redo the steps on [The Cross Term](https://qtm285.github.io/static/book/decks/nsw-precision-nov05.html#the-cross-term) and [Assembly](https://qtm285.github.io/static/book/decks/nsw-precision-nov05.html#neymans-formula) with $n_1$ and $n_0$ in place of $m_1$ and $m_0$, checking that nothing there needed $n_1 + n_0 = m$.
 :::
 
 ::: {#ans-exr-one-shuffle-variance .callout-answer .callout-note title="Template"}

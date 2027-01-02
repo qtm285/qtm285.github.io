@@ -1993,7 +1993,7 @@ setTimeout(function() {
 
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script><script type="application/json" id="tlda-deck-r-context">{"sharedImage":{"dataFile":"qtm285-shared.data.gz","metadataFile":"qtm285-shared.js.metadata"},"chunks":["library(ggplot2)\nlibrary(dplyr)\nlibrary(purrr)\nlibrary(tidyr)\nlibrary(htmltools)\nlibrary(scales)\nlibrary(knitr)\n\ndefault.seed = 0\npercent = label_percent(accuracy=1)\npercentpoint = label_percent(accuracy=.1)\napprox  = function(x,accuracy=.01) { \n    label_number(accuracy=accuracy, scale_cut=cut_short_scale())(x) \n}\nthousand = function(x, accuracy=.1) {\n    approx(round((x/1000) / accuracy) * 1000 * accuracy, accuracy)\n}\nround2 = function(x) { round(x, 2) }","twocolor.red   = rgb(248,118,109, maxColorValue=255)\ntwocolor.green = rgb(0,191,196,   maxColorValue=255)\ngroupa = twocolor.red\ngroupb = twocolor.green\n\npink     = '#ef476f'  # rgb(239,71,111)\nmustard  = '#ffd166'  # rgb(255,209,102)\ngreen    = '#06d6a0'  # rgb(6, 214,160)\nteal     = '#118ab2'  # rgb(17,138,178)\nmidnight = '#073b4c'  # rgb(7,59,76)\n# fwiw, col2rgb is a function that converts a color to its RGB values\n\nmap.background = green\npolla  = midnight\npollb  = pink\npollc  = teal\npolld  = green\npolle  = mustard\n# THESE COLORS ARE DEFINED IN class.scss, TOO. IF YOU CHANGE THEM HERE, CHANGE THEM THERE.","with_seed = function(x, seed=default.seed) {\n    had_seed = exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    if(had_seed) {\n        old_seed = get(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    }\n    on.exit({\n        if(had_seed) {\n            assign(\".Random.seed\", old_seed, envir=.GlobalEnv)\n        } else if(exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)) {\n            rm(\".Random.seed\", envir=.GlobalEnv)\n        }\n    }, add=TRUE)\n    set.seed(seed)\n    force(x)\n}","ca.pop = read.csv('data/ca-income-pop.csv')\npop = data.frame(w=(ca.pop$sex=='female') + 0, x=ca.pop$education, y=ca.pop$income)\nm = nrow(pop)\n\nset.seed(1)\nn = 2000\nJ = sample(1:m, n, replace=TRUE)\nsam = pop[J,]","library(ggplot2)\nlibrary(dplyr)\nlibrary(scales) \n\nscale_y = function(limits=c(0, 2e5), breaks=seq(0, max(limits), by=25e3), ...) { \n  list(scale_y_continuous(breaks=breaks, \n                          labels=label_dollar(scale=1e-3, suffix='k'), ...), \n       coord_cartesian(ylim=limits))\n}\nyears = 8:20\nscale_x = function(limits=c(min(years)-.5, max(years)+.5)) { \n  scale_x_continuous(breaks=years, labels=sprintf('%dy', years), limits=limits)\n}\n\ndot.size = 2\nplotX = function(w,x, shift=.15) { x + shift*(2*w-1) }\nmean_sd = function(x) { \n  data.frame(y=mean(x), ymin=mean(x)-sd(x), ymax=mean(x)+sd(x))\n}\n\nscatter.plot = function(sam, alpha=rep(.2, nrow(sam)), dot.size=1) {\n  ggplot(sam) + geom_point(aes(x=plotX(w,x), y=y, color=factor(w), alpha=I(alpha)), \n    position=position_jitter(width=.15, seed=1), size=dot.size) + \n    stat_summary(aes(x=plotX(w,x), y=y, fill=factor(w)), \n      fun.data=mean_sd, geom='pointrange', alpha=.3, shape=21) + \n    scale_x() + scale_y() + guides(color='none', fill='none')\n}\n\nred   = rgb(248,118,109, maxColorValue=255)\ngreen = rgb(0,191,196,   maxColorValue=255)\nscatter.plot.uni = function(sam, color=green, dot.size=1, alpha=.2) {\n  ggplot(sam) + geom_point(aes(x=x, y=y), color=color, alpha=.2,   \n    position=position_jitter(width=.15, seed=1), size=dot.size) + \n    stat_summary(aes(x=x, y=y), fill=color, fun.data=mean_sd, geom='pointrange', alpha=.3, shape=21) + \n    scale_x() + scale_y() + guides(color='none', fill='none')\n}\n\nx = seq(min(pop$x), max(pop$x), length.out=1000)\ngrid = expand.grid(x=x, w=c(0, 1))","lightgray = \"#bbbbbb\"\ngridcolor = rgb(0,0,0,.1, maxColorValue=1)\n\nlab.theme = theme(\n        plot.background = element_rect(fill = \"transparent\", colour = NA),\n        panel.background = element_rect(fill = \"transparent\", colour = NA),\n                    legend.background = element_rect(fill=\"transparent\", colour = NA),\n                    legend.box.background = element_rect(fill=\"transparent\", colour = NA),\n                    legend.key = element_rect(fill=\"transparent\", colour = NA),\n        axis.ticks.x = element_blank(),\n        axis.ticks.y = element_blank(),\n        axis.text.x  = element_text(colour = lightgray),\n        axis.text.y  = element_text(colour = lightgray),\n        axis.title.x  = element_blank(),\n        axis.title.y  = element_blank(),\n        panel.grid.major=element_line(colour=gridcolor),\n        panel.grid.minor=element_line(colour=gridcolor, linewidth=0.25))\n\ntheme_set(lab.theme)\nset.seed(1)"]}</script><script type="application/x-quarto-qmd" data-hw-notebook-source>---
 title: "Companion: Least Squares in R"
-tlda-classroom-server: "https://class.skipstats.now"
+tlda-classroom-server: "https://class.cormorant-matrix.ts.net"
 withhold-solutions: true
 ready: true
 tlda-role: main
@@ -2027,8 +2027,32 @@ filters:
 #| label: class-library
 #| cache: false
 #| include: false
+# Install the R packages this homework uses, if they aren't on this computer yet.
+if (!grepl("emscripten", R.version$platform)) local({
+    needed = c("tidyverse", "knitr", "rmarkdown", "kableExtra", "htmltools", "scales", "gt", "rstudioapi")
+    not.here = function() needed[!nzchar(vapply(needed, function(p) system.file(package = p), ""))]
+    if (!length(not.here())) return(invisible())
+    if (!interactive()) stop("This homework uses R packages that aren't on this computer yet. Open it in Positron and run its first chunk, which installs them. Then render it again.", call. = FALSE)
+    cran = "https://cloud.r-project.org"
+    if (!nrow(suppressWarnings(available.packages(repos = cran)))) stop("This homework uses R packages that aren't on this computer yet, and R can't reach the internet to get them. Connect, then run this chunk again.", call. = FALSE)
+    message("Installing the R packages this homework uses. This happens once. It usually takes a few minutes, and longer on a slow connection, so let it finish.")
+    options(timeout = max(600, getOption("timeout")))
+    # Use your own package folder, so R never has to ask where to put them.
+    own = path.expand(strsplit(Sys.getenv("R_LIBS_USER"), .Platform$path.sep)[[1]][1])
+    if (!is.na(own) && own != "NULL") {
+        dir.create(own, recursive = TRUE, showWarnings = FALSE)
+        .libPaths(c(own, .libPaths()))
+    }
+    install.packages(not.here(), lib = .libPaths()[1], repos = cran, type = .Platform$pkgType)
+    if (length(not.here())) stop("R couldn't install ", paste(not.here(), collapse = ", "), ". Please send me the messages above, and I'll help you sort it out.", call. = FALSE)
+})
+# Work in the folder this homework is in, even if R started somewhere else.
+if (interactive() && requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    here = tryCatch(dirname(rstudioapi::documentPath()), error = function(e) NULL)
+    if (length(here) == 1 && dir.exists(file.path(here, "shared/qtm285base/R"))) setwd(here)
+}
 library.files = sort(list.files("shared/qtm285base/R", pattern = "[.][Rr]$", full.names = TRUE))
-if (!length(library.files)) stop("class library missing at shared/qtm285base/R")
+if (!length(library.files)) stop("R can't find this homework's files. Unzip the download, then use File > Open Folder to open the whole homework folder.", call. = FALSE)
 for (f in library.files) source(f)
 ```
 {{< include shared/shared-style.qmd >}}

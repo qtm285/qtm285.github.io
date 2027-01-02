@@ -37,3 +37,9 @@
 .image-toggle-after .reader-spacer {
   display: none;
 }
+
+/* On a phone, a wide table inside a tab scrolls by itself, and doesn't make the
+   whole page slide sideways. */
+@media (max-width: 600px) {
+  .tab-pane { overflow-x: auto; }
+}

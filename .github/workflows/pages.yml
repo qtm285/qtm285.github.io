@@ -27,7 +27,7 @@ jobs:
         # The private build checks the schedules, solutions and downloads.
         # Update this fingerprint only from its checked student export.
         env:
-          STUDENT_SHA256: '5d3049f3dfba744b6f994f592971f7e6f166238bd18177ffee7fe355400d15e0'
+          STUDENT_SHA256: 'ca151f661ed86840ae6774dd3ace4d03230685b2278c6f6ae2c83b505fc78ccd'
         run: |
           python3 -I -B - <<'PY'
           import hashlib, os, pathlib, subprocess

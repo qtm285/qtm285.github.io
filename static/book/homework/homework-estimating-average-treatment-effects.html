@@ -859,6 +859,9 @@ window.__tldaKatexMacros = {
 })()
 
 </script>
+<style>
+div.callout-exercise > .callout-header:has(.callout-title-container > .screen-reader-only:only-child) { display: none !important; }
+</style>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../katex-assets/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
@@ -918,7 +921,7 @@ window.Quarto = {
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
   <ul class="collapse">
-  <li><a href="#reusing-our-campaign-donation-simulator-from-homework-3" id="toc-reusing-our-campaign-donation-simulator-from-homework-3" class="nav-link" data-scroll-target="#reusing-our-campaign-donation-simulator-from-homework-3">Reusing Our Campaign-Donation Simulator from Homework 3</a></li>
+  <li><a href="#reusing-our-campaign-donation-simulator-from-homework-2" id="toc-reusing-our-campaign-donation-simulator-from-homework-2" class="nav-link" data-scroll-target="#reusing-our-campaign-donation-simulator-from-homework-2">Reusing Our Campaign-Donation Simulator from Homework 2</a></li>
   </ul></li>
   <li><a href="#sec-ate-estimator" id="toc-sec-ate-estimator" class="nav-link" data-scroll-target="#sec-ate-estimator">Estimating the ATE with Nonsaturated Models</a></li>
   <li><a href="#sec-ate-ipw" id="toc-sec-ate-ipw" class="nav-link" data-scroll-target="#sec-ate-ipw">Weighted Least Squares and Why Weighting Removes Misspecification Bias</a></li>
@@ -959,13 +962,13 @@ window.Quarto = {
 <p><em>Reminder: put each answer in its answer block. Working on paper is fine—photograph it and include it with <code>![](photo.png)</code> (image in the same folder as this file).</em></p>
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
-<p>In <a href="homework-calibration-for-complex-summaries.html">Homework 3</a>, we built a simulator for our campaign-donation conditionally randomized experiment and estimated the ATE and ATT using <strong>saturated</strong> cell means and known-propensity Horvitz–Thompson / Hájek weighting. When there are many covariates or continuous covariates, we can’t rely on saturated cell means—cells go empty—so we fit <strong>nonsaturated regression models</strong> <span class="math inline">\mathcal{M}</span>.</p>
-<p>In this assignment, we reuse the exact campaign-donation simulator you built in <a href="homework-calibration-for-complex-summaries.html">Homework 3</a> to study what happens when <span class="math inline">\hat\mu(w,x)</span> comes from unweighted vs.&nbsp;<strong>inverse-probability-weighted least squares</strong> (<a href="../decks/chapter-inverse-probability-weighting-slides.html">Inverse Probability Weighting</a>): <span class="math display">
+<p>In <a href="homework-calibration-for-complex-summaries.html">Homework 2</a>, we built a simulator for our campaign-donation conditionally randomized experiment and estimated the ATE and ATT using <strong>saturated</strong> cell means and known-propensity Horvitz–Thompson / Hájek weighting. When there are many covariates or continuous covariates, we can’t rely on saturated cell means—cells go empty—so we fit <strong>nonsaturated regression models</strong> <span class="math inline">\mathcal{M}</span>.</p>
+<p>In this assignment, we reuse the exact campaign-donation simulator you built in <a href="homework-calibration-for-complex-summaries.html">Homework 2</a> to study what happens when <span class="math inline">\hat\mu(w,x)</span> comes from unweighted vs.&nbsp;<strong>inverse-probability-weighted least squares</strong> (<a href="../decks/chapter-inverse-probability-weighting-slides.html">Inverse Probability Weighting</a>): <span class="math display">
 \hat\mu(w,x) = \mathop{\mathrm{argmin}}_{m \in \mathcal{M}} \sum_{i=1}^n \gamma(W_i, X_i) \, \cb*{ Y_i - m(W_i,X_i) }^2.
 </span></p>
-<section id="reusing-our-campaign-donation-simulator-from-homework-3" class="level2">
-<h2 class="anchored" data-anchor-id="reusing-our-campaign-donation-simulator-from-homework-3">Reusing Our Campaign-Donation Simulator from Homework 3</h2>
-<p>Here is our population <code>po.pop</code>, treatment probability <span class="math inline">\pi(x)</span>, and <code>sample.and.randomize</code> function from <a href="homework-calibration-for-complex-summaries.html">Homework 3</a>:</p>
+<section id="reusing-our-campaign-donation-simulator-from-homework-2" class="level2">
+<h2 class="anchored" data-anchor-id="reusing-our-campaign-donation-simulator-from-homework-2">Reusing Our Campaign-Donation Simulator from Homework 2</h2>
+<p>Here is our population <code>po.pop</code>, treatment probability <span class="math inline">\pi(x)</span>, and <code>sample.and.randomize</code> function from <a href="homework-calibration-for-complex-summaries.html">Homework 2</a>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1127,7 +1130,7 @@ window.Quarto = {
 </div>
 <p>Here <span class="bg" style="color:purple">purple</span> is IPW-weighted least squares and <span class="bg" style="color:orange">orange</span> is unweighted least squares; the unweighted parallel-lines estimator has <code>bias</code> <span class="math inline">= -0.169</span> and <code>se</code> <span class="math inline">= 0.961</span>.</p>
 <div id="exr-napprox-coverage" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 50.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 1</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1188,7 +1191,7 @@ window.Quarto = {
 </tbody>
 </table>
 <div id="exr-bootstrap-se" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 50.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 2</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1232,9 +1235,9 @@ window.Quarto = {
 </section>
 <section id="sec-ate-ipw" class="level1">
 <h1>Weighted Least Squares and Why Weighting Removes Misspecification Bias</h1>
-<p>Recall from <a href="homework-calibration-for-complex-summaries.html">Homework 3</a> and <a href="../decks/chapter-inverse-probability-weighting-slides.html">Inverse Probability Weighting</a> why the ATE weights take the form <span id="eq-gamma-wx"><span class="math display">
+<p>Recall from <a href="homework-calibration-for-complex-summaries.html">Homework 2</a> and <a href="../decks/chapter-inverse-probability-weighting-slides.html">Inverse Probability Weighting</a> why the ATE weights take the form <span id="eq-gamma-wx"><span class="math display">
 \gamma(w,x) = \begin{cases} \dfrac{1}{\pi(x)} &amp; \qif w = 1 \\[6pt] \dfrac{1}{1 - \pi(x)} &amp; \qif w = 0 \end{cases}.
-\tag{51.1}</span></span></p>
+\tag{1}</span></span></p>
 <div class="cell quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
@@ -1256,7 +1259,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-ate-weighted-inner-product" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 51.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 3</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1300,7 +1303,7 @@ window.Quarto = {
 \mathop{\mathrm{E}}\sb*{ \gamma(W_i,X_i) \cb*{\mu(W_i,X_i) - \tilde\mu(W_i,X_i)} m(W_i,X_i) } = 0 \qqtext{for all } m \in \mathcal{M}.
 </span></p>
 <div id="exr-unbiasedness" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 51.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 4</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1313,7 +1316,7 @@ window.Quarto = {
 <div id="callout-8" class="callout-8-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p>Using the population weighted orthogonality condition with the ATE weights <a href="#eq-gamma-wx" class="quarto-xref">Equation&nbsp;<span>51.1</span></a>, show that <strong>whenever the model <span class="math inline">\mathcal{M}</span> contains the two group indicators</strong> <span class="math inline">\textcolor{#F8766D}{m(w,x) = 1_{=0}(w)}</span> and <span class="math inline">\textcolor{#00BFC4}{m(w,x) = 1_{=1}(w)}</span>—even if <span class="math inline">\mathcal{M}</span> is badly misspecified in <span class="math inline">x</span>!—we have <span class="math display">
+<p>Using the population weighted orthogonality condition with the ATE weights <a href="#eq-gamma-wx" class="quarto-xref">Equation&nbsp;<span>1</span></a>, show that <strong>whenever the model <span class="math inline">\mathcal{M}</span> contains the two group indicators</strong> <span class="math inline">\textcolor{#F8766D}{m(w,x) = 1_{=0}(w)}</span> and <span class="math inline">\textcolor{#00BFC4}{m(w,x) = 1_{=1}(w)}</span>—even if <span class="math inline">\mathcal{M}</span> is badly misspecified in <span class="math inline">x</span>!—we have <span class="math display">
 \mathop{\mathrm{E}}[\textcolor{#F8766D}{\mu(0, X_i)}] = \mathop{\mathrm{E}}[\textcolor{#F8766D}{\tilde\mu(0, X_i)}] \qqtext{and} \mathop{\mathrm{E}}[\textcolor{#00BFC4}{\mu(1, X_i)}] = \mathop{\mathrm{E}}[\textcolor{#00BFC4}{\tilde\mu(1, X_i)}],
 </span> and explain in a sentence why this implies <span class="math inline">\mathop{\mathrm{E}}[\textcolor{#00BFC4}{\tilde\mu(1, X_i)} - \textcolor{#F8766D}{\tilde\mu(0, X_i)}] = \text{ATE}</span> under conditional randomization.</p>
 </div>
@@ -1334,7 +1337,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-horizontal-weighted-ls" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 51.3</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 5</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1347,7 +1350,7 @@ window.Quarto = {
 <div id="callout-10" class="callout-10-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p>Suppose we fit the <strong>horizontal lines model</strong> <span class="math inline">\mathcal{M}= \{m(w,x) = a(w) \text{ for all functions } a\}</span> by weighted least squares with weights <span class="math inline">\gamma(W_i, X_i)</span>. Solve explicitly for <span class="math inline">\hat\mu(1) - \hat\mu(0)</span> using the sample weighted orthogonality condition from <a href="#exr-ate-weighted-inner-product" class="quarto-xref">Exercise&nbsp;<span>51.1</span></a>, and identify which estimator from <a href="homework-calibration-for-complex-summaries.html#exr-unbiased-ipw-estimator">Homework 3</a> it equals!</p>
+<p>Suppose we fit the <strong>horizontal lines model</strong> <span class="math inline">\mathcal{M}= \{m(w,x) = a(w) \text{ for all functions } a\}</span> by weighted least squares with weights <span class="math inline">\gamma(W_i, X_i)</span>. Solve explicitly for <span class="math inline">\hat\mu(1) - \hat\mu(0)</span> using the sample weighted orthogonality condition from <a href="#exr-ate-weighted-inner-product" class="quarto-xref">Exercise&nbsp;<span>3</span></a>, and identify which estimator from <a href="homework-calibration-for-complex-summaries.html#exr-unbiased-ipw-estimator">Homework 2</a> it equals!</p>
 </div>
 </div>
 </div>
@@ -1362,7 +1365,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>(solve for <span class="math inline">\hat\mu(w)</span> and compare <span class="math inline">\hat\mu(1) - \hat\mu(0)</span> to Homework 3’s <span class="math inline">\hat\theta_0</span> and <span class="math inline">\hat\theta_1</span>)</em></p>
+<p><em>(solve for <span class="math inline">\hat\mu(w)</span> and compare <span class="math inline">\hat\mu(1) - \hat\mu(0)</span> to Homework 2’s <span class="math inline">\hat\theta_0</span> and <span class="math inline">\hat\theta_1</span>)</em></p>
 </div>
 </div>
 </section>
@@ -1372,7 +1375,7 @@ window.Quarto = {
 \widehat{\text{ATT}} = \frac{1}{N_1}\sum_{i:W_i=1}\cb*{\textcolor{#00BFC4}{\hat\mu(1, X_i)} - \textcolor{#F8766D}{\hat\mu(0, X_i)}}.
 </span></p>
 <div id="exr-att-sampling-dist" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 52.1</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 6</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1415,7 +1418,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-att-weights-formula" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 52.2</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 7</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1447,7 +1450,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-att-weights-implementation" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 52.3</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 8</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -1460,7 +1463,7 @@ window.Quarto = {
 <div id="callout-16" class="callout-16-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div class="callout-exercise">
-<p>Implement <code>att.weights(sam)</code> using your formula from <a href="#exr-att-weights-formula" class="quarto-xref">Exercise&nbsp;<span>52.2</span></a>, and plot the sampling distributions of unweighted and IPW-weighted <code>y ~ w + x</code> for the ATT together against <code>target = att</code>. Is the IPW-weighted estimator positively biased, negatively biased, or approximately unbiased?</p>
+<p>Implement <code>att.weights(sam)</code> using your formula from <a href="#exr-att-weights-formula" class="quarto-xref">Exercise&nbsp;<span>7</span></a>, and plot the sampling distributions of unweighted and IPW-weighted <code>y ~ w + x</code> for the ATT together against <code>target = att</code>. Is the IPW-weighted estimator positively biased, negatively biased, or approximately unbiased?</p>
 </div>
 </div>
 </div>
@@ -1544,7 +1547,7 @@ window.Quarto = {
 </div>
 </div>
 <div id="exr-model-choice" class="callout callout-style-simple callout-exercise no-icon callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 52.4</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Exercise 9</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -2270,11 +2273,13 @@ setTimeout(function() {
 
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script><script type="application/json" id="tlda-deck-r-context">{"sharedImage":{"dataFile":"qtm285-shared.data.gz","metadataFile":"qtm285-shared.js.metadata"},"chunks":["library(ggplot2)\nlibrary(dplyr)\nlibrary(purrr)\nlibrary(tidyr)\nlibrary(htmltools)\nlibrary(scales)\nlibrary(knitr)\n\ndefault.seed = 0\npercent = label_percent(accuracy=1)\npercentpoint = label_percent(accuracy=.1)\napprox  = function(x,accuracy=.01) { \n    label_number(accuracy=accuracy, scale_cut=cut_short_scale())(x) \n}\nthousand = function(x, accuracy=.1) {\n    approx(round((x/1000) / accuracy) * 1000 * accuracy, accuracy)\n}\nround2 = function(x) { round(x, 2) }","twocolor.red   = rgb(248,118,109, maxColorValue=255)\ntwocolor.green = rgb(0,191,196,   maxColorValue=255)\ngroupa = twocolor.red\ngroupb = twocolor.green\n\npink     = '#ef476f'  # rgb(239,71,111)\nmustard  = '#ffd166'  # rgb(255,209,102)\ngreen    = '#06d6a0'  # rgb(6, 214,160)\nteal     = '#118ab2'  # rgb(17,138,178)\nmidnight = '#073b4c'  # rgb(7,59,76)\n# fwiw, col2rgb is a function that converts a color to its RGB values\n\nmap.background = green\npolla  = midnight\npollb  = pink\npollc  = teal\npolld  = green\npolle  = mustard\n# THESE COLORS ARE DEFINED IN class.scss, TOO. IF YOU CHANGE THEM HERE, CHANGE THEM THERE.","with_seed = function(x, seed=default.seed) {\n    had_seed = exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    if(had_seed) {\n        old_seed = get(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)\n    }\n    on.exit({\n        if(had_seed) {\n            assign(\".Random.seed\", old_seed, envir=.GlobalEnv)\n        } else if(exists(\".Random.seed\", envir=.GlobalEnv, inherits=FALSE)) {\n            rm(\".Random.seed\", envir=.GlobalEnv)\n        }\n    }, add=TRUE)\n    set.seed(seed)\n    force(x)\n}","options(scipen = 1, digits = 3)\nset.seed(1)","m = 1000\nset.seed(1)\nx = sample(c(20, 30, 40, 50), m, replace = TRUE)\nmake.y = function(w) (2 + 10 * ((x - 20) / 30 + w * sqrt((x - 20) / 30))) * runif(m, min = 0, max = 2)\npo.pop = data.frame(x = x, y0 = make.y(0), y1 = make.y(1))\n\nn = 200\npi.fun = function(x) 1 / (1 + exp(-(x - 30) / 8))\n\nset.seed(1)\nJ.one = sample(1:m, n, replace = FALSE)\npo.sam = po.pop[J.one, ]\nW.one = rbinom(n, 1, pi.fun(po.sam$x))\nsam = data.frame(w = W.one, x = po.sam$x, y = ifelse(W.one == 1, po.sam$y1, po.sam$y0))\n\nsample.and.randomize = function(po.pop, n, pi.fun, replications = 1000) {\n  1:replications |> map(function(.) {\n    J = sample(1:nrow(po.pop), n, replace = FALSE)\n    po.s = po.pop[J, ]\n    W = rbinom(n, 1, pi.fun(po.s$x))\n    data.frame(w = W, x = po.s$x, y = ifelse(W == 1, po.s$y1, po.s$y0))\n  })\n}\n\nsampling.distribution = function(samples, estimators) {\n  samples |> map(function(s) {\n    estimators |> map(function(estimator) data.frame(value = estimator(s))) |>\n      bind_rows(.id = \"estimator\")\n  }) |> bind_rows(.id = \"sample\")\n}\n\nate = mean(po.pop$y1 - po.pop$y0)\natt = mean((po.pop$y1 - po.pop$y0) * pi.fun(po.pop$x) / mean(pi.fun(po.pop$x)))\n\nset.seed(1)\nsamples = po.pop |> sample.and.randomize(n, pi.fun, replications = 1000)","constant.weights = function(sam) rep(1, nrow(sam))\nate.weights      = function(sam) ifelse(sam$w == 1, 1 / pi.fun(sam$x), 1 / (1 - pi.fun(sam$x)))\n\nestimate.ate = function(sam, formula, gamma = constant.weights) {\n  s = sam\n  s$gamma = gamma(sam)\n  model = lm(formula, weights = gamma, data = s)\n  muhat.0X = predict(model, newdata = transform(sam, w = 0))\n  muhat.1X = predict(model, newdata = transform(sam, w = 1))\n  mean(muhat.1X - muhat.0X)\n}\n\nate.hat.lsq = sam |> estimate.ate(y ~ w + x)\nate.hat.ipw = sam |> estimate.ate(y ~ w + x, ate.weights)","lsq.plot = function(sam, formula, gammas, dot.size = NULL, dot.size.scale = 2) {\n  diamond.shape = 23;  square.shape = 22;  triangle.shape = 24\n  jitter = position_jitter(width = 2, height = 0, seed = 0)\n  predictions = gammas |> map(function(gamma) {\n    s = sam;  s$gamma = gamma(sam)\n    model = lm(formula, weights = gamma, data = s)\n    sam |> mutate(muhat = predict(model, newdata = sam))\n  }) |> bind_rows(.id = \"weights\")\n  sam$dot.size = if (is.null(dot.size)) {\n    1\n  } else {\n    sum.normalize = function(v) v / mean(v)\n    ds = dot.size(sam)\n    ds[sam$w == 1] = sum.normalize(ds[sam$w == 1])\n    ds[sam$w == 0] = sum.normalize(ds[sam$w == 0])\n    ds\n  }\n  sam |>\n    ggplot() +\n    geom_point(aes(x = x, y = y, color = factor(w), size = dot.size.scale * I(dot.size)),\n               alpha = 0.5, position = jitter) +\n    geom_point(aes(x = x, y = muhat, fill = factor(w), shape = factor(weights)),\n               alpha = 0.5, color = \"black\", data = predictions) +\n    geom_line(aes(x = x, y = muhat, color = factor(w), linetype = factor(weights)),\n              linewidth = 0.5, data = predictions) +\n    scale_shape_manual(values = c(diamond.shape, square.shape, triangle.shape)) +\n    scale_linetype_manual(values = c(\"solid\", \"dashed\", \"dotted\")) +\n    guides(color = \"none\", fill = \"none\", shape = \"none\", linetype = \"none\", size = \"none\")\n}\n\nplot.sampling.distribution = function(sampling.dist, target) {\n  sampling.dist |>\n    ggplot() +\n    geom_histogram(aes(x = value, y = after_stat(density), fill = factor(estimator)),\n                   bins = 50, alpha = 0.2, color = \"gray\", linewidth = 0.05, position = \"identity\") +\n    geom_vline(xintercept = target, color = \"green\", linewidth = 2, alpha = 0.5) +\n    stat_summary(aes(x = 0, y = value, color = factor(estimator)),\n                 geom = \"vline\", fun.data = \\(y) data.frame(xintercept = mean(y)), alpha = 0.9) +\n    scale_fill_manual(values = c(\"purple\", \"orange\")) +\n    scale_color_manual(values = c(\"purple\", \"orange\")) +\n    guides(color = \"none\", fill = \"none\")\n}"]}</script><script type="application/x-quarto-qmd" data-hw-notebook-source>---
 title: "Homework: Estimating Average Treatment Effects with Least Squares and Weighting"
-tlda-classroom-server: "https://class.skipstats.now"
+tlda-classroom-server: "https://class.cormorant-matrix.ts.net"
 withhold-solutions: true
 ready: true
 tlda-role: main
 tlda-classroom-assignment: "spring27-estimating-average-treatment-effects"
+crossref:
+  chapters: false
 format:
   html:
     theme: [default, "class.scss"]
@@ -2300,8 +2305,32 @@ filters:
 #| label: class-library
 #| cache: false
 #| include: false
+# Install the R packages this homework uses, if they aren't on this computer yet.
+if (!grepl("emscripten", R.version$platform)) local({
+    needed = c("tidyverse", "knitr", "rmarkdown", "kableExtra", "htmltools", "scales", "gt", "rstudioapi")
+    not.here = function() needed[!nzchar(vapply(needed, function(p) system.file(package = p), ""))]
+    if (!length(not.here())) return(invisible())
+    if (!interactive()) stop("This homework uses R packages that aren't on this computer yet. Open it in Positron and run its first chunk, which installs them. Then render it again.", call. = FALSE)
+    cran = "https://cloud.r-project.org"
+    if (!nrow(suppressWarnings(available.packages(repos = cran)))) stop("This homework uses R packages that aren't on this computer yet, and R can't reach the internet to get them. Connect, then run this chunk again.", call. = FALSE)
+    message("Installing the R packages this homework uses. This happens once. It usually takes a few minutes, and longer on a slow connection, so let it finish.")
+    options(timeout = max(600, getOption("timeout")))
+    # Use your own package folder, so R never has to ask where to put them.
+    own = path.expand(strsplit(Sys.getenv("R_LIBS_USER"), .Platform$path.sep)[[1]][1])
+    if (!is.na(own) && own != "NULL") {
+        dir.create(own, recursive = TRUE, showWarnings = FALSE)
+        .libPaths(c(own, .libPaths()))
+    }
+    install.packages(not.here(), lib = .libPaths()[1], repos = cran, type = .Platform$pkgType)
+    if (length(not.here())) stop("R couldn't install ", paste(not.here(), collapse = ", "), ". Please send me the messages above, and I'll help you sort it out.", call. = FALSE)
+})
+# Work in the folder this homework is in, even if R started somewhere else.
+if (interactive() && requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
+    here = tryCatch(dirname(rstudioapi::documentPath()), error = function(e) NULL)
+    if (length(here) == 1 && dir.exists(file.path(here, "shared/qtm285base/R"))) setwd(here)
+}
 library.files = sort(list.files("shared/qtm285base/R", pattern = "[.][Rr]$", full.names = TRUE))
-if (!length(library.files)) stop("class library missing at shared/qtm285base/R")
+if (!length(library.files)) stop("R can't find this homework's files. Unzip the download, then use File > Open Folder to open the whole homework folder.", call. = FALSE)
 for (f in library.files) source(f)
 ```
 {{< include shared/shared-style.qmd >}}
@@ -2318,16 +2347,16 @@ set.seed(1)
 
 # Introduction
 
-In [Homework 3](https://qtm285.github.io/static/book/homework/homework-calibration-for-complex-summaries.html), we built a simulator for our campaign-donation conditionally randomized experiment and estimated the ATE and ATT using **saturated** cell means and known-propensity Horvitz–Thompson / Hájek weighting. When there are many covariates or continuous covariates, we can't rely on saturated cell means—cells go empty—so we fit **nonsaturated regression models** $\model$.
+In [Homework 2](https://qtm285.github.io/static/book/homework/homework-calibration-for-complex-summaries.html), we built a simulator for our campaign-donation conditionally randomized experiment and estimated the ATE and ATT using **saturated** cell means and known-propensity Horvitz–Thompson / Hájek weighting. When there are many covariates or continuous covariates, we can't rely on saturated cell means—cells go empty—so we fit **nonsaturated regression models** $\model$.
 
-In this assignment, we reuse the exact campaign-donation simulator you built in [Homework 3](https://qtm285.github.io/static/book/homework/homework-calibration-for-complex-summaries.html) to study what happens when $\hat\mu(w,x)$ comes from unweighted vs. **inverse-probability-weighted least squares** ([Inverse Probability Weighting](https://qtm285.github.io/static/book/decks/chapter-inverse-probability-weighting-slides.html)):
+In this assignment, we reuse the exact campaign-donation simulator you built in [Homework 2](https://qtm285.github.io/static/book/homework/homework-calibration-for-complex-summaries.html) to study what happens when $\hat\mu(w,x)$ comes from unweighted vs. **inverse-probability-weighted least squares** ([Inverse Probability Weighting](https://qtm285.github.io/static/book/decks/chapter-inverse-probability-weighting-slides.html)):
 $$
 \hat\mu(w,x) = \argmin_{m \in \model} \sum_{i=1}^n \gamma(W_i, X_i) \, \cb*{ Y_i - m(W_i,X_i) }^2.
 $$
 
-## Reusing Our Campaign-Donation Simulator from Homework 3
+## Reusing Our Campaign-Donation Simulator from Homework 2
 
-Here is our population `po.pop`, treatment probability $\pi(x)$, and `sample.and.randomize` function from [Homework 3](https://qtm285.github.io/static/book/homework/homework-calibration-for-complex-summaries.html):
+Here is our population `po.pop`, treatment probability $\pi(x)$, and `sample.and.randomize` function from [Homework 2](https://qtm285.github.io/static/book/homework/homework-calibration-for-complex-summaries.html):
 
 ```{r}
 #| label: reuse-hw3-simulator
@@ -2539,7 +2568,7 @@ mean(covers)
 
 # Weighted Least Squares and Why Weighting Removes Misspecification Bias {#sec-ate-ipw}
 
-Recall from [Homework 3](https://qtm285.github.io/static/book/homework/homework-calibration-for-complex-summaries.html) and [Inverse Probability Weighting](https://qtm285.github.io/static/book/decks/chapter-inverse-probability-weighting-slides.html) why the ATE weights take the form
+Recall from [Homework 2](https://qtm285.github.io/static/book/homework/homework-calibration-for-complex-summaries.html) and [Inverse Probability Weighting](https://qtm285.github.io/static/book/decks/chapter-inverse-probability-weighting-slides.html) why the ATE weights take the form
 $$
 \gamma(w,x) = \begin{cases} \dfrac{1}{\pi(x)} & \qif w = 1 \\[6pt] \dfrac{1}{1 - \pi(x)} & \qif w = 0 \end{cases}.
 $$ {#eq-gamma-wx}
@@ -2605,13 +2634,13 @@ and explain in a sentence why this implies $\E[\tmub{X_i} - \tmua{X_i}] = \text{
 :::
 
 ::: {#exr-horizontal-weighted-ls .callout-exercise}
-Suppose we fit the **horizontal lines model** $\model = \{m(w,x) = a(w) \text{ for all functions } a\}$ by weighted least squares with weights $\gamma(W_i, X_i)$. Solve explicitly for $\hat\mu(1) - \hat\mu(0)$ using the sample weighted orthogonality condition from @exr-ate-weighted-inner-product, and identify which estimator from [Homework 3](https://qtm285.github.io/static/book/homework/homework-calibration-for-complex-summaries.html#exr-unbiased-ipw-estimator) it equals!
+Suppose we fit the **horizontal lines model** $\model = \{m(w,x) = a(w) \text{ for all functions } a\}$ by weighted least squares with weights $\gamma(W_i, X_i)$. Solve explicitly for $\hat\mu(1) - \hat\mu(0)$ using the sample weighted orthogonality condition from @exr-ate-weighted-inner-product, and identify which estimator from [Homework 2](https://qtm285.github.io/static/book/homework/homework-calibration-for-complex-summaries.html#exr-unbiased-ipw-estimator) it equals!
 :::
 
 
 ::: {#ans-exr-horizontal-weighted-ls .callout-answer .callout-note title="Template"}
 
-*(solve for $\hat\mu(w)$ and compare $\hat\mu(1) - \hat\mu(0)$ to Homework 3's $\hat\theta_0$ and $\hat\theta_1$)*
+*(solve for $\hat\mu(w)$ and compare $\hat\mu(1) - \hat\mu(0)$ to Homework 2's $\hat\theta_0$ and $\hat\theta_1$)*
 
 :::
 
